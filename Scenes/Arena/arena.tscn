@@ -29,15 +29,17 @@ turret_path = NodePath("TurretPath")
 reverse_turret_path = NodePath("ReverseTurretPath")
 visuals = NodePath("ArenaVisuals")
 
-[node name="ArenaVisuals" type="Polygon2D" parent="." unique_id=156391638 node_paths=PackedStringArray("border", "collider", "turret_paths")]
+[node name="ArenaVisuals" type="Polygon2D" parent="." unique_id=156391638 node_paths=PackedStringArray("border", "collider", "wall_collider", "turret_paths")]
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(1500, 0, 1060.6602, 1060.6602, -6.556708e-05, 1500, -1060.6602, 1060.6602, -1500, -0.00013113416, -1060.6603, -1060.66, 1.7887322e-05, -1500, 1060.66, -1060.6603)
 uv = PackedVector2Array(1500, 0, 1060.6602, 1060.6602, -6.556708e-05, 1500, -1060.6602, 1060.6602, -1500, -0.00013113416, -1060.6603, -1060.66, 1.7887322e-05, -1500, 1060.66, -1060.6603)
 script = ExtResource("2_6o3nl")
 point_count = 8
 radius = 1500.0
+radius_padding = 1.0
 border = NodePath("Border")
 collider = NodePath("BorderWall/CollisionPolygon2D")
+wall_collider = NodePath("ExternalWall/CollisionPolygon2D")
 turret_paths = [NodePath("../TurretPath"), NodePath("../ReverseTurretPath")]
 
 [node name="Border" type="Line2D" parent="ArenaVisuals" unique_id=730349520]
@@ -55,6 +57,12 @@ knockback_strength = 1000.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ArenaVisuals/BorderWall" unique_id=813513916]
 polygon = PackedVector2Array(1500, 0, 1060.6602, 1060.6602, -6.556708e-05, 1500, -1060.6602, 1060.6602, -1500, -0.00013113416, -1060.6603, -1060.66, 1.7887322e-05, -1500, 1060.66, -1060.6603)
+
+[node name="ExternalWall" type="StaticBody2D" parent="ArenaVisuals" unique_id=825141524]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ArenaVisuals/ExternalWall" unique_id=294453268]
+build_mode = 1
+polygon = PackedVector2Array(1061.3671, -1061.3674, 1501, 0, 1061.3673, 1061.3673, -6.866455e-05, 1501, -1061.3673, 1061.3673, -1501, -0.0001296997, -1061.3673, -1061.3672, 1.5258789e-05, -1501)
 
 [node name="TurretPath" type="Path2D" parent="." unique_id=653282723]
 curve = SubResource("Curve2D_y3xcv")

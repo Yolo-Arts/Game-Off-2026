@@ -36,6 +36,7 @@ func _on_segment_destroyed() -> void:
 			Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
 			Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
 			Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+
 func spawn_larry() -> Array[BossSegment]:
 	var segments: Array[BossSegment]
 	var number_of_segments: int = boss_size
