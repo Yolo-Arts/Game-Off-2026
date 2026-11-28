@@ -55,7 +55,7 @@ shader_parameter/intensity = 0.0
 script = ExtResource("1_bo1nx")
 currency_count_control = ExtResource("12_hyxu5")
 arena_corners = 6
-arena_radius = 3500.0
+arena_radius = 1500.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1764506093]
 

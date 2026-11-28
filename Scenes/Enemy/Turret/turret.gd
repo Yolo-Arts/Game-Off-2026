@@ -68,6 +68,6 @@ func shoot_projectile() -> void:
 	stats.shift_color = enemy_stats.shift_color
 	stats.enemy = true
 	
+	bullet.setup(stats)
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = marker_2d.global_position
-	bullet.setup(stats)
