@@ -38,6 +38,8 @@
 [ext_resource type="PackedScene" uid="uid://bbunrloygxcse" path="res://UI/HUD/DashAbility/boost_ability.tscn" id="22_q0d0v"]
 [ext_resource type="PackedScene" uid="uid://dbabsmode2qmf" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_animation.tscn" id="24_qqltb"]
 [ext_resource type="PackedScene" uid="uid://da6lsubuwmq1n" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_particles.tscn" id="26_h7dmi"]
+[ext_resource type="Script" uid="uid://dae8nijy405mm" path="res://Stages/main/managers/time_manager.gd" id="39_3l1v0"]
+[ext_resource type="Script" uid="uid://6nmbwuva0gbd" path="res://Stages/main/managers/difficulty_manager.gd" id="40_j8sx6"]
 
 [sub_resource type="Gradient" id="Gradient_4tusj"]
 offsets = PackedFloat32Array(0.55, 1)
@@ -54,8 +56,7 @@ shader_parameter/intensity = 0.0
 [node name="Main" type="Node2D" unique_id=1485435742]
 script = ExtResource("1_bo1nx")
 currency_count_control = ExtResource("12_hyxu5")
-arena_corners = 6
-arena_radius = 1500.0
+arena_radius = 3000.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1764506093]
 
@@ -261,6 +262,25 @@ vertical_alignment = 1
 script = ExtResource("18_16xuu")
 metadata/_custom_type_script = "uid://ej62it1gcalq"
 
+[node name="CountdownLabel" type="Label" parent="HUD/MarginContainer" unique_id=788407894]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 16)
+theme = ExtResource("18_0ptnc")
+theme_override_font_sizes/font_size = 28
+text = "Hello"
+
+[node name="TimeManager" type="Node" parent="." unique_id=1846409980 node_paths=PackedStringArray("time_label")]
+script = ExtResource("39_3l1v0")
+time_label = NodePath("../HUD/MarginContainer/CountdownLabel")
+
+[node name="DifficultyManager" type="Node" parent="." unique_id=459189133 node_paths=PackedStringArray("time_manager")]
+script = ExtResource("40_j8sx6")
+time_manager = NodePath("../TimeManager")
+
 [node name="BG" type="Sprite2D" parent="." unique_id=1248161557]
 texture_repeat = 2
 scale = Vector2(5, 5)
@@ -272,12 +292,13 @@ region_rect = Rect2(0, 0, 10000, 10000)
 unique_name_in_owner = true
 position = Vector2(956, 487)
 
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=620326751 node_paths=PackedStringArray("arena", "enemy_spawn_timer")]
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=620326751 node_paths=PackedStringArray("arena", "enemy_spawn_timer", "difficulty_manager")]
 unique_name_in_owner = true
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("7_t30ik")
 arena = NodePath("../Arena")
 enemy_spawn_timer = NodePath("Timer")
+difficulty_manager = NodePath("../DifficultyManager")
 spawn_animation_scene = ExtResource("24_qqltb")
 spawn_particles_scene = ExtResource("26_h7dmi")
 metadata/_custom_type_script = "uid://dir7xxpyr1obv"

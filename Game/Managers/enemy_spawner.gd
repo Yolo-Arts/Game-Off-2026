@@ -9,6 +9,7 @@ var player: Player
 @export var spawn_angle_increment: float = PI/16
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @export var enemy_spawn_timer: Timer
+@export var difficulty_manager: DifficultyManager
 
 # TODO Add a wave and formation system
 @export_group("Spawn Animation")
@@ -82,6 +83,9 @@ func spawn_next_formation() -> void:
 	for enemy in enemies_to_spawn:
 		attempt_spawn_enemy(enemy)
 		time_next_wave += enemy.difficulty_time_increase
+	
+	if difficulty_manager != null:
+		time_next_wave /= difficulty_manager.spawn_rate_multiplier
 	
 	enemy_spawn_timer.start(time_next_wave)
 	waves_elapsed += 1
@@ -164,7 +168,11 @@ func finalize_spawn_enemy(enemy_data: EnemyData, enemy_position: Vector2, initia
 			push_error("Enemy stated as enemy, but is not -> ", enemy_data.enemy_id, " ", enemy_data.enemy_name)
 		else:
 			enemy = enemy_scene_to_spawn
+		
 		enemy.enemy_stats = enemy_data.base_enemy_stats.duplicate()
+		if difficulty_manager != null:
+			enemy.enemy_stats.max_health *= difficulty_manager.hp_multiplier
+			enemy.enemy_stats.damage *= difficulty_manager.damage_multiplier
 		
 		if override_color != null:
 			enemy.enemy_stats.shift_color = override_color
