@@ -12,6 +12,7 @@ extends Node2D
 @onready var player = %Player
 
 @onready var arena = %Arena
+@onready var enemy_spawner = %EnemySpawner
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -31,6 +32,7 @@ func _ready() -> void:
 func setup_arena() -> void:
 	arena.global_position = Vector2.ZERO
 	arena.resize_arena(arena_corners, arena_radius)
+	enemy_spawner.arena = arena
 	
 	if player:
 		player.global_position = arena.global_position

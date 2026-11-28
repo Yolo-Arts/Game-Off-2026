@@ -56,10 +56,10 @@ func generate_shape(count : int, r : float) -> void:
 		
 	
 	if turret_paths.size() == 2:
-		turret_paths[0].curve.clear_points()
-		turret_paths[1].curve.clear_points()
+		turret_paths[0].curve = Curve2D.new()
+		turret_paths[1].curve = Curve2D.new()
 		for i in range(poly.size()):
-			var j = poly.size() - (i + 1)
+			var j := poly.size() - (i + 1)
 			turret_paths[0].curve.add_point(poly[i])
 			turret_paths[1].curve.add_point(poly[j])
 		turret_paths[0].curve.add_point(poly[0])

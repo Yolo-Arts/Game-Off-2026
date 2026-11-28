@@ -55,7 +55,7 @@ shader_parameter/intensity = 0.0
 script = ExtResource("1_bo1nx")
 currency_count_control = ExtResource("12_hyxu5")
 arena_corners = 6
-arena_radius = 3500.0
+arena_radius = 1500.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1764506093]
 
@@ -272,9 +272,11 @@ region_rect = Rect2(0, 0, 10000, 10000)
 unique_name_in_owner = true
 position = Vector2(956, 487)
 
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=620326751 node_paths=PackedStringArray("enemy_spawn_timer")]
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=620326751 node_paths=PackedStringArray("arena", "enemy_spawn_timer")]
+unique_name_in_owner = true
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("7_t30ik")
+arena = NodePath("../Arena")
 enemy_spawn_timer = NodePath("Timer")
 spawn_animation_scene = ExtResource("24_qqltb")
 spawn_particles_scene = ExtResource("26_h7dmi")
