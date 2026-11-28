@@ -1,5 +1,6 @@
 class_name EnemySpawner extends Node2D
 
+@export var arena: Arena
 var player: Player
 
 @export var auto_start: bool = true
@@ -86,6 +87,9 @@ func spawn_next_formation() -> void:
 	waves_elapsed += 1
 
 func attempt_spawn_enemy(enemy: EnemyData, origin_node: Node2D = player) -> bool:
+	if enemy.enemy_id == &"turret":
+		return attempt_spawn_turret(enemy)
+
 	var initial_spawn_angle: float = spawn_angle_increment * randi_range(0, int(2 * PI / spawn_angle_increment))
 	var spawn_angle = initial_spawn_angle
 	if origin_node == null:
@@ -100,15 +104,27 @@ func attempt_spawn_enemy(enemy: EnemyData, origin_node: Node2D = player) -> bool
 
 	return false
 
+func attempt_spawn_turret(enemy: EnemyData) -> bool:
+	var path: Path2D = arena.pick_random_path()
+	
+	var path_length: float = path.curve.get_baked_length()
+	for _attempt in range(10):
+		var random_progress: float = rng.randf_range(0.0, path_length)
+		var spawn_pos: Vector2 = path.to_global(path.curve.sample_baked(random_progress))
+		if is_radius_empty(spawn_pos, enemy.enemy_size):
+			start_spawn_sequence(enemy, spawn_pos, path, random_progress)
+			return true
+	return false
+
 # Spawn animation stuff starts below:
-func start_spawn_sequence(enemy_data: EnemyData, spawn_pos: Vector2) -> void:
+func start_spawn_sequence(enemy_data: EnemyData, spawn_pos: Vector2, target_path: Path2D = null, path_progress: float = 0.0) -> void:
 	var chosen_color: DamageSource.ShiftColor = enemy_data.base_enemy_stats.shift_color
 	if enemy_data.enemy_type == EnemyData.EnemyType.COLOR:
 		chosen_color = [DamageSource.ShiftColor.RED, DamageSource.ShiftColor.BLUE].pick_random()
 	else:
 		chosen_color = DamageSource.ShiftColor.NONE
 	if spawn_animation_scene == null or enemy_data.spawn_animation_data == null:
-		finalize_spawn_enemy(enemy_data, spawn_pos, 0.0, chosen_color)
+		finalize_spawn_enemy(enemy_data, spawn_pos, 0.0, chosen_color, target_path, path_progress)
 		return
 
 	var reservation := { "position": spawn_pos, "radius": enemy_data.enemy_size }
@@ -136,29 +152,40 @@ func start_spawn_sequence(enemy_data: EnemyData, spawn_pos: Vector2) -> void:
 	anim.finished.connect(func():
 		pending_spawns.erase(reservation)
 		anim.queue_free()
-		finalize_spawn_enemy(enemy_data, spawn_pos, anim.spawn_angle if anim.rotate_spawn else 0.0, chosen_color)
+		finalize_spawn_enemy(enemy_data, spawn_pos, anim.spawn_angle if anim.rotate_spawn else 0.0, chosen_color, target_path, path_progress)
 	)
 
-func finalize_spawn_enemy(enemy_data: EnemyData, enemy_position: Vector2, initial_rotation: float = 0.0, override_color: Variant = null) -> void:
+func finalize_spawn_enemy(enemy_data: EnemyData, enemy_position: Vector2, initial_rotation: float = 0.0, override_color: Variant = null, target_path: Path2D = null, path_progress: float = 0.0) -> void:
 	var enemy_scene_to_spawn: Node2D = enemy_data.enemy_scene.instantiate()
-	enemy_scene_to_spawn.global_position = enemy_position
-	if initial_rotation != 0.0:
-		enemy_scene_to_spawn.rotation = initial_rotation
 
 	if enemy_data.is_enemy:
-		var enemy = enemy_scene_to_spawn as Enemy
+		var enemy: Node2D = enemy_scene_to_spawn as Enemy
 		if enemy == null and not "enemy_stats" in enemy_scene_to_spawn:
 			push_error("Enemy stated as enemy, but is not -> ", enemy_data.enemy_id, " ", enemy_data.enemy_name)
 		else:
 			enemy = enemy_scene_to_spawn
 		enemy.enemy_stats = enemy_data.base_enemy_stats.duplicate()
+		
 		if override_color != null:
 			enemy.enemy_stats.shift_color = override_color
 		elif enemy_data.enemy_type == EnemyData.EnemyType.COLOR:
 			enemy.enemy_stats.shift_color = [DamageSource.ShiftColor.RED, DamageSource.ShiftColor.BLUE].pick_random()
 
-		add_child(enemy)
+		if target_path != null:
+			var follower := PathFollow2D.new()
+			target_path.add_child(follower)
+			follower.progress = path_progress
+			follower.add_child(enemy)
+			enemy.position = Vector2.ZERO
+		else:
+			enemy.global_position = enemy_position
+			if initial_rotation != 0.0:
+				enemy.rotation = initial_rotation
+			add_child(enemy)
 	else:
+		enemy_scene_to_spawn.global_position = enemy_position
+		if initial_rotation != 0.0:
+			enemy_scene_to_spawn.rotation = initial_rotation
 		add_child(enemy_scene_to_spawn)
 
 	if spawn_particles_scene:

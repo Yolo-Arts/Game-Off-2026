@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://8glsidw3bu7o"]
+
+[ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="1_avrdu"]
+[ext_resource type="Script" uid="uid://mahujeywww5p" path="res://Resources/EnemySources/enemy_data.gd" id="1_b4ue3"]
+[ext_resource type="PackedScene" uid="uid://b1wmkrxl002hj" path="res://Scenes/Enemy/Turret/turret.tscn" id="2_3rtmr"]
+[ext_resource type="Script" uid="uid://5tohkhxkc40i" path="res://Resources/enemy_spawn_animation_data/enemy_spawn_animation_texture_data.gd" id="4_3ph8o"]
+
+[sub_resource type="Resource" id="Resource_bq73d"]
+script = ExtResource("1_avrdu")
+shift_color = 0
+enemy_damage_type = 4
+damage = 10.0
+knockback = 700.0
+drop = 1
+knockback_resistance = 2.0
+metadata/_custom_type_script = "uid://cee3blfn2lg47"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y751d"]
+load_path = "res://.godot/imported/basic_enemy_spawn_fill.png-ec7b66e52aceee08f065fb7cb4a10c5e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l40yk"]
+load_path = "res://.godot/imported/basic_enemy_spawn.png-2e56489e98e9f2503f864f9f038edf46.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kyecx"]
+load_path = "res://.godot/imported/basic_enemy_spawn_zoom.png-f393e579aea462852f7fe0fc7c29bcfd.ctex"
+
+[sub_resource type="Resource" id="Resource_dbjxw"]
+script = ExtResource("4_3ph8o")
+glitch_texture = SubResource("CompressedTexture2D_l40yk")
+zoom_texture = SubResource("CompressedTexture2D_kyecx")
+fill_texture = SubResource("CompressedTexture2D_y751d")
+rotate = true
+metadata/_custom_type_script = "uid://5tohkhxkc40i"
+
+[resource]
+script = ExtResource("1_b4ue3")
+enemy_id = &"turret"
+enemy_group_id = &"normal"
+enemy_name = "turret_enemy"
+enemy_scene = ExtResource("2_3rtmr")
+base_enemy_stats = SubResource("Resource_bq73d")
+spawn_animation_data = SubResource("Resource_dbjxw")
+spawn_distance_from_player = 2000.0
+spawn_weight = 500.0
+metadata/_custom_type_script = "uid://mahujeywww5p"
