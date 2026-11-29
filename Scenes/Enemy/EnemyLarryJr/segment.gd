@@ -24,7 +24,6 @@ func _ready() -> void:
 	elif enemy_stats.shift_color == DamageSource.ShiftColor.BLUE:
 		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
 	elif enemy_stats.shift_color == DamageSource.ShiftColor.NONE:
-		enemy_sprite.material = GOLD_GRADIENT_MAP
 		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
 	
 	EventSystem.player_shifted.connect(update_dimension_speed)

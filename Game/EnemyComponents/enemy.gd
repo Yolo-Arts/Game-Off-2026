@@ -5,11 +5,11 @@ class_name Enemy extends CharacterBody2D
 @export var rotates_visual: bool = true
 @export var enemy_stats: EnemyStats
 @onready var hitbox: EnemyHitbox = $Hitbox
-const GOLD_GRADIENT_MAP = preload("uid://bp8l8awsqscht")
 var effect_timer: float = 0.0
 @onready var enemy_sprite = %EnemySprite
 var can_set_enemy_shift_speed: bool = true
 var dead: bool = false
+var hit_flash_tween: Tween
 
 const FUEL_PICKUP = preload("uid://ce8424hmrm8l7")
 const ENERGY_PICKUP = preload("uid://p73pjvontcjs")
@@ -26,8 +26,7 @@ func _ready() -> void:
 	elif enemy_stats.shift_color == DamageSource.ShiftColor.BLUE:
 		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
 	elif enemy_stats.shift_color == DamageSource.ShiftColor.NONE or enemy_stats.shift_color == DamageSource.ShiftColor.GOLD:
-		enemy_sprite.material = GOLD_GRADIENT_MAP
-		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
+		enemy_sprite.material.set_shader_parameter("lerper", 3.0)
 	
 	
 	EventSystem.player_shifted.connect(update_dimension_speed)
@@ -49,11 +48,29 @@ func _process(delta: float) -> void:
 func take_damage(damage_source: DamageSource, propogating: bool = false) -> void:
 	health_component.take_damage(damage_source)
 	EventSystem.enemy_hit.emit(self, damage_source)
-	if not propogating:
 	
-		Juicee.flicker(self, 0.2, Color(1.0, 1.0, 1.0, 0.369), 0.2)
-		Juicee.flash(self)
-			
+	var target_lerper: float = 0.0
+	#if not propogating:
+		#pass
+		##Juicee.flicker(self, 0.2, Color(1.0, 1.0, 1.0, 0.369), 0.2)
+		##Juicee.flash(self)
+	
+	if enemy_stats.shift_color == DamageSource.ShiftColor.RED:
+		target_lerper = 1.00
+	elif enemy_stats.shift_color == DamageSource.ShiftColor.BLUE:
+		target_lerper = 0.0
+	elif enemy_stats.shift_color == DamageSource.ShiftColor.GOLD:
+		target_lerper = 3.0
+	
+	var mat := enemy_sprite.material as ShaderMaterial
+	mat.set_shader_parameter("lerper", 2.0)
+	
+	if hit_flash_tween and hit_flash_tween.is_valid():
+		hit_flash_tween.kill()
+		
+	hit_flash_tween = create_tween()
+	hit_flash_tween.tween_interval(0.15)
+	hit_flash_tween.tween_callback(mat.set_shader_parameter.bind("lerper", target_lerper))
 	
 	if damage_source.source_node:
 		var knockback_amount: float = damage_source.knockback * enemy_stats.knockback_resistance

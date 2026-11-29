@@ -1,6 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dfehdbc8jqou4"]
 
 [ext_resource type="Shader" uid="uid://b7xq6ow1k63wm" path="res://Shaders/gradient_map.gdshader" id="1_ih8oo"]
+[ext_resource type="Gradient" uid="uid://b53p0vxpeqti" path="res://Assets/Enemy/gradient_maps/gold.tres" id="2_valc0"]
 
 [sub_resource type="Gradient" id="Gradient_410ce"]
 offsets = PackedFloat32Array(0, 0, 0.509434, 0.55284554, 0.9268293, 0.9512195)
@@ -16,8 +17,19 @@ colors = PackedColorArray(0, 0, 0, 1, 0.64705884, 0, 0, 1, 0.64705884, 0, 0, 1, 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ih8oo"]
 gradient = SubResource("Gradient_30ubk")
 
+[sub_resource type="Gradient" id="Gradient_valc0"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lcrl7"]
+gradient = SubResource("Gradient_valc0")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4ad2a"]
+gradient = ExtResource("2_valc0")
+
 [resource]
 shader = ExtResource("1_ih8oo")
 shader_parameter/pal0 = SubResource("GradientTexture1D_valc0")
 shader_parameter/pal1 = SubResource("GradientTexture1D_ih8oo")
+shader_parameter/pal2 = SubResource("GradientTexture1D_lcrl7")
+shader_parameter/pal3 = SubResource("GradientTexture1D_4ad2a")
 shader_parameter/lerper = 0.0
