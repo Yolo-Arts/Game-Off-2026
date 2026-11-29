@@ -3,14 +3,14 @@
 [ext_resource type="Shader" uid="uid://b7xq6ow1k63wm" path="res://Shaders/gradient_map.gdshader" id="1_ih8oo"]
 
 [sub_resource type="Gradient" id="Gradient_410ce"]
-offsets = PackedFloat32Array(0, 0, 0.05691057, 0.55284554, 0.9268293, 0.9512195)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0.27450982, 0.627451, 1, 0, 0.27450982, 0.627451, 1, 0, 0.43529412, 1, 1, 0, 0.43529412, 1, 1, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0, 0, 0.509434, 0.55284554, 0.9268293, 0.9512195)
+colors = PackedColorArray(0, 0, 0, 1, 0.036031086, 0.30985853, 0.6588541, 1, 0.036031086, 0.30985853, 0.6588541, 1, 0, 0.43529412, 1, 1, 0, 0.43529412, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_valc0"]
 gradient = SubResource("Gradient_410ce")
 
 [sub_resource type="Gradient" id="Gradient_30ubk"]
-offsets = PackedFloat32Array(0, 0, 0.05691057, 0.55284554, 0.9268293, 0.9512195)
+offsets = PackedFloat32Array(0, 0, 0.5157233, 0.55284554, 0.9268293, 0.9512195)
 colors = PackedColorArray(0, 0, 0, 1, 0.64705884, 0, 0, 1, 0.64705884, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ih8oo"]
