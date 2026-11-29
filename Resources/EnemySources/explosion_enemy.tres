@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c0jie8lc6nkhv"]
+
+[ext_resource type="Script" uid="uid://mahujeywww5p" path="res://Resources/EnemySources/enemy_data.gd" id="1_c7cnl"]
+[ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="1_wwrj6"]
+[ext_resource type="PackedScene" uid="uid://6mbgheefryp" path="res://Scenes/Enemy/explosion_enemy.tscn" id="2_wwrj6"]
+[ext_resource type="Texture2D" uid="uid://ciow8fgu2s1ae" path="res://Assets/Enemy/brain_enemy/brain_enemy_spawn_fill.png" id="4_xjbxc"]
+[ext_resource type="Texture2D" uid="uid://dgrue41tn8vfb" path="res://Assets/Enemy/brain_enemy/brain_enemy_spawn.png" id="5_w0gql"]
+[ext_resource type="Script" uid="uid://5tohkhxkc40i" path="res://Resources/enemy_spawn_animation_data/enemy_spawn_animation_texture_data.gd" id="6_sqnwi"]
+[ext_resource type="Texture2D" uid="uid://b2rggufp6enx8" path="res://Assets/Enemy/brain_enemy/brain_enemy_spawn_zoom.png" id="7_egamb"]
+
+[sub_resource type="Resource" id="Resource_rhivg"]
+script = ExtResource("1_wwrj6")
+metadata/_custom_type_script = "uid://cee3blfn2lg47"
+
+[sub_resource type="Resource" id="Resource_3r456"]
+script = ExtResource("6_sqnwi")
+glitch_texture = ExtResource("5_w0gql")
+zoom_texture = ExtResource("7_egamb")
+fill_texture = ExtResource("4_xjbxc")
+metadata/_custom_type_script = "uid://5tohkhxkc40i"
+
+[resource]
+script = ExtResource("1_c7cnl")
+enemy_id = &"explosion_enemy"
+enemy_group_id = &"normal"
+enemy_name = "Martyrdom"
+enemy_scene = ExtResource("2_wwrj6")
+base_enemy_stats = SubResource("Resource_rhivg")
+spawn_animation_data = SubResource("Resource_3r456")
+spawn_weight = 2.0
+metadata/_custom_type_script = "uid://mahujeywww5p"

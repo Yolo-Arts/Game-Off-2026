@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://6mbgheefryp"]
+
+[ext_resource type="Script" uid="uid://cjpbks8yc5y71" path="res://Game/EnemyComponents/enemy.gd" id="1_xyqxb"]
+[ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="2_xyqxb"]
+[ext_resource type="Script" uid="uid://bkn56m6jkdtnj" path="res://Game/EnemyComponents/enemy_health_component.gd" id="3_o04l0"]
+[ext_resource type="Script" uid="uid://b87utd8bhijc1" path="res://Game/EnemyComponents/enemy_movement_component.gd" id="4_8ngv2"]
+[ext_resource type="Script" uid="uid://d0w08ox8k5k6v" path="res://Scripts/shaky_node_2d.gd" id="5_sy11x"]
+[ext_resource type="Material" uid="uid://dfehdbc8jqou4" path="res://Assets/Enemy/gradient_maps/blue_red_gradient_map.tres" id="6_m7vv2"]
+[ext_resource type="Texture2D" uid="uid://hcqv4q6f1c3j" path="res://Assets/Enemy/brain_enemy/brain_enemy_red-Sheet.png" id="7_fcpfq"]
+[ext_resource type="Script" uid="uid://b6g202tvlwed1" path="res://Game/EnemyComponents/enemy_hitbox_component.gd" id="8_lb2hv"]
+[ext_resource type="Script" uid="uid://16pk50m15nj5" path="res://Game/EnemyComponents/explosion_component.gd" id="9_fcpfq"]
+
+[sub_resource type="Resource" id="Resource_0qdn8"]
+script = ExtResource("2_xyqxb")
+max_health = 15.0
+shift_color = 0
+metadata/_custom_type_script = "uid://cee3blfn2lg47"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o04l0"]
+atlas = ExtResource("7_fcpfq")
+region = Rect2(0, 0, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ngv2"]
+atlas = ExtResource("7_fcpfq")
+region = Rect2(45, 0, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sy11x"]
+atlas = ExtResource("7_fcpfq")
+region = Rect2(90, 0, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7vv2"]
+atlas = ExtResource("7_fcpfq")
+region = Rect2(135, 0, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xavrm"]
+atlas = ExtResource("7_fcpfq")
+region = Rect2(180, 0, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lb2hv"]
+atlas = ExtResource("7_fcpfq")
+region = Rect2(225, 0, 45, 45)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3pbi0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o04l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ngv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sy11x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7vv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xavrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lb2hv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5v6lt"]
+size = Vector2(36.249996, 38.749996)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5v6lt"]
+
+[node name="ExplosionEnemy" type="CharacterBody2D" unique_id=437048349 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_xyqxb")
+rotates_visual = false
+enemy_stats = SubResource("Resource_0qdn8")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2109919344]
+script = ExtResource("3_o04l0")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1159865020]
+script = ExtResource("4_8ngv2")
+knockback_decay_coefficient = 14.0
+
+[node name="AnimationShake" type="Node2D" parent="." unique_id=1516074945]
+script = ExtResource("5_sy11x")
+
+[node name="ScalePivot" type="Node2D" parent="AnimationShake" unique_id=1355269433]
+
+[node name="Node2D" type="Node2D" parent="AnimationShake/ScalePivot" unique_id=892844730]
+scale = Vector2(5, 5)
+
+[node name="EnemySprite" type="AnimatedSprite2D" parent="AnimationShake/ScalePivot/Node2D" unique_id=823058831]
+unique_name_in_owner = true
+material = ExtResource("6_m7vv2")
+sprite_frames = SubResource("SpriteFrames_3pbi0")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1826381267]
+visible = false
+scale = Vector2(3.2, 3.2)
+shape = SubResource("RectangleShape2D_5v6lt")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=357307482 node_paths=PackedStringArray("enemy")]
+visible = false
+script = ExtResource("8_lb2hv")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=573603964]
+position = Vector2(8.000001, 0.9999962)
+scale = Vector2(3.2, 3.2)
+shape = SubResource("RectangleShape2D_5v6lt")
+
+[node name="ExplosionRadius" type="Area2D" parent="." unique_id=1379180383]
+script = ExtResource("9_fcpfq")
+radius_size = 25.0
+explosion_damage = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRadius" unique_id=1618181048]
+scale = Vector2(25, 25)
+shape = SubResource("CircleShape2D_5v6lt")
