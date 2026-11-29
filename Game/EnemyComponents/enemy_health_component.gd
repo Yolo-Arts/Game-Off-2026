@@ -32,7 +32,7 @@ func take_damage(source: DamageSource, show_numbers: bool = true) -> void:
 	
 
 	current_health = clampf(current_health - source.damage,0 , enemy.enemy_stats.max_health)
-	if show_numbers:
+	if show_numbers && source.damage > 0:
 		ObjectPool.spawn(ObjectPool.bullet_impact_scene, enemy.global_position)
 		damage_numbers.display_val(source.damage, enemy.global_position)
 	if(current_health <= 0):

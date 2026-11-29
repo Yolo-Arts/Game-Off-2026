@@ -40,7 +40,6 @@
 [ext_resource type="PackedScene" uid="uid://da6lsubuwmq1n" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_particles.tscn" id="26_h7dmi"]
 [ext_resource type="Script" uid="uid://dae8nijy405mm" path="res://Stages/main/managers/time_manager.gd" id="39_3l1v0"]
 [ext_resource type="Script" uid="uid://6nmbwuva0gbd" path="res://Stages/main/managers/difficulty_manager.gd" id="40_j8sx6"]
-[ext_resource type="PackedScene" uid="uid://6mbgheefryp" path="res://Scenes/Enemy/explosion_enemy.tscn" id="41_y3xcv"]
 
 [sub_resource type="Gradient" id="Gradient_4tusj"]
 offsets = PackedFloat32Array(0.55, 1)
@@ -328,9 +327,3 @@ script = ExtResource("3_t30ik")
 
 [node name="PickupMultiMesh" parent="." unique_id=370772807 instance=ExtResource("11_qfemd")]
 mesh_size = Vector2(16, 16)
-
-[node name="ExplosionEnemy" parent="." unique_id=437048349 instance=ExtResource("41_y3xcv")]
-position = Vector2(457, 580)
-
-[node name="ExplosionEnemy2" parent="." unique_id=1259509018 instance=ExtResource("41_y3xcv")]
-position = Vector2(487.365, 730.96)

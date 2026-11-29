@@ -19,7 +19,6 @@ func _ready() -> void:
 	health_component.setup(self)
 	movement_component.setup(self, rotates_visual)
 	hitbox.setup(self, enemy_stats)
-	print(enemy_sprite)
 	enemy_sprite.material = enemy_sprite.material.duplicate()
 	
 	if enemy_stats.shift_color == DamageSource.ShiftColor.RED:

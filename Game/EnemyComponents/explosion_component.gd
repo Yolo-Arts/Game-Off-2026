@@ -3,19 +3,20 @@ class_name ExplosionComponent extends Area2D
 @export var radius_size : float
 @export var explosion_damage : float
 var body: Enemy
+var can_explode : bool = true
 
 func _enter_tree() -> void:
 	body = get_parent() as Enemy
 	var radius = get_child(0) as CollisionShape2D
 	radius.scale = Vector2(radius_size,radius_size)
-
+	EventSystem.player_died.connect(disable_explode)
 # Could probably add better effects to this
 func explode() -> void: 
 	var damage = DamageSource.new(explosion_damage, body.enemy_stats.enemy_damage_type, DamageSource.DamageSourceType.ENEMY, body.enemy_stats.shift_color,body)
 	var found: Dictionary[Variant,bool] = {}
 	for target : Area2D in get_overlapping_areas():
 		
-		if(found.has(target.get_parent()) || target.get_parent() == self.get_parent()): 
+		if(found.has(target.get_parent()) || target.get_parent() == self.get_parent() || target is ExplosionComponent): 
 			continue
 			
 		found.set(target.get_parent(), false) #Arbitrary false
@@ -28,6 +29,11 @@ func explode() -> void:
 			EventSystem.player_hit.emit(damage)
 				
 				
+func disable_explode() -> void: 
+	can_explode = false
+	
+
 func _exit_tree() -> void:
-	explode()
+	if(can_explode):
+		explode()
 	
