@@ -17,11 +17,17 @@ gradient = SubResource("Gradient_6o3nl")
 shader = ExtResource("3_6o3nl")
 shader_parameter/gradient = SubResource("GradientTexture1D_rm3sm")
 
-[sub_resource type="Curve2D" id="Curve2D_y3xcv"]
+[sub_resource type="Curve2D" id="Curve2D_t7yvt"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 1500, 0, 0, 0, 0, 0, 1060.66, -1060.6603, 0, 0, 0, 0, 1060.6602, 1060.6602, 0, 0, 0, 0, 1.7887322e-05, -1500, 0, 0, 0, 0, -6.556708e-05, 1500, 0, 0, 0, 0, -1060.6603, -1060.66, 0, 0, 0, 0, -1060.6602, 1060.6602, 0, 0, 0, 0, -1500, -0.00013113416, 0, 0, 0, 0, -1500, -0.00013113416, 0, 0, 0, 0, -1060.6602, 1060.6602, 0, 0, 0, 0, -1060.6603, -1060.66, 0, 0, 0, 0, -6.556708e-05, 1500, 0, 0, 0, 0, 1.7887322e-05, -1500, 0, 0, 0, 0, 1060.6602, 1060.6602, 0, 0, 0, 0, 1060.66, -1060.6603, 0, 0, 0, 0, 1500, 0, 0, 0, 0, 0, 1500, 0, 0, 0, 0, 0, 1060.66, -1060.6603)
+"points": PackedVector2Array(0, 0, 0, 0, 1500, 0, 0, 0, 0, 0, 1060.6602, 1060.6602, 0, 0, 0, 0, -6.556708e-05, 1500, 0, 0, 0, 0, -1060.6602, 1060.6602, 0, 0, 0, 0, -1500, -0.00013113416, 0, 0, 0, 0, -1060.6603, -1060.66, 0, 0, 0, 0, 1.7887322e-05, -1500, 0, 0, 0, 0, 1060.66, -1060.6603, 0, 0, 0, 0, 1500, 0)
 }
-point_count = 18
+point_count = 9
+
+[sub_resource type="Curve2D" id="Curve2D_11not"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1060.66, -1060.6603, 0, 0, 0, 0, 1.7887322e-05, -1500, 0, 0, 0, 0, -1060.6603, -1060.66, 0, 0, 0, 0, -1500, -0.00013113416, 0, 0, 0, 0, -1060.6602, 1060.6602, 0, 0, 0, 0, -6.556708e-05, 1500, 0, 0, 0, 0, 1060.6602, 1060.6602, 0, 0, 0, 0, 1500, 0, 0, 0, 0, 0, 1060.66, -1060.6603)
+}
+point_count = 9
 
 [node name="Arena" type="Node2D" unique_id=703426211 node_paths=PackedStringArray("turret_path", "reverse_turret_path", "visuals")]
 script = ExtResource("1_fp5lk")
@@ -59,13 +65,15 @@ knockback_strength = 1000.0
 polygon = PackedVector2Array(1500, 0, 1060.6602, 1060.6602, -6.556708e-05, 1500, -1060.6602, 1060.6602, -1500, -0.00013113416, -1060.6603, -1060.66, 1.7887322e-05, -1500, 1060.66, -1060.6603)
 
 [node name="ExternalWall" type="StaticBody2D" parent="ArenaVisuals" unique_id=825141524]
+collision_layer = 0
+collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ArenaVisuals/ExternalWall" unique_id=294453268]
 build_mode = 1
 polygon = PackedVector2Array(1061.3671, -1061.3674, 1501, 0, 1061.3673, 1061.3673, -6.866455e-05, 1501, -1061.3673, 1061.3673, -1501, -0.0001296997, -1061.3673, -1061.3672, 1.5258789e-05, -1501)
 
 [node name="TurretPath" type="Path2D" parent="." unique_id=653282723]
-curve = SubResource("Curve2D_y3xcv")
+curve = SubResource("Curve2D_t7yvt")
 
 [node name="ReverseTurretPath" type="Path2D" parent="." unique_id=2059846557]
-curve = SubResource("Curve2D_y3xcv")
+curve = SubResource("Curve2D_11not")

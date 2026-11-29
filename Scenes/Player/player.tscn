@@ -73,7 +73,7 @@ metadata/_custom_type_script = "uid://dve1ktyxyi1gw"
 [node name="MovementComponent" type="Node" parent="PlayerComponents" unique_id=1759838389]
 unique_name_in_owner = true
 script = ExtResource("3_mtuoh")
-decay_coefficient = 1.2
+decay_coefficient = 2.0
 knockback_decay_coefficient = 24.0
 metadata/_custom_type_script = "uid://cl3bqv10f2aoe"
 
