@@ -9,7 +9,8 @@ func _enter_tree() -> void:
 	body = get_parent() as Enemy
 	var radius = get_child(0) as CollisionShape2D
 	radius.scale = Vector2(radius_size,radius_size)
-	EventSystem.player_died.connect(disable_explode)
+	EventSystem.STA_change_stage.connect(disable_explode)
+	#EventSystem.player_died.connect(disable_explode)
 # Could probably add better effects to this
 func explode() -> void: 
 	var damage = DamageSource.new(explosion_damage, body.enemy_stats.enemy_damage_type, DamageSource.DamageSourceType.ENEMY, body.enemy_stats.shift_color,body)
