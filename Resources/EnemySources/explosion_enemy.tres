@@ -30,5 +30,5 @@ enemy_name = "Martyrdom"
 enemy_scene = ExtResource("2_wwrj6")
 base_enemy_stats = SubResource("Resource_rhivg")
 spawn_animation_data = SubResource("Resource_3r456")
-spawn_weight = 2.0
+spawn_weight = 0.5
 metadata/_custom_type_script = "uid://mahujeywww5p"

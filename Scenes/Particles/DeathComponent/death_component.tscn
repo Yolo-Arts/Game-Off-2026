@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b0yncx5ihfueh"]
+
+[ext_resource type="Script" uid="uid://bqe8im2dmbqpe" path="res://Scenes/Particles/DeathComponent/death_component.gd" id="1_c51pn"]
+
+[node name="DeathComponent" type="Node2D" unique_id=1587679720]
+script = ExtResource("1_c51pn")

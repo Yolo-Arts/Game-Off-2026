@@ -14,6 +14,10 @@ var hit_flash_tween: Tween
 const FUEL_PICKUP = preload("uid://ce8424hmrm8l7")
 const ENERGY_PICKUP = preload("uid://p73pjvontcjs")
 
+signal enemy_killed
+
+var target_lerper: float = 0.0
+
 func _ready() -> void:
 	add_to_group("enemies")
 	health_component.setup(self)
@@ -22,10 +26,13 @@ func _ready() -> void:
 	enemy_sprite.material = enemy_sprite.material.duplicate()
 	
 	if enemy_stats.shift_color == DamageSource.ShiftColor.RED:
+		target_lerper = 1.00
 		enemy_sprite.material.set_shader_parameter("lerper", 1.0)
 	elif enemy_stats.shift_color == DamageSource.ShiftColor.BLUE:
+		target_lerper = 0.0
 		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
 	elif enemy_stats.shift_color == DamageSource.ShiftColor.NONE or enemy_stats.shift_color == DamageSource.ShiftColor.GOLD:
+		target_lerper = 3.0
 		enemy_sprite.material.set_shader_parameter("lerper", 3.0)
 	
 	
@@ -49,18 +56,11 @@ func take_damage(damage_source: DamageSource, propogating: bool = false) -> void
 	health_component.take_damage(damage_source)
 	EventSystem.enemy_hit.emit(self, damage_source)
 	
-	var target_lerper: float = 0.0
 	#if not propogating:
 		#pass
 		##Juicee.flicker(self, 0.2, Color(1.0, 1.0, 1.0, 0.369), 0.2)
 		##Juicee.flash(self)
 	
-	if enemy_stats.shift_color == DamageSource.ShiftColor.RED:
-		target_lerper = 1.00
-	elif enemy_stats.shift_color == DamageSource.ShiftColor.BLUE:
-		target_lerper = 0.0
-	elif enemy_stats.shift_color == DamageSource.ShiftColor.GOLD:
-		target_lerper = 3.0
 	
 	var mat := enemy_sprite.material as ShaderMaterial
 	mat.set_shader_parameter("lerper", 2.0)
@@ -88,7 +88,11 @@ func die() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	EventSystem.enemy_died.emit(self)
-	ObjectPool.spawn(ObjectPool.explosion_scene, global_position)
+	enemy_sprite.material = enemy_sprite.material.duplicate()
+	enemy_sprite.material.set_shader_parameter("lerper", target_lerper)
+	enemy_killed.emit()
+	#ObjectPool.spawn(ObjectPool.explosion_scene, global_position)
+	
 	
 	# TODO Add enemy death SFX
 	Pickups.spawn(Enums.CurrencyType.GEAR, global_position, enemy_stats.drop)

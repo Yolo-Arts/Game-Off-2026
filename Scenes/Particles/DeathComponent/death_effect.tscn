@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bkfnfm8qavxws"]
+
+[ext_resource type="Script" uid="uid://dffks81ppcvm8" path="res://Scenes/Particles/DeathComponent/death_effect.gd" id="1_tpuys"]
+[ext_resource type="Texture2D" uid="uid://cgs3aoe7dwymq" path="res://icon.svg" id="2_q4tc1"]
+
+[sub_resource type="Curve" id="Curve_w6pji"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.33756348, 0.7384616), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="DeathEffect" type="Node2D" unique_id=2026109536]
+z_index = 5
+script = ExtResource("1_tpuys")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=81605602]
+emitting = false
+amount = 1
+texture = ExtResource("2_q4tc1")
+lifetime = 0.5
+one_shot = true
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, 1500)
+initial_velocity_min = 400.0
+initial_velocity_max = 500.0
+angular_velocity_min = -900.0
+angular_velocity_max = 900.0
+scale_amount_min = 7.0
+scale_amount_max = 7.0
+scale_amount_curve = SubResource("Curve_w6pji")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=188948940]

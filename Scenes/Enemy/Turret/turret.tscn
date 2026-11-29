@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="4_bc3om"]
 [ext_resource type="Material" uid="uid://dfehdbc8jqou4" path="res://Assets/Enemy/gradient_maps/blue_red_gradient_map.tres" id="4_hoivn"]
 [ext_resource type="Texture2D" uid="uid://y6ohloeokf5" path="res://Assets/Enemy/basic_enemy/enemy_1_walk-Sheet.png" id="9_u5aoo"]
+[ext_resource type="PackedScene" uid="uid://b0yncx5ihfueh" path="res://Scenes/Particles/DeathComponent/death_component.tscn" id="10_bc3om"]
 
 [sub_resource type="Resource" id="Resource_rjveq"]
 script = ExtResource("3_u5aoo")
@@ -87,9 +88,8 @@ script = ExtResource("1_fdcpu")
 script = ExtResource("2_1bmqv")
 knockback_decay_coefficient = 14.0
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=705213623 node_paths=PackedStringArray("enemy")]
+[node name="Hitbox" type="Area2D" parent="." unique_id=705213623]
 script = ExtResource("3_31cxd")
-enemy = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=543655292]
 scale = Vector2(3.2, 3.2)
@@ -110,3 +110,6 @@ sprite_frames = SubResource("SpriteFrames_bc3om")
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1482211348]
 unique_name_in_owner = true
 position = Vector2(123, -4)
+
+[node name="DeathComponent" parent="." unique_id=1587679720 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("10_bc3om")]
+animated_sprite = NodePath("../Node2D/EnemySprite")
