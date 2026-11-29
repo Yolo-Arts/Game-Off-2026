@@ -10,7 +10,7 @@ max_health = 1.0
 damage = 20.0
 knockback = 0.0
 speed = 1000.0
-opposite_speed = 500.0
+opposite_speed = 350.0
 metadata/_custom_type_script = "uid://cee3blfn2lg47"
 
 [resource]

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://hcqv4q6f1c3j" path="res://Assets/Enemy/brain_enemy/brain_enemy_red-Sheet.png" id="7_fcpfq"]
 [ext_resource type="Script" uid="uid://b6g202tvlwed1" path="res://Game/EnemyComponents/enemy_hitbox_component.gd" id="8_lb2hv"]
 [ext_resource type="Script" uid="uid://16pk50m15nj5" path="res://Game/EnemyComponents/explosion_component.gd" id="9_fcpfq"]
+[ext_resource type="PackedScene" uid="uid://b0yncx5ihfueh" path="res://Scenes/Particles/DeathComponent/death_component.tscn" id="10_o04l0"]
 
 [sub_resource type="Resource" id="Resource_0qdn8"]
 script = ExtResource("2_xyqxb")
@@ -122,3 +123,8 @@ explosion_damage = 10.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRadius" unique_id=1618181048]
 scale = Vector2(25, 25)
 shape = SubResource("CircleShape2D_5v6lt")
+
+[node name="DeathComponent" parent="." unique_id=1587679720 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("10_o04l0")]
+animated_sprite = NodePath("../AnimationShake/ScalePivot/Node2D/EnemySprite")
+
+[connection signal="enemy_killed" from="." to="DeathComponent" method="_on_enemy_enemy_killed"]

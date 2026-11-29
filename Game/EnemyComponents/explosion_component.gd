@@ -13,6 +13,7 @@ func _enter_tree() -> void:
 	#EventSystem.player_died.connect(disable_explode)
 # Could probably add better effects to this
 func explode() -> void: 
+	ObjectPool.spawn(ObjectPool.explosion_scene, global_position)
 	var damage = DamageSource.new(explosion_damage, body.enemy_stats.enemy_damage_type, DamageSource.DamageSourceType.ENEMY, body.enemy_stats.shift_color,body)
 	var found: Dictionary[Variant,bool] = {}
 	for target : Area2D in get_overlapping_areas():
