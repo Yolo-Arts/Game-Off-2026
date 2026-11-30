@@ -20,10 +20,8 @@ const TREE = [
 			#["energy_recharge_1"],
 		]],
 		["fuel_2", [
-			["BossFights/heart_boss_fight", [
-				["fuel_3", [
-					["fuel_4"],
-				]],
+			["fuel_3", [
+				["fuel_4"],
 			]],
 		]],
 		["missile_unlock", [

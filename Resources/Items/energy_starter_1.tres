@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bykgb1lndlp4g"]
 
-[ext_resource type="Texture2D" uid="uid://jkslcmlhqkam" path="res://Assets/Icons/Skill Tree/projectile_recharge.png" id="1_jtexg"]
+[ext_resource type="Texture2D" uid="uid://dk1urf5p2iadk" path="res://Assets/Icons/Skill Tree/start_battery_1.png" id="1_jtexg"]
 [ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_7ot31"]
 [ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_ygu7p"]
 [ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_ogm51"]

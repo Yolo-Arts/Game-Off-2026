@@ -4308,7 +4308,7 @@ point_count = 2
 offsets = PackedFloat32Array(0, 0.2361111, 1)
 colors = PackedColorArray(1, 0.84705883, 0.105882354, 1, 1, 0.7069092, 0.10677081, 1, 1, 0.7058824, 0.105882354, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j2id8"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y47jh"]
 
 [sub_resource type="Animation" id="Animation_34lc6"]
 length = 0.001
@@ -4828,7 +4828,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(350, 100)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/focus = SubResource("StyleBoxEmpty_j2id8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y47jh")
 btn_text = "Keep Playing"
 outline_thickness = 5.0
 outline_color = Color(0.8627451, 0.8627451, 0, 1)
