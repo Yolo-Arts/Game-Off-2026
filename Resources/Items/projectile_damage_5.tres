@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://87cnl2q82b7s"]
 
-[ext_resource type="Texture2D" uid="uid://b3wq3ve61negs" path="res://Assets/Icons/Skill Tree/damage_increase_4.png" id="1_e8sms"]
+[ext_resource type="Texture2D" uid="uid://dmycepw1gcn6n" path="res://Assets/Icons/Skill Tree/damage_increase_5.png" id="1_e8sms"]
 [ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_wmuj8"]
 [ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_6o00f"]
 [ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_mnfsc"]
