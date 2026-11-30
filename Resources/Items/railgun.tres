@@ -25,5 +25,6 @@ display_name = "Railgun"
 description = "Makes bullets travel at light speed. {ZOOOOM}"
 icon = ExtResource("1_p23bc")
 modifiers = Array[ExtResource("1_qdimx")]([SubResource("Resource_l30q5")])
+shape_type = 1
 text_injections = Array[ExtResource("4_ooyl8")]([SubResource("Resource_s0p0v")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"
