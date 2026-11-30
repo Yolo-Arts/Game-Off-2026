@@ -2173,7 +2173,7 @@ metadata/_custom_type_script = "uid://c7oiewnc7dmin"
 libraries/ = SubResource("AnimationLibrary_m550x")
 autoplay = &"ship_color_shift"
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1969562542]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Node2D" unique_id=1969562542]
 position = Vector2(1271.9999, 686.0001)
 rotation = 2.0973992
 scale = Vector2(1.0000001, 1.0000001)
@@ -2190,7 +2190,7 @@ scale_amount_max = 6.0
 scale_amount_curve = SubResource("Curve_sckgu")
 color_ramp = SubResource("Gradient_kwgso")
 
-[node name="MouseParallaxComponent" type="Node" parent="CPUParticles2D" unique_id=1569074620]
+[node name="MouseParallaxComponent" type="Node" parent="Node2D/CPUParticles2D" unique_id=1569074620]
 script = ExtResource("6_8dicw")
 max_offset = Vector2(60, 40)
 metadata/_custom_type_script = "uid://c7oiewnc7dmin"
