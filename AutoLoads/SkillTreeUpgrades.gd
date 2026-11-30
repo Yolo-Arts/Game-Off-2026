@@ -24,10 +24,12 @@ const TREE = [
 				["fuel_4"],
 			]],
 		]],
-		["missile_unlock", [
-			["missile_count"],
-			["missile_damage_1"],
-			["missile_explosion_radius_1"],
+		["Enemy/explosive_enemy_unlock", [
+			["missile_unlock", [
+				["missile_count"],
+				["missile_damage_1"],
+				["missile_explosion_radius_1"],
+			]],
 		]],
 		#["BossFights/test_boss_fight_1"],
 	]],

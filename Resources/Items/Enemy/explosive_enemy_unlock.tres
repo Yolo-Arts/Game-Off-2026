@@ -18,6 +18,12 @@ script = ExtResource("3_50brm")
 initial_price = 15
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
+[sub_resource type="Resource" id="Resource_vyjxo"]
+script = ExtResource("5_thcuj")
+text = "explode"
+color = Color(1, 0.015318394, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
 [sub_resource type="Resource" id="Resource_lj5ah"]
 script = ExtResource("5_thcuj")
 text = "3x"
@@ -28,7 +34,7 @@ metadata/_custom_type_script = "uid://bigogxmuptah4"
 script = ExtResource("4_v2ivr")
 id = "explosive_enemy"
 display_name = "Explosive Enemies!"
-description = "Unlocks enemies that explode. Deals damage to other enemies in range. 
+description = "Unlocks enemies that {explode}! Deals damage to other enemies in range. 
 
 Drops {3x} more 
 {GEARS}  than normal enemies."
@@ -36,5 +42,5 @@ icon = ExtResource("2_50brm")
 action = SubResource("Resource_fsx2o")
 shape_type = 3
 price_data_array = Array[ExtResource("3_50brm")]([SubResource("Resource_ynnir")])
-text_injections = Array[ExtResource("5_thcuj")]([SubResource("Resource_lj5ah"), ExtResource("6_vp3cv")])
+text_injections = Array[ExtResource("5_thcuj")]([SubResource("Resource_vyjxo"), SubResource("Resource_lj5ah"), ExtResource("6_vp3cv")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"
