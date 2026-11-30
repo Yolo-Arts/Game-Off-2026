@@ -101,6 +101,7 @@ const TREE = [
 					["currency_range_pickup_2"],
 		]], 
 	]],
+	["BossFights/end_game"]
 ]
 
 

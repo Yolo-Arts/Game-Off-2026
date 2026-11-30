@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://wbstvabky2se"]
+
+[ext_resource type="Texture2D" uid="uid://drvhxfx2uhamh" path="res://Assets/PlayerSpaceship/player.png" id="1_ubhd0"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_qpyly"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_bij0y"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_ohx1a"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_ypo21"]
+
+[sub_resource type="Resource" id="Resource_r3s6y"]
+script = ExtResource("3_bij0y")
+initial_price = 5000
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_bw7c7"]
+script = ExtResource("3_bij0y")
+currency = 1
+initial_price = 500
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[resource]
+script = ExtResource("4_ohx1a")
+id = "WinGame"
+display_name = "Space Shifter"
+description = "Beat the game!"
+icon = ExtResource("1_ubhd0")
+will_change_scene = true
+target_scene = 7
+shape_type = 1
+price_data_array = Array[ExtResource("3_bij0y")]([SubResource("Resource_r3s6y"), SubResource("Resource_bw7c7")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

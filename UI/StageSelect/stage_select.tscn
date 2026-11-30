@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c7rwt7vctgoqk" path="res://UI/Buttons/menu_button.tscn" id="7_kg2ur"]
 [ext_resource type="Texture2D" uid="uid://cucqbf17l8kd1" path="res://Assets/Icons/Main Menu/dinkie-icons_exit.png" id="8_4y2gm"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t57cg"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l87wm"]
 
 [node name="StageSelect" type="Control" unique_id=1848244926]
 layout_mode = 3
@@ -259,7 +259,7 @@ custom_minimum_size = Vector2(350, 100)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_t57cg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l87wm")
 menu_icon = ExtResource("8_4y2gm")
 btn_text = "Back"
 outline_thickness = 5.0
