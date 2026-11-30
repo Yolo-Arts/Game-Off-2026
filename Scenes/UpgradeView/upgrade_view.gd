@@ -8,6 +8,7 @@ func _ready() -> void:
 	SaveManager.save_data()
 	setup_currency_count_container(Currencies._by_type)
 	Globals.current_stage = StageConfig.Keys.UpgradeView
+	EventSystem.close_skill_tree.connect(close_skill_tree)
 
 func setup_currency_count_container(dict: Dictionary) -> void:
 	for key in dict:
@@ -21,12 +22,13 @@ func setup_currency_count_container(dict: Dictionary) -> void:
 func _on_back_to_main_menu_button_pressed():
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.MainMenu)
 	#await skill_tree.close()
-	skill_tree.close()
+	close_skill_tree()
 
 
 func _on_play_button_pressed():
-	EventSystem.STA_change_stage.emit(StageConfig.Keys.Main)
-	skill_tree.close()
+	#EventSystem.STA_change_stage.emit(StageConfig.Keys.Main)
+	EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.StageSelect)
+	#skill_tree.close()
 
 
 func _on_increase_currency_pressed():
@@ -35,3 +37,6 @@ func _on_increase_currency_pressed():
 
 func _on_reset_upgrades_pressed() -> void:
 	SkillTreeUpgrades.reset()
+
+func close_skill_tree() -> void:
+	skill_tree.close()

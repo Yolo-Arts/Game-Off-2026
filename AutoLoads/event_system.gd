@@ -58,3 +58,5 @@ signal dash_ready
 
 signal fuel_picked_up
 signal energy_picked_up
+
+signal close_skill_tree
