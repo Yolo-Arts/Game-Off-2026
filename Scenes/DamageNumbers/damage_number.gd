@@ -2,9 +2,9 @@ class_name damage_number extends Label
 
 signal complete(node)
 
-func display(_val : int) -> void:
+func display(_val : int, color: Color = Color.WHITE) -> void:
 	text = str(_val)
-	self_modulate = Color.WHITE
+	self_modulate = color
 	scale = Vector2.ONE * 2.5
 	modulate.a = 1.0
 	
