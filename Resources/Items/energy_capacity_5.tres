@@ -26,7 +26,7 @@ metadata/_custom_type_script = "uid://bigogxmuptah4"
 
 [resource]
 script = ExtResource("4_icgmj")
-id = "e_capacity_3"
+id = "e_capacity_5"
 display_name = "Battery Size"
 description = "Raise max {energy capacity} 
 by [500%]"

@@ -31,6 +31,10 @@ const TREE = [
 		]],
 		#["BossFights/test_boss_fight_1"],
 	]],
+	["arena_size_1", [
+		["arena_size_2"],
+		["arena_sides"]
+	]],
 	["energy_recharge_1", [
 		["energy_recharge_2"],
 		["energy_capacity_1", [
@@ -107,7 +111,7 @@ const TREE = [
 					["currency_range_pickup_2"],
 		]], 
 	]],
-	["BossFights/end_game"]
+	["BossFights/end_game"],
 ]
 
 

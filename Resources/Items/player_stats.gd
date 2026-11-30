@@ -42,6 +42,7 @@ class_name PlayerStats extends Resource
 @export var ram_bullet_energy_increase: float = 0.0
 @export var ram_bullet_fuel_increase: float = 0.0
 @export var unlocked_turrets: int = 1
+@export_group("Missiles")
 @export var unlocked_missiles: int = 0
 @export var missile_count: int = 10
 @export var missile_speed: float = 3000.0
@@ -55,11 +56,16 @@ class_name PlayerStats extends Resource
 @export var dash_cooldown: float = 3.0
 @export var dash_speed: float = 2400.0
 
+@export_group("Other")
 @export var max_pierce: int = 1
 
 @export var fuel_pickup_amount_percentage: float = 0.2
 @export var pickup_spawn_chance: float = 0.2
 @export var energy_pickup_amount: float = 20
+
+@export_group("Arena")
+@export var arena_size_radius: int = 1500
+@export var arena_sides: int = 3
 
 func get_computed_damage(shoot: bool = false) -> float:
 	var final_damage: float = damage if not shoot else shot_damage
