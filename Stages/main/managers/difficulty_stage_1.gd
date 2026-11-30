@@ -58,7 +58,7 @@ func on_tier_changed(tier: int) -> void:
 			#allowed_enemies = [&"projectile_enemy", &"turret", &"gold_enemy", &"segment"] 
 		_: # (increase by 10% of everything each 30 seconds :thinking: )
 			# TODO kill all enemies when portal spawns.
-			spawn_portal(StageConfig.Keys.MainMenu)
+			spawn_portal(StageConfig.Keys.Stage2)
 			hp_multiplier *= 1.1
 			damage_multiplier *= 1.1
 			spawn_rate_multiplier = 0

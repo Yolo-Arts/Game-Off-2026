@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://clng8n2lgd1ul"]
+
+[ext_resource type="PackedScene" uid="uid://cqguftua63irx" path="res://Stages/main/main.tscn" id="1_nonua"]
+[ext_resource type="Script" uid="uid://d3e1pym5snl33" path="res://Stages/main/managers/difficulty_stage_2.gd" id="2_3fjc8"]
+
+[node name="Main" unique_id=1485435742 instance=ExtResource("1_nonua")]
+
+[node name="DifficultyManager" parent="." index="3" unique_id=459189133]
+script = ExtResource("2_3fjc8")
