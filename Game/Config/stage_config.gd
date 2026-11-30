@@ -8,6 +8,7 @@ enum Keys {
 	HeartBoss,
 	LarryBoss,
 	Stage2,
+	EndScreen,
 }
 
 static func get_stage(stage_key:Keys) -> Node:
@@ -21,4 +22,5 @@ const STAGE_PATHS := {
 	Keys.HeartBoss: "uid://c7nanxoku28we",
 	Keys.LarryBoss: "uid://bysod6iwo1r8x",
 	Keys.Stage2: "uid://clng8n2lgd1ul",
+	Keys.EndScreen: "uid://osxjd3unhior",
 }
