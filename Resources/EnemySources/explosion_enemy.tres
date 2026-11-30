@@ -27,6 +27,7 @@ script = ExtResource("1_c7cnl")
 enemy_id = &"explosion_enemy"
 enemy_group_id = &"normal"
 enemy_name = "Martyrdom"
+unlocked = false
 enemy_scene = ExtResource("2_wwrj6")
 base_enemy_stats = SubResource("Resource_rhivg")
 spawn_animation_data = SubResource("Resource_3r456")

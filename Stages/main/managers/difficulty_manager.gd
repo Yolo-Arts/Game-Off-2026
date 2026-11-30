@@ -21,7 +21,7 @@ func on_tier_changed(tier: int) -> void:
 			hp_multiplier = 1.0
 			damage_multiplier = 1.0
 			spawn_rate_multiplier = 1.0
-			allowed_enemies = [&"gold_enemy"]
+			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy"]
 		#1: # 0:30 - 1:00
 			#hp_multiplier = 1.1
 			#damage_multiplier = 1.1

@@ -41,6 +41,11 @@ func pick_enemy(enemies: Array[EnemyData]) -> EnemyData:
 		if not enemy.unlocked:
 			weights.append(0.0)
 			continue
+		
+		if not (enemy.enemy_id in difficulty_manager.allowed_enemies):
+			weights.append(0.0)
+			continue
+		
 		weights.append(enemy.spawn_weight)
 	var random_index: int = rng.rand_weighted(weights)
 	return enemies[random_index]
@@ -76,6 +81,10 @@ func create_formation(amount: int) -> Array[EnemyData]:
 func spawn_next_formation() -> void:
 	if player.is_dead:
 		return
+	
+	if difficulty_manager.spawn_rate_multiplier == 0:
+		return
+	
 	var stats: PlayerStats = player.get_current_stats()
 	var number_of_enemies: int = max(1 ,randi_range(stats.enemies_per_wave.x, stats.enemies_per_wave.y))
 	var enemies_to_spawn = create_formation(number_of_enemies)
