@@ -15,16 +15,6 @@ extends Bulletin
 @onready var stage_select_margin_container = %StageSelectMarginContainer
 
 func _ready() -> void:
-	stage_one_btn.mouse_entered.connect(_on_button_hover)
-	stage_two_btn.mouse_entered.connect(_on_button_hover)
-	stage_three_btn.mouse_entered.connect(_on_button_hover)
-	stage_endless_btn.mouse_entered.connect(_on_button_hover)
-	
-	stage_one_btn.mouse_exited.connect(_on_button_exit_hover)
-	stage_two_btn.mouse_exited.connect(_on_button_exit_hover)
-	stage_three_btn.mouse_exited.connect(_on_button_exit_hover)
-	stage_endless_btn.mouse_exited.connect(_on_button_exit_hover)
-	
 	animate_stage_select_container()
 
 func animate_stage_select_container(reversed: bool = false) -> void:
@@ -45,23 +35,71 @@ func _on_back_btn_pressed():
 func _on_stage_one_btn_pressed():
 	animate_stage_select_container(true)
 	EventSystem.close_skill_tree.emit()
+	button_clicked_animation(stage_one_btn)
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.Main)
 
 func _on_stage_two_btn_pressed():
 	animate_stage_select_container(true)
 	EventSystem.close_skill_tree.emit()
+	button_clicked_animation(stage_two_btn)
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.Stage2)
 
 
 func _on_stage_three_btn_pressed():
-	pass # Replace with function body.
+	button_clicked_animation(stage_three_btn)
 
 
 func _on_stage_endless_btn_pressed():
-	pass # Replace with function body.
+	button_clicked_animation(stage_endless_btn)
 
-func _on_button_hover() -> void:
-	pass
 
-func _on_button_exit_hover() -> void:
-	pass
+func button_clicked_animation(btn: TextureButton) -> void:
+	Jumper.jump(btn, Vector2.UP, 8, 0.1)
+
+func _on_button_hover(btn: TextureButton) -> void:
+	var tween: Tween = create_tween()
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.set_trans(Tween.TRANS_ELASTIC)
+	
+	tween.tween_property(btn, "offset_transform_scale", Vector2(1.05, 1.05), 0.2)
+
+
+func _on_button_exit_hover(btn: TextureButton) -> void:
+	var tween: Tween = create_tween()
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.set_trans(Tween.TRANS_ELASTIC)
+	
+	tween.tween_property(btn, "offset_transform_scale", Vector2(1.0, 1.0), 0.2)
+
+
+func _on_stage_one_btn_mouse_entered():
+	_on_button_hover(stage_one_btn)
+
+
+func _on_stage_two_btn_mouse_entered():
+	_on_button_hover(stage_two_btn)
+
+
+
+func _on_stage_three_btn_mouse_entered():
+	_on_button_hover(stage_three_btn)
+
+
+func _on_stage_endless_btn_mouse_entered():
+	_on_button_hover(stage_endless_btn)
+
+
+func _on_stage_one_btn_mouse_exited():
+	_on_button_exit_hover(stage_one_btn)
+
+
+func _on_stage_two_btn_mouse_exited():
+	_on_button_exit_hover(stage_two_btn)
+
+
+func _on_stage_three_btn_mouse_exited():
+	_on_button_exit_hover(stage_three_btn)
+
+
+func _on_stage_endless_btn_mouse_exited():
+	_on_button_exit_hover(stage_endless_btn)
