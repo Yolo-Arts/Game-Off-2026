@@ -741,6 +741,8 @@ angular_velocity_min = 200.0
 angular_velocity_max = 200.0
 orbit_velocity_min = 0.2
 orbit_velocity_max = 0.5
+scale_amount_min = 3.0
+scale_amount_max = 3.0
 scale_amount_curve = SubResource("Curve_sckgu")
 color_ramp = SubResource("Gradient_kwgso")
 
@@ -749,7 +751,7 @@ position = Vector2(-1, -1.9999962)
 scale = Vector2(2, 1)
 sprite_frames = SubResource("SpriteFrames_sckgu")
 autoplay = "default"
-frame_progress = 0.7399923
+frame_progress = 0.4173
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=827461405]
 shape = SubResource("CircleShape2D_sckgu")
