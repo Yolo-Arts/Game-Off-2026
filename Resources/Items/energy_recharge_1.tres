@@ -29,7 +29,7 @@ script = ExtResource("4_qilw7")
 id = "ER1"
 display_name = "Energy Recharge"
 description = "Increase ship {energy recharge} through ramming 
-by [+100]"
+by [+300]"
 icon = ExtResource("1_ggrve")
 modifiers = Array[ExtResource("2_1711w")]([SubResource("Resource_354lq")])
 max_level = 4

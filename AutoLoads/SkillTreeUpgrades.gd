@@ -34,17 +34,25 @@ const TREE = [
 	["energy_recharge_1", [
 		["energy_recharge_2"],
 		["energy_capacity_1", [
-			["energy_capacity_2"],
 			["energy_regen_1", [
 				["shot_cost", [
 					["increase_max_pierce"],
 					["railgun"],
 				]],
 			]],
-		]],
-		["energy_starter_1", [
-			["energy_starter_2"],
-			["energy_regen_1"],
+			["energy_capacity_2", [
+				["energy_capacity_3", [
+					["energy_capacity_4", [
+						["energy_capacity_5", [
+							["energy_starter_5"],
+						]],
+						["energy_starter_4"],
+					]],
+					["energy_starter_3"],
+				]],
+				["energy_starter_2"],
+			]],
+			["energy_starter_1"],
 		]],
 	]],
 	["beefier_hull", [

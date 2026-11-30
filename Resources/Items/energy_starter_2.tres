@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_354lq"]
 script = ExtResource("2_tkedi")
 stat = "starting_energy"
-add = 30.0
+add = 50.0
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
@@ -32,8 +32,10 @@ description = "Start each game with
 [50] {energy}"
 icon = ExtResource("1_i0xf5")
 modifiers = Array[ExtResource("2_tkedi")]([SubResource("Resource_354lq")])
+max_level = 3
+min_level_to_unlock_children = 3
 price_data_array = Array[ExtResource("3_87vj5")]([SubResource("Resource_muvpr")])
-initial_increment_value = 20.0
-increment_value = 20.0
+initial_increment_value = 50.0
+increment_value = 50.0
 text_injections = Array[ExtResource("5_a30xn")]([SubResource("Resource_v54o1")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"
