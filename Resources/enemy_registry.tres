@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://cekse2i4k64uc" path="res://Resources/EnemySources/segment_enemy.tres" id="3_063dc"]
 [ext_resource type="Script" uid="uid://dgl2hpf6fa4x6" path="res://Resources/enemy_registry.gd" id="3_74u1i"]
 [ext_resource type="Resource" uid="uid://c8lecyg4ruur7" path="res://Resources/EnemySources/test_gold_enemy.tres" id="3_fba7i"]
+[ext_resource type="Resource" uid="uid://c001b7rxoii21" path="res://Resources/EnemySources/tank_enemy.tres" id="6_8ffuk"]
 [ext_resource type="Resource" uid="uid://8glsidw3bu7o" path="res://Resources/EnemySources/turret_enemy.tres" id="7_ii76l"]
 
 [resource]
@@ -18,6 +19,7 @@ enemies = Dictionary[StringName, ExtResource("1_pe4qc")]({
 &"laser_straight": ExtResource("2_c01xx"),
 &"projectile_enemy": ExtResource("2_74u1i"),
 &"segment": ExtResource("3_063dc"),
+&"tank": ExtResource("6_8ffuk"),
 &"testenemy": ExtResource("2_fba7i"),
 &"turret": ExtResource("7_ii76l")
 })

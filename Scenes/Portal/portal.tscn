@@ -733,6 +733,7 @@ shader_parameter/shake_block_size = 10.0
 shader_parameter/shake_color_rate = 0.0050000002375
 
 [node name="Portal" type="Area2D" unique_id=29236242]
+collision_mask = 2
 script = ExtResource("1_hcp0q")
 stage_to_change_to = 1
 

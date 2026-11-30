@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b2imo5n42mf5v"]
+
+[ext_resource type="PackedScene" uid="uid://do4uq2uieplq2" path="res://Scenes/Enemy/enemy.tscn" id="1_d2gfa"]
+[ext_resource type="Texture2D" uid="uid://cgs3aoe7dwymq" path="res://icon.svg" id="2_qadbg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_id0of"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qadbg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Tank" unique_id=437048349 instance=ExtResource("1_d2gfa")]
+
+[node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" parent_id_path=PackedInt32Array(892844730) index="0" unique_id=823058831]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_id0of")
+frame_progress = 0.0
