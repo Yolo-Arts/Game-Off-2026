@@ -2,8 +2,24 @@
 
 [ext_resource type="Script" uid="uid://bv3ifttjbpx3" path="res://Scenes/Enemy/EnemyLarryJr/segment_maker.gd" id="1_qn38r"]
 [ext_resource type="PackedScene" uid="uid://bn0dal5puc38l" path="res://Scenes/Enemy/EnemyLarryJr/segment.tscn" id="2_21p77"]
+[ext_resource type="Script" uid="uid://5tohkhxkc40i" path="res://Resources/enemy_spawn_animation_data/enemy_spawn_animation_texture_data.gd" id="3_n3e1f"]
+[ext_resource type="Texture2D" uid="uid://crn61yti5uymy" path="res://Assets/Enemy/worm_enemy/spawn_animations/worm_enemy_torso_upper_spawn_fill.png" id="3_xjjhi"]
+[ext_resource type="PackedScene" uid="uid://dbabsmode2qmf" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_animation.tscn" id="4_7ue2i"]
+[ext_resource type="Texture2D" uid="uid://dphsltc3cc808" path="res://Assets/Enemy/worm_enemy/spawn_animations/worm_enemy_torso_upper_spawn.png" id="4_tt0im"]
+[ext_resource type="Texture2D" uid="uid://dqxonrxvjlksv" path="res://Assets/Enemy/worm_enemy/spawn_animations/worm_enemy_torso_upper_spawn_zoom.png" id="6_klfj1"]
+
+[sub_resource type="Resource" id="Resource_klfj1"]
+script = ExtResource("3_n3e1f")
+glitch_texture = ExtResource("4_tt0im")
+zoom_texture = ExtResource("6_klfj1")
+fill_texture = ExtResource("3_xjjhi")
+rotate = true
+metadata/_custom_type_script = "uid://5tohkhxkc40i"
 
 [node name="SegmentMaker" type="Node2D" unique_id=675194751]
 script = ExtResource("1_qn38r")
 segment_scene = ExtResource("2_21p77")
 segment_range = Vector2i(8, 12)
+distance_between = 80.0
+spawn_animation_data = SubResource("Resource_klfj1")
+spawn_animation_scene = ExtResource("4_7ue2i")

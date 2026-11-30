@@ -12,24 +12,6 @@ var orbit_direction: int = 1
 
 var do_circle: bool = true
 
-func _ready() -> void:
-	add_to_group("enemies")
-	health_component.setup(self)
-	movement_component.setup(self, rotates_visual)
-	hitbox.setup(self, enemy_stats)
-	enemy_sprite.material = enemy_sprite.material.duplicate()
-	
-	if enemy_stats.shift_color == DamageSource.ShiftColor.RED:
-		enemy_sprite.material.set_shader_parameter("lerper", 1.0)
-	elif enemy_stats.shift_color == DamageSource.ShiftColor.BLUE:
-		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
-	elif enemy_stats.shift_color == DamageSource.ShiftColor.NONE:
-		enemy_sprite.material.set_shader_parameter("lerper", 0.0)
-	
-	EventSystem.player_shifted.connect(update_dimension_speed)
-	var player: Player = get_tree().get_first_node_in_group("player") as Player
-	if player:
-		update_dimension_speed(player.shift_color)
 
 	
 
