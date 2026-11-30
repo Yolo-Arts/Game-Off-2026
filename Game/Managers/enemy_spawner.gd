@@ -59,6 +59,7 @@ func is_radius_empty(enemy_position: Vector2, radius: float) -> bool:
 	var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
 	var shape: CircleShape2D = CircleShape2D.new()
+	query.collision_mask = 0b01111111
 	shape.radius = radius
 	query.shape = shape
 	query.transform = Transform2D(0.0, enemy_position)

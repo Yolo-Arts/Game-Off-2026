@@ -65,8 +65,8 @@ knockback_strength = 1000.0
 polygon = PackedVector2Array(1500, 0, 1060.6602, 1060.6602, -6.556708e-05, 1500, -1060.6602, 1060.6602, -1500, -0.00013113416, -1060.6603, -1060.66, 1.7887322e-05, -1500, 1060.66, -1060.6603)
 
 [node name="ExternalWall" type="StaticBody2D" parent="ArenaVisuals" unique_id=825141524]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 128
+collision_mask = 2
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ArenaVisuals/ExternalWall" unique_id=294453268]
 build_mode = 1
