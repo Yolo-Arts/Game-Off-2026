@@ -1,5 +1,6 @@
 extends ProjectileEnemy
 
+
 func die() -> void:
 	Globals.beat_boss = true
 	SkillTreeUpgrades.complete_active_scene_item()
@@ -15,6 +16,9 @@ func die() -> void:
 		if is_instance_valid(proj):
 			proj.queue_free()
 	ring_projectiles.clear()
+	
+	SaveManager.data.stage_two_unlocked = true
+	SaveManager.save_data()
 	
 	super.die()
 

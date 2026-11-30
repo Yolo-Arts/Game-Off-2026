@@ -9,3 +9,7 @@ class_name SaveData
 
 # Dictionary[String, UpgradeSaveData]
 @export var upgrade_save_data: Dictionary = {}
+
+@export var stage_two_unlocked: bool = false
+@export var stage_three_unlocked: bool = false
+@export var endless_unlocked: bool = false
