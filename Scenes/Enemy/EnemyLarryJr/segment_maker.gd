@@ -5,6 +5,7 @@ class_name SegmentMaker extends Node2D
 @export var distance_between: float = 64
 @export var enemy_stats: EnemyStats
 @export var spawn_animation_data: EnemySpawnAnimationTextureData
+@export var head_spawn_animation_data: EnemySpawnAnimationTextureData
 @export var spawn_animation_scene: PackedScene
 
 func _ready() -> void:
@@ -32,8 +33,10 @@ func _ready() -> void:
 				spawn_color = MyColors.RED
 			_:
 				spawn_color = Color.WHITE 
-
-		anim.animate(spawn_animation_data, number_of_segments, spawn_color)
+		if i == 0:
+			anim.animate(head_spawn_animation_data, number_of_segments, spawn_color)
+		else:
+			anim.animate(spawn_animation_data, number_of_segments, spawn_color)
 
 		if anim.particles:
 			anim.particles.reparent(self)
