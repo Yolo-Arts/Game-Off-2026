@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_354lq"]
 script = ExtResource("2_1a8ku")
 stat = "shot_damage"
-add = 10.0
+add = 20.0
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
@@ -31,8 +31,8 @@ display_name = "Projectile Damage"
 description = "Increase ship {projectile damage} by [+20]"
 icon = ExtResource("1_vvtc7")
 modifiers = Array[ExtResource("2_1a8ku")]([SubResource("Resource_354lq")])
-max_level = 2
-min_level_to_unlock_children = 2
+max_level = 3
+min_level_to_unlock_children = 3
 price_data_array = Array[ExtResource("3_ov6o5")]([SubResource("Resource_muvpr")])
 initial_increment_value = 40.0
 increment_value = 20.0

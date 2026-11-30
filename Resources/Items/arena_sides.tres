@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
 [sub_resource type="Resource" id="Resource_v54o1"]
 script = ExtResource("5_qs2di")
-text = "sides"
+text = "edges"
 color = Color(0.8627451, 0.8627451, 0, 1)
 metadata/_custom_type_script = "uid://bigogxmuptah4"
 
@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://bigogxmuptah4"
 script = ExtResource("4_l4qsd")
 id = "arena_side_1"
 display_name = "Arena Edge Amount"
-description = "Add more {sides} on the arena for the gigles.
+description = "Add more {edges} on the arena for the gigles.
 Make the arena's shape more cool.
 Adds [+1] edges to the arena shape."
 icon = ExtResource("1_7jd4a")

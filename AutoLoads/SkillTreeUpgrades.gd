@@ -74,7 +74,11 @@ const TREE = [
 			["DynamicItems/firball_item", [
 				["luckitem"]
 			]],
-			["projectile_damage_3"],
+			["projectile_damage_3", [
+				["projectile_damage_4", [
+					["projectile_damage_5"],
+				]],
+			]],
 			["crit_chance_1", [
 				["crit_damage_1", [
 					["crit_damage_2"],
