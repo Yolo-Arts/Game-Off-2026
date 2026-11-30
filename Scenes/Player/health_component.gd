@@ -52,9 +52,11 @@ func take_damage(source: DamageSource) -> bool:
 		if(source.shift_color == player.shift_color && source.source_node is LaserEnemy):
 			return false 
 		
-	
+	if(source.damage_type == DamageSource.DamageSourceType.ENEMY && source.damage > 0): 
+			TransitionManager.play_red_vignette()
 	current_health = clamp(current_health - source.damage, 0.0, max_health)
 	EventSystem.health_reduced.emit(current_health)
+	
 	if current_health <= 0:
 		EventSystem.player_died.emit()
 		

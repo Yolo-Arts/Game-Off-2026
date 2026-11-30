@@ -40,6 +40,8 @@ var intro_outro_animation_playing: bool = true
 var _is_closing: bool = false
 
 func _ready() -> void:
+	TransitionManager.play_corner(true)
+	await TransitionManager.corner_transition_player.animation_finished
 	pivot.position = get_viewport_rect().size * 0.5
 	var roots: Array = SkillTreeUpgrades.TREE
 	var total := 0
