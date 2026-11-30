@@ -1,6 +1,5 @@
 class_name Turret extends Enemy
 
-@export var bullet_scene: PackedScene 
 @export var projectile_data: ProjectileData
 @export var fire_interval: float = 2.0
 @export var bullet_speed: float = 400.0
@@ -49,18 +48,18 @@ func look_at_player() -> void:
 	look_at(player_target.global_position)
 
 func shoot_projectile() -> void:
-	if not is_instance_valid(player_target) or bullet_scene == null or dead:
+	if not is_instance_valid(player_target) or projectile_pool == null or dead:
 		return
 	
 	#if animation_player and animation_player.has_animation("shoot"):
 		#animation_player.play("shoot")
 	
-	var bullet := bullet_scene.instantiate() as BulletProjectile
+	var bullet := projectile_pool.get_obj() as EnemyBullet
 	
 	var base_stats: ProjectileData = projectile_data 
 	if base_stats == null:
 		push_error("Turret bullet has no ProjectileData assigned.")
-		bullet.queue_free()
+		bullet.done.emit()
 		return
 	
 	var stats := base_stats.duplicate() as ProjectileData
@@ -69,5 +68,4 @@ func shoot_projectile() -> void:
 	stats.enemy = true
 	
 	bullet.setup(stats)
-	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = marker_2d.global_position

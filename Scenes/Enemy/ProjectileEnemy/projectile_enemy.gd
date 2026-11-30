@@ -1,6 +1,5 @@
 class_name ProjectileEnemy extends Enemy
 
-@export var projectile_scene: PackedScene
 @export var fire_interval: float = 2.0
 @export var projectile_speed: float = 250.0
 @export var projectile_count: int = 8
@@ -47,7 +46,7 @@ func _on_shoot_timer_timeout() -> void:
 		shoot_radial()
 
 func shoot_radial() -> void:
-	if projectile_scene == null or projectile_data == null:
+	if projectile_pool == null:
 		return
 	animation_player.play("attack")
 	is_forming_ring = true
@@ -61,7 +60,7 @@ func shoot_radial() -> void:
 		var direction := Vector2.from_angle(angle_rad)
 		var offset := direction * radius
 		
-		var projectile := projectile_scene.instantiate() as BulletProjectile
+		var projectile: EnemyBullet = projectile_pool.get_obj() as EnemyBullet
 		var data := projectile_data.duplicate() as ProjectileData
 		
 		data.enemy = true
@@ -76,7 +75,6 @@ func shoot_radial() -> void:
 		projectile.is_charging = true
 		projectile.global_position = global_position + offset
 		projectile.setup(data)
-		bullet_folder.add_child(projectile)
 		
 		ring_projectiles.append({
 			"projectile": projectile,
@@ -107,6 +105,6 @@ func die() -> void:
 	for entry in ring_projectiles:
 		var proj = entry["projectile"]
 		if is_instance_valid(proj):
-			proj.queue_free()
+			proj.done.emit()
 	ring_projectiles.clear()
 	super.die()

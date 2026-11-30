@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b58bhmk1xqasg" path="res://Scenes/Enemy/EnemyBullet/enemy_bullet.gd" id="1_uxnff"]
 [ext_resource type="Script" uid="uid://xumjaybhya7b" path="res://Resources/projectile_data.gd" id="2_4r26n"]
-[ext_resource type="Shader" uid="uid://b7xq6ow1k63wm" path="res://Shaders/gradient_map.gdshader" id="3_4r26n"]
 [ext_resource type="Texture2D" uid="uid://cmy4nq6ehejrb" path="res://Assets/Particles/ParticleCircle.png" id="3_svtar"]
 
 [sub_resource type="Resource" id="Resource_ftov4"]
@@ -12,6 +11,34 @@ life_time_seconds = 15.0
 range_pixels = 8000.0
 enemy = true
 metadata/_custom_type_script = "uid://xumjaybhya7b"
+
+[sub_resource type="Shader" id="Shader_svtar"]
+code = "shader_type canvas_item;
+
+uniform sampler2D pal0 : hint_default_black;
+uniform sampler2D pal1 : hint_default_black;
+uniform sampler2D pal2 : hint_default_black;
+uniform sampler2D pal3 : hint_default_black;
+
+uniform float lerper : hint_range(0.0, 3.0);
+
+void fragment() {
+	vec4 _tex_read = textureLod(TEXTURE, UV, 0.0);
+	vec3 color_input = _tex_read.rgb;
+	
+	float grey_value = max(max(color_input.r, color_input.g), color_input.b);
+	
+	vec3 colorP0 = textureLod(pal0, vec2(grey_value, 0.0), 0.0).rgb;
+	vec3 colorP1 = textureLod(pal1, vec2(grey_value, 0.0), 0.0).rgb;
+	vec3 colorP2 = textureLod(pal2, vec2(grey_value, 0.0), 0.0).rgb;
+	vec3 colorP3 = textureLod(pal3, vec2(grey_value, 0.0), 0.0).rgb;
+	
+	vec3 blended = mix(colorP0, colorP1, clamp(lerper, 0.0, 1.0));
+	blended = mix(blended, colorP2, clamp(lerper - 1.0, 0.0, 1.0));
+	blended = mix(blended, colorP3, clamp(lerper - 2.0, 0.0, 1.0));
+	
+	COLOR = vec4(blended, COLOR.a);
+}"
 
 [sub_resource type="Gradient" id="Gradient_410ce"]
 offsets = PackedFloat32Array(0, 0, 0, 0.05691057, 0.55284554)
@@ -28,10 +55,10 @@ colors = PackedColorArray(0, 0, 0, 1, 0.64705884, 0, 0, 1, 0.64705884, 0, 0, 1, 
 gradient = SubResource("Gradient_30ubk")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dwein"]
-shader = ExtResource("3_4r26n")
+shader = SubResource("Shader_svtar")
 shader_parameter/pal0 = SubResource("GradientTexture1D_l1166")
 shader_parameter/pal1 = SubResource("GradientTexture1D_t3tth")
-shader_parameter/lerper = 1.0
+shader_parameter/lerper = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ftov4"]
 radius = 39.20459

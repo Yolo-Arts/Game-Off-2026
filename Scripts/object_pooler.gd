@@ -4,6 +4,10 @@ var _pool: Array[Node] = []
 var scene: PackedScene
 var object_parent: Node
 func _init(pool_size: int, _scene: PackedScene, parent: Node) -> void:
+	
+	for obj in _pool:
+		obj.queue_free()
+	_pool.clear()
 	scene = _scene
 	object_parent = parent
 	for i in range(pool_size):

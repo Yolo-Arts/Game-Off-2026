@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://h0ge8gpmmjqi"]
+
+[ext_resource type="Script" uid="uid://dtbdubxejfit0" path="res://Stages/main/bullet_folder.gd" id="1_jf2j4"]
+
+[node name="BulletFolder" type="Node2D" unique_id=126352559 groups=["bullet_folder"]]
+script = ExtResource("1_jf2j4")

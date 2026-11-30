@@ -1,5 +1,7 @@
 class_name Enemy extends CharacterBody2D
 
+
+
 @onready var health_component: EnemyHealthComponent = $HealthComponent
 @onready var movement_component: EnemyMovementComponent = $MovementComponent
 @export var rotates_visual: bool = true
@@ -10,6 +12,8 @@ var effect_timer: float = 0.0
 var can_set_enemy_shift_speed: bool = true
 var dead: bool = false
 var hit_flash_tween: Tween
+
+static var projectile_pool: ObjectPooler
 
 const FUEL_PICKUP = preload("uid://ce8424hmrm8l7")
 const ENERGY_PICKUP = preload("uid://p73pjvontcjs")

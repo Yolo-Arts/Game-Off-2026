@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://do4uq2uieplq2" path="res://Scenes/Enemy/enemy.tscn" id="1_xi3t3"]
 [ext_resource type="Script" uid="uid://d3r6i1shw6d1v" path="res://Scenes/Enemy/ProjectileEnemy/projectile_enemy.gd" id="2_5fkgy"]
-[ext_resource type="PackedScene" uid="uid://b8ta3pbmuu251" path="res://Scenes/Enemy/EnemyBullet/enemy_bullet.tscn" id="3_ftov4"]
 [ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="4_ftov4"]
 [ext_resource type="Script" uid="uid://xumjaybhya7b" path="res://Resources/projectile_data.gd" id="4_wivlt"]
 [ext_resource type="Texture2D" uid="uid://dgicypapjo6jw" path="res://Assets/Enemy/ear_enemy/enemy_ear_fly-Sheet.png" id="6_if73g"]
@@ -161,7 +160,6 @@ _data = {
 
 [node name="ProjectileEnemy" unique_id=437048349 instance=ExtResource("1_xi3t3")]
 script = ExtResource("2_5fkgy")
-projectile_scene = ExtResource("3_ftov4")
 fire_interval = 6.0
 projectile_speed = 250.0
 projectile_count = 12

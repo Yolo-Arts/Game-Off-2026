@@ -16,10 +16,8 @@ func _ready() -> void:
 		area_entered.connect(_on_area_entered)
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
-	
-	if projectile_stats != null:
+	if projectile_stats and not projectile_stats.enemy:
 		_apply_stats()
-	
 
 func setup(stats: ProjectileData) -> void:
 	projectile_stats = stats.duplicate()

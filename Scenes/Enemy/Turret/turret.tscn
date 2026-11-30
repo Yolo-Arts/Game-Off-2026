@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://b55v2622krxfk" path="res://Scenes/Enemy/Turret/turret.gd" id="1_1bmqv"]
 [ext_resource type="Script" uid="uid://bkn56m6jkdtnj" path="res://Game/EnemyComponents/enemy_health_component.gd" id="1_fdcpu"]
 [ext_resource type="Script" uid="uid://b87utd8bhijc1" path="res://Game/EnemyComponents/enemy_movement_component.gd" id="2_1bmqv"]
-[ext_resource type="PackedScene" uid="uid://b8ta3pbmuu251" path="res://Scenes/Enemy/EnemyBullet/enemy_bullet.tscn" id="2_m1u1r"]
 [ext_resource type="Script" uid="uid://b6g202tvlwed1" path="res://Game/EnemyComponents/enemy_hitbox_component.gd" id="3_31cxd"]
 [ext_resource type="Script" uid="uid://xumjaybhya7b" path="res://Resources/projectile_data.gd" id="3_u5aoo"]
 [ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="4_bc3om"]
@@ -77,7 +76,6 @@ animations = [{
 
 [node name="Turret" type="CharacterBody2D" unique_id=36869176]
 script = ExtResource("1_1bmqv")
-bullet_scene = ExtResource("2_m1u1r")
 projectile_data = SubResource("Resource_rjveq")
 enemy_stats = SubResource("Resource_tiup7")
 

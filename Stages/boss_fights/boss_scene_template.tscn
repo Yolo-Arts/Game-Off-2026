@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://ceb1pfyorany7" path="res://Scenes/Player/player.tscn" id="28_htkny"]
 [ext_resource type="Script" uid="uid://0jg8dve4yjgc" path="res://Scenes/Player/camera_2d.gd" id="29_ex4kr"]
 [ext_resource type="PackedScene" uid="uid://deqbh4jesur4l" path="res://Scenes/Pickups/pickup_multi_mesh.tscn" id="30_iiyk0"]
+[ext_resource type="PackedScene" uid="uid://h0ge8gpmmjqi" path="res://Stages/main/bullet_folder.tscn" id="30_yl6ii"]
 
 [sub_resource type="Gradient" id="Gradient_3tfrr"]
 offsets = PackedFloat32Array(0.55, 1)
@@ -263,7 +264,7 @@ region_rect = Rect2(0, 0, 10000, 10000)
 [node name="DamageNumberManager" parent="." unique_id=988172252 groups=["damage_number"] instance=ExtResource("26_65dnq")]
 z_index = 101
 
-[node name="BulletFolder" type="Node2D" parent="." unique_id=1820469066 groups=["bullet_folder"]]
+[node name="BulletFolder" parent="." unique_id=126352559 instance=ExtResource("30_yl6ii")]
 unique_name_in_owner = true
 
 [node name="ObjectPool" parent="." unique_id=807418431 instance=ExtResource("27_id5vs")]

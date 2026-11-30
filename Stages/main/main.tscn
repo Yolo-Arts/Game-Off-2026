@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://dbabsmode2qmf" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_animation.tscn" id="24_qqltb"]
 [ext_resource type="PackedScene" uid="uid://da6lsubuwmq1n" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_particles.tscn" id="26_h7dmi"]
 [ext_resource type="Script" uid="uid://cx15p5qc4wuw1" path="res://Stages/main/managers/difficulty_stage_1.gd" id="30_j8sx6"]
+[ext_resource type="PackedScene" uid="uid://h0ge8gpmmjqi" path="res://Stages/main/bullet_folder.tscn" id="38_y3xcv"]
 [ext_resource type="Script" uid="uid://dae8nijy405mm" path="res://Stages/main/managers/time_manager.gd" id="39_3l1v0"]
 
 [sub_resource type="Gradient" id="Gradient_4tusj"]
@@ -312,7 +313,7 @@ z_index = 101
 
 [node name="ObjectPool" parent="." unique_id=807418431 instance=ExtResource("18_mwvqt")]
 
-[node name="BulletFolder" type="Node2D" parent="." unique_id=91312729 groups=["bullet_folder"]]
+[node name="BulletFolder" parent="." unique_id=126352559 instance=ExtResource("38_y3xcv")]
 unique_name_in_owner = true
 
 [node name="Player" parent="." unique_id=1420948100 instance=ExtResource("1_jjgbg")]
