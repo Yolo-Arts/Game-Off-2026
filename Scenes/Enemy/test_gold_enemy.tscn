@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://dfehdbc8jqou4" path="res://Assets/Enemy/gradient_maps/blue_red_gradient_map.tres" id="6_fglcs"]
 [ext_resource type="Script" uid="uid://b6g202tvlwed1" path="res://Game/EnemyComponents/enemy_hitbox_component.gd" id="6_pevys"]
 [ext_resource type="Texture2D" uid="uid://y6ohloeokf5" path="res://Assets/Enemy/basic_enemy/enemy_1_walk-Sheet.png" id="7_mn6ql"]
+[ext_resource type="PackedScene" uid="uid://b0yncx5ihfueh" path="res://Scenes/Particles/DeathComponent/death_component.tscn" id="7_pt16o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2chwy"]
 atlas = ExtResource("7_mn6ql")
@@ -85,3 +86,6 @@ enemy = NodePath("..")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=573603964]
 scale = Vector2(3.2, 3.2)
 shape = SubResource("RectangleShape2D_5v6lt")
+
+[node name="DeathComponent" parent="." unique_id=1587679720 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("7_pt16o")]
+animated_sprite = NodePath("../Node2D/EnemySprite")

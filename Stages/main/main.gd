@@ -27,6 +27,7 @@ func _ready() -> void:
 	setup_currency_count_container(Currencies._by_type)
 	Globals.current_stage = StageConfig.Keys.Main
 	
+	
 	setup_arena()
 
 func setup_arena() -> void:
@@ -36,6 +37,8 @@ func setup_arena() -> void:
 	
 	if player:
 		player.global_position = arena.global_position
+		
+	TransitionManager.play_bar_fade(true)
 
 func setup_currency_count_container(dict: Dictionary) -> void:
 	for key in dict:

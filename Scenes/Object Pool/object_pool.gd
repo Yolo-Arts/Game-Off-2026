@@ -3,6 +3,7 @@ extends Node2D
 @export var explosion_scene: PackedScene = preload("uid://c1tcihsglvw81")
 @export var bullet_impact_scene: PackedScene = preload("res://Scenes/Particles/BulletImpact/bullet_impact_particle.tscn")
 const MISSILE_EXPLOSION = preload("uid://cjuy8dsb7jdw3")
+const DEATH_EFFECT = preload("uid://bkfnfm8qavxws")
 
 @export var explosion_amount: int = 15
 @export var bullet_impact_amount: int = 50
@@ -16,6 +17,7 @@ func _ready() -> void:
 	create_pool(explosion_scene, explosion_amount)
 	create_pool(MISSILE_EXPLOSION, 10)
 	create_pool(bullet_impact_scene, bullet_impact_amount)
+	create_pool(DEATH_EFFECT, 30)
 
 func create_pool(scene: PackedScene, amount: int) -> void:
 	if scene == null or amount <= 0:

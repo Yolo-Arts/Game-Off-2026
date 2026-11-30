@@ -1,4 +1,4 @@
-extends Area2D
+class_name LaserEnemy extends Area2D
 
 @export var laser_size: float = 32.0
 var current_speed: float

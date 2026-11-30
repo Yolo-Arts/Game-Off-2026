@@ -12,6 +12,34 @@ extends CanvasLayer
 @onready var red_vignette: ColorRect = $RedVignette
 @onready var red_vignette_anim_player: AnimationPlayer = $RedVignetteAnimPlayer
 
+@onready var corner_transition: ColorRect = $ClockCornerTransition
+@onready var corner_transition_player : AnimationPlayer = $ClockCornerlayer
+
+@onready var bar_fade: ColorRect = $BarFade
+@onready var bar_fade_player: AnimationPlayer = $BarFadePlayer
+
+
+func play_corner(reversed: bool = false) -> void: 
+	corner_transition.visible = true
+	if !reversed: 
+		corner_transition_player.play("corner_anim")
+	else: 
+		corner_transition_player.play_backwards("corner_anim")
+		
+	await corner_transition_player.animation_finished
+	corner_transition.visible = false
+
+func play_bar_fade(reversed: bool = false) -> void: 
+	bar_fade.visible = true
+	if !reversed: 
+		bar_fade_player.play("bar_fade")
+	else: 
+		bar_fade_player.play_backwards("bar_fade")
+		
+	await bar_fade_player.animation_finished
+	bar_fade.visible = false
+
+
 func play_fade_in_black(reversed: bool = false) -> void:
 	if reversed == false:
 		fade_in_black.visible = true

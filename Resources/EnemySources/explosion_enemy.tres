@@ -10,6 +10,9 @@
 
 [sub_resource type="Resource" id="Resource_rhivg"]
 script = ExtResource("1_wwrj6")
+max_health = 10.0
+damage = 2.0
+speed = 150.0
 metadata/_custom_type_script = "uid://cee3blfn2lg47"
 
 [sub_resource type="Resource" id="Resource_3r456"]
@@ -24,8 +27,9 @@ script = ExtResource("1_c7cnl")
 enemy_id = &"explosion_enemy"
 enemy_group_id = &"normal"
 enemy_name = "Martyrdom"
+unlocked = false
 enemy_scene = ExtResource("2_wwrj6")
 base_enemy_stats = SubResource("Resource_rhivg")
 spawn_animation_data = SubResource("Resource_3r456")
-spawn_weight = 2.0
+spawn_weight = 0.5
 metadata/_custom_type_script = "uid://mahujeywww5p"

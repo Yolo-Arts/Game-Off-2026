@@ -38,8 +38,9 @@
 [ext_resource type="PackedScene" uid="uid://bbunrloygxcse" path="res://UI/HUD/DashAbility/boost_ability.tscn" id="22_q0d0v"]
 [ext_resource type="PackedScene" uid="uid://dbabsmode2qmf" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_animation.tscn" id="24_qqltb"]
 [ext_resource type="PackedScene" uid="uid://da6lsubuwmq1n" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_particles.tscn" id="26_h7dmi"]
+[ext_resource type="Script" uid="uid://cx15p5qc4wuw1" path="res://Stages/main/managers/difficulty_stage_1.gd" id="30_j8sx6"]
 [ext_resource type="Script" uid="uid://dae8nijy405mm" path="res://Stages/main/managers/time_manager.gd" id="39_3l1v0"]
-[ext_resource type="Script" uid="uid://6nmbwuva0gbd" path="res://Stages/main/managers/difficulty_manager.gd" id="40_j8sx6"]
+
 
 [sub_resource type="Gradient" id="Gradient_4tusj"]
 offsets = PackedFloat32Array(0.55, 1)
@@ -278,7 +279,7 @@ script = ExtResource("39_3l1v0")
 time_label = NodePath("../HUD/MarginContainer/CountdownLabel")
 
 [node name="DifficultyManager" type="Node" parent="." unique_id=459189133 node_paths=PackedStringArray("time_manager")]
-script = ExtResource("40_j8sx6")
+script = ExtResource("30_j8sx6")
 time_manager = NodePath("../TimeManager")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1248161557]
@@ -288,9 +289,10 @@ texture = ExtResource("2_oajci")
 region_enabled = true
 region_rect = Rect2(0, 0, 10000, 10000)
 
+[node name="PortalFolder" type="Node2D" parent="." unique_id=1011599445 groups=["portal_folder"]]
+
 [node name="Arena" parent="." unique_id=703426211 instance=ExtResource("3_7hjn6")]
 unique_name_in_owner = true
-position = Vector2(956, 487)
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=620326751 node_paths=PackedStringArray("arena", "enemy_spawn_timer", "difficulty_manager")]
 unique_name_in_owner = true
