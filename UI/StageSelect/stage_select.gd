@@ -15,7 +15,29 @@ extends Bulletin
 @onready var stage_select_margin_container = %StageSelectMarginContainer
 
 func _ready() -> void:
+	update_lock_states()
 	animate_stage_select_container()
+
+func update_lock_states() -> void:
+	var save_data: SaveData = SaveManager.data
+	
+	# Stage 2 unlock
+	var s2_unlocked: bool = save_data.stage_two_unlocked
+	lock_overlay_1.visible = not s2_unlocked
+	lock_icon_1.visible = not s2_unlocked
+	stage_two_btn.disabled = not s2_unlocked
+	
+	# Stage 3 unlock
+	var s3_unlocked: bool = save_data.stage_three_unlocked
+	lock_overlay_2.visible = not s3_unlocked
+	lock_icon_2.visible = not s3_unlocked
+	stage_three_btn.disabled = not s3_unlocked
+	
+	# Endless unlock
+	var endless_unlocked: bool = save_data.endless_unlocked
+	lock_overlay_3.visible = not endless_unlocked
+	lock_icon_3.visible = not endless_unlocked
+	stage_endless_btn.disabled = not endless_unlocked
 
 func animate_stage_select_container(reversed: bool = false) -> void:
 	var tween = create_tween()

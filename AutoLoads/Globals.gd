@@ -15,7 +15,3 @@ func _ready() -> void:
 var current_stage: StageConfig.Keys
 
 var beat_boss: bool = false
-
-var stage_two_unlocked: bool = false
-var stage_three_unlocked: bool = false
-var endless_unlocked: bool = false

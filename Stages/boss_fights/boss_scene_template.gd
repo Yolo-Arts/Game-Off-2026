@@ -42,6 +42,7 @@ func _ready() -> void:
 
 func cutscene() -> void:
 	hud.visible = false
+	boss_fight_intro.visible = true
 	var tween: Tween = create_tween()
 	tween.tween_callback(func(): EventSystem.play_boss_intro_animation.emit())
 	tween.tween_await(boss_fight_intro.animation_player.animation_finished)
