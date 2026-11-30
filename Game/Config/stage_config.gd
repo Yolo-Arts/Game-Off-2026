@@ -2,11 +2,12 @@ class_name StageConfig
 
 enum Keys {
 	MainMenu,
-	Main,
+	Main, # AKA stage one
 	UpgradeView,
 	TestBossFight,
 	HeartBoss,
-	LarryBoss
+	LarryBoss,
+	Stage2,
 }
 
 static func get_stage(stage_key:Keys) -> Node:
@@ -18,5 +19,6 @@ const STAGE_PATHS := {
 	Keys.UpgradeView: "res://Scenes/UpgradeView/upgrade_view.tscn",
 	Keys.TestBossFight: "res://Stages/boss_fights/test/test_boss_fight_2.tscn",
 	Keys.HeartBoss: "uid://c7nanxoku28we",
-	Keys.LarryBoss: "uid://bysod6iwo1r8x"
+	Keys.LarryBoss: "uid://bysod6iwo1r8x",
+	Keys.Stage2: "uid://clng8n2lgd1ul",
 }
