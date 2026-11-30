@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://dlcd08qb1n3d8"]
+
+[ext_resource type="Theme" uid="uid://ctc3ilidqstex" path="res://Assets/UITheme/theme.tres" id="1_er4m6"]
+[ext_resource type="Script" uid="uid://dfrp8imt7eyoo" path="res://UI/StageSelect/stage_select.gd" id="1_l87wm"]
+[ext_resource type="Texture2D" uid="uid://b8jxoou1joout" path="res://Assets/UI/StageSelect/StageOne.png" id="2_l87wm"]
+[ext_resource type="Texture2D" uid="uid://c2gjxo8513npb" path="res://Assets/UI/StageSelect/StageTwo.png" id="3_sc2r8"]
+[ext_resource type="Texture2D" uid="uid://dwbpvd1c1qwge" path="res://Assets/UI/StageSelect/Lock Icon.png" id="4_n8dwb"]
+[ext_resource type="Texture2D" uid="uid://crp7s52ar02eb" path="res://Assets/UI/StageSelect/StageThree.png" id="5_brk25"]
+[ext_resource type="Texture2D" uid="uid://bb4giot5sh7g8" path="res://Assets/UI/StageSelect/StageEndless.png" id="6_74071"]
+[ext_resource type="PackedScene" uid="uid://c7rwt7vctgoqk" path="res://UI/Buttons/menu_button.tscn" id="7_kg2ur"]
+[ext_resource type="Texture2D" uid="uid://cucqbf17l8kd1" path="res://Assets/Icons/Main Menu/dinkie-icons_exit.png" id="8_4y2gm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t57cg"]
+
+[node name="StageSelect" type="Control" unique_id=1848244926]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l87wm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1206270809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="StageSelectMarginContainer" type="MarginContainer" parent="." unique_id=505442582]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/margin_left = 84
+theme_override_constants/margin_top = 75
+theme_override_constants/margin_right = 84
+theme_override_constants/margin_bottom = 84
+
+[node name="ChooseStageLabel" type="Label" parent="StageSelectMarginContainer" unique_id=27229064]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_er4m6")
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 70
+text = "Choose Stage!"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StageSelectMarginContainer" unique_id=300745453]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 25
+
+[node name="StageOneBtn" type="TextureButton" parent="StageSelectMarginContainer/HBoxContainer" unique_id=32573747]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_l87wm")
+
+[node name="MarginContainer" type="MarginContainer" parent="StageSelectMarginContainer/HBoxContainer/StageOneBtn" unique_id=1890460975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 40
+
+[node name="Label" type="Label" parent="StageSelectMarginContainer/HBoxContainer/StageOneBtn/MarginContainer" unique_id=653298418]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_er4m6")
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 70
+text = "Stage
+One"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="StageTwoBtn" type="TextureButton" parent="StageSelectMarginContainer/HBoxContainer" unique_id=1935475760]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_sc2r8")
+
+[node name="LockOverlay1" type="ColorRect" parent="StageSelectMarginContainer/HBoxContainer/StageTwoBtn" unique_id=744009814]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="LockIcon1" type="TextureRect" parent="StageSelectMarginContainer/HBoxContainer/StageTwoBtn" unique_id=21012883]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_n8dwb")
+stretch_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="StageSelectMarginContainer/HBoxContainer/StageTwoBtn" unique_id=1753335441]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 40
+
+[node name="Label" type="Label" parent="StageSelectMarginContainer/HBoxContainer/StageTwoBtn/MarginContainer2" unique_id=1766014190]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_er4m6")
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 70
+text = "Stage
+Two"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="StageThreeBtn" type="TextureButton" parent="StageSelectMarginContainer/HBoxContainer" unique_id=1978195769]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_brk25")
+
+[node name="LockOverlay2" type="ColorRect" parent="StageSelectMarginContainer/HBoxContainer/StageThreeBtn" unique_id=976487183]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="LockIcon2" type="TextureRect" parent="StageSelectMarginContainer/HBoxContainer/StageThreeBtn" unique_id=1634415737]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_n8dwb")
+stretch_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="StageSelectMarginContainer/HBoxContainer/StageThreeBtn" unique_id=1597318657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 40
+
+[node name="Label" type="Label" parent="StageSelectMarginContainer/HBoxContainer/StageThreeBtn/MarginContainer3" unique_id=796907779]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_er4m6")
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 70
+text = "Stage
+Three"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="StageEndlessBtn" type="TextureButton" parent="StageSelectMarginContainer/HBoxContainer" unique_id=282930295]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_74071")
+
+[node name="LockOverlay3" type="ColorRect" parent="StageSelectMarginContainer/HBoxContainer/StageEndlessBtn" unique_id=957875520]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="LockIcon3" type="TextureRect" parent="StageSelectMarginContainer/HBoxContainer/StageEndlessBtn" unique_id=1635271155]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_n8dwb")
+stretch_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="StageSelectMarginContainer/HBoxContainer/StageEndlessBtn" unique_id=1478293869]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 40
+
+[node name="Label" type="Label" parent="StageSelectMarginContainer/HBoxContainer/StageEndlessBtn/MarginContainer4" unique_id=1058654433]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_er4m6")
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 56
+text = "Endless"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="BackBtn" parent="StageSelectMarginContainer" unique_id=352476746 instance=ExtResource("7_kg2ur")]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t57cg")
+menu_icon = ExtResource("8_4y2gm")
+btn_text = "Back"
+outline_thickness = 5.0
+outline_color = Color(1, 0, 0, 1)
+
+[connection signal="pressed" from="StageSelectMarginContainer/HBoxContainer/StageOneBtn" to="." method="_on_stage_one_btn_pressed"]
+[connection signal="pressed" from="StageSelectMarginContainer/HBoxContainer/StageTwoBtn" to="." method="_on_stage_two_btn_pressed"]
+[connection signal="pressed" from="StageSelectMarginContainer/HBoxContainer/StageThreeBtn" to="." method="_on_stage_three_btn_pressed"]
+[connection signal="pressed" from="StageSelectMarginContainer/HBoxContainer/StageEndlessBtn" to="." method="_on_stage_endless_btn_pressed"]
+[connection signal="pressed" from="StageSelectMarginContainer/BackBtn" to="." method="_on_back_btn_pressed"]

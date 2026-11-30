@@ -6,6 +6,7 @@ enum Keys{
 	HUD,
 	GameOverScreen,
 	Credits,
+	StageSelect,
 }
 
 
@@ -19,4 +20,5 @@ const BULLETIN_PATHS := {
 	Keys.HUD : "res://UI/prototype_hud.tscn",
 	Keys.GameOverScreen: "res://UI/GameOver/game_over_screen.tscn",
 	Keys.Credits: "res://UI/Credits/credits_popup.tscn",
+	Keys.StageSelect: "uid://dlcd08qb1n3d8",
 }
