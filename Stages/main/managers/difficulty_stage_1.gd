@@ -7,18 +7,20 @@ func on_tier_changed(tier: int) -> void:
 			damage_multiplier = 1.0
 			spawn_rate_multiplier = 1.0
 			#allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy"]
-			allowed_enemies = [&"turret", &"explosion_enemy"]
+			allowed_enemies = EnemySources.current_enemy_registry.enemies.keys()
 
-		#1: # 0:30 - 1:00
+		1: # 0:30 - 1:00
 			#hp_multiplier = 1.1
 			#damage_multiplier = 1.1
 			#spawn_rate_multiplier = 1.2
-		#2: # 1:00 - 1:30
+			pass
+		2: # 1:00 - 1:30
 			#hp_multiplier = 1.25
 			#damage_multiplier = 1.25
 			#spawn_rate_multiplier = 1.4
 			#unlock_enemy(&"turret")
 			#allowed_enemies = [&"turret", &"gold_enemy"]
+			pass
 		#3: # 1:30 - 2:00
 			#hp_multiplier = 1.5
 			#damage_multiplier = 1.5

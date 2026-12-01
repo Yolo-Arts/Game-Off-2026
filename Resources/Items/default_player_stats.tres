@@ -12,4 +12,5 @@ deacceleration = 800.0
 minimum_ram_speed = 400.0
 knockback = 100.0
 missile_count = 0
+arena_sides = 5
 metadata/_custom_type_script = "uid://glq4nadax2py"
