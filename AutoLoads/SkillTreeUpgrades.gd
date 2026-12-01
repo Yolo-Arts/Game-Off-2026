@@ -30,7 +30,7 @@ const TREE = [
 				["missile_damage_1"],
 				["missile_explosion_radius_1"],
 			]],
-		]],
+		["enemy_explosion_damage"], ["enemy_explosion_radius"]]],
 		#["BossFights/test_boss_fight_1"],
 	]],
 	["arena_size_1", [
@@ -73,7 +73,9 @@ const TREE = [
 			["beefier_hull_2", [
 				["beefier_hull_3"],
 			]],
-		["DynamicItems/DashSystem/dash_system_item"],
+		["DynamicItems/DashSystem/dash_system_item", [
+			["dash_cooldown"], ["dash_speed"]
+			]],
 	]],
 	["projectile_damage_1", [
 		["increase_max_pierce_1", [

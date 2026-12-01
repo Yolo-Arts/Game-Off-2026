@@ -5,10 +5,15 @@ class_name ExplosionComponent extends Area2D
 var body: Enemy
 var can_explode : bool = true
 
+
 func _enter_tree() -> void:
 	body = get_parent() as Enemy
 	var radius = get_child(0) as CollisionShape2D
-	radius.scale = Vector2(radius_size,radius_size)
+	var player = get_tree().get_first_node_in_group("player")
+	var stats = player.get_current_stats()
+	radius.scale = Vector2(radius_size,radius_size) * stats.explosion_radius_mult
+	print(stats.explosion_radius_mult)
+	explosion_damage *= stats.explosion_damage_mult
 	EventSystem.STA_change_stage.connect(disable_explode)
 	EventSystem.player_died.connect(disable_explode)
 	
@@ -35,7 +40,6 @@ func explode() -> void:
 				
 func disable_explode() -> void: 
 	can_explode = false
-	
 
 func _exit_tree() -> void:
 	if(can_explode):
