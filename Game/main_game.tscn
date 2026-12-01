@@ -78,6 +78,7 @@ script = ExtResource("1_welsx")
 script = ExtResource("1_kxtph")
 
 [node name="MusicController" type="AudioStreamPlayer" parent="." unique_id=2131579621]
+playback_type = 1
 script = ExtResource("3_1iqn0")
 
 [node name="SfxController" type="Node" parent="." unique_id=1201352419]
