@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
 script = ExtResource("3_jvigj")
-initial_price = 300
+initial_price = 400
 price_multiplier = 1.2
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
