@@ -28,3 +28,6 @@ script = ExtResource("2_w5x8q")
 fire_interval = 2.0
 projectile_data = SubResource("Resource_3vlbk")
 enemy_stats = SubResource("Resource_dxh33")
+
+[node name="HealthComponent" parent="." index="0" unique_id=2109919344]
+max_health = 0.0

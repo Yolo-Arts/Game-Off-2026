@@ -3,7 +3,12 @@ extends DifficultyManager
 func on_tier_changed(tier: int) -> void:
 	tier = 0 if tier == 0 else 99
 	match tier:
-		0, 1: # 0:00 - 1:00
+		0: # 0:00 - 1:00
+			hp_multiplier = 1.0
+			damage_multiplier = 1.0
+			spawn_rate_multiplier = 1.0
+			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy"]
+		1:
 			hp_multiplier = 1.0
 			damage_multiplier = 1.0
 			spawn_rate_multiplier = 1.0
@@ -45,7 +50,6 @@ func on_tier_changed(tier: int) -> void:
 			damage_multiplier = 2.0
 			spawn_rate_multiplier = 2.5
 		_:
-
 			spawn_portal(StageConfig.Keys.TestBossFight)
 			hp_multiplier *= 1.1
 			damage_multiplier *= 1.1
