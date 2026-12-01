@@ -9,7 +9,8 @@ enum Keys {
 	LarryBoss,
 	Stage2,
 	EndScreen,
-	Tutorial
+	Tutorial,
+
 }
 
 static func get_stage(stage_key:Keys) -> Node:
