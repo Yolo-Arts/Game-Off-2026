@@ -77,7 +77,7 @@ func _fire_radial_spray() -> void:
 		var random_angle: float = randf_range(0.0, TAU)
 		var direction: Vector2 = Vector2.from_angle(random_angle)
 		
-		var projectile: BulletProjectile = projectile_scene.instantiate() as BulletProjectile
+		var projectile: BulletProjectile = projectile_pool.get_obj() as BulletProjectile
 		var data: ProjectileData = projectile_data.duplicate() as ProjectileData
 		
 		data.enemy = true
@@ -91,7 +91,6 @@ func _fire_radial_spray() -> void:
 		
 		projectile.global_position = global_position + direction * spawn_radius
 		projectile.setup(data)
-		_bullet_folder.add_child(projectile)
 
 func start_color_shift() -> void:
 	if is_shifting_color or dead:
@@ -102,7 +101,7 @@ func start_color_shift() -> void:
 	var target_color: DamageSource.ShiftColor = DamageSource.ShiftColor.BLUE \
 		if enemy_stats.shift_color == DamageSource.ShiftColor.RED \
 		else DamageSource.ShiftColor.RED
-	var target_lerper: float = 1.0 if target_color == DamageSource.ShiftColor.RED else 0.0
+	target_lerper = 1.0 if target_color == DamageSource.ShiftColor.RED else 0.0
 	
 	animation_shake.shake(shift_shake_force)
 	
