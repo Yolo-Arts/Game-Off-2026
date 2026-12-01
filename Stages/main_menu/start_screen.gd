@@ -55,6 +55,7 @@ func _on_credits_button_pressed():
 
 func _on_complete_tutorial_btn_pressed():
 	SaveManager.data.played_tutorial = true
+	SaveManager.data.played_game_once = true
 	SaveManager.save_data()
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.MainMenu)
 	

@@ -61,9 +61,13 @@ const TREE = [
 					]],
 					["energy_starter_3"],
 				]],
-				["energy_starter_2"],
+				["energy_starter_2", [
+					["shot_cost_2"],
+				]],
 			]],
-			["energy_starter_1"],
+			["energy_starter_1", [
+				["shot_cost_1"],
+			]],
 		]],
 	]],
 	["beefier_hull", [
