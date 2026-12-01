@@ -33,6 +33,7 @@ modifiers = Array[ExtResource("2_4klcf")]([SubResource("Resource_354lq")])
 max_level = 3
 min_level_to_unlock_children = 3
 price_data_array = Array[ExtResource("3_b4it2")]([SubResource("Resource_muvpr")])
+initial_increment_value = 100.0
 increment_value = 50.0
 text_injections = Array[ExtResource("5_oe7p0")]([SubResource("Resource_v54o1")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"

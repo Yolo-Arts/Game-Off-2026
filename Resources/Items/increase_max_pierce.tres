@@ -14,7 +14,13 @@ metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_xvhnw"]
 script = ExtResource("2_8qfcp")
-initial_price = 75
+initial_price = 300
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_ksay0"]
+script = ExtResource("2_8qfcp")
+currency = 1
+initial_price = 5
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
 [sub_resource type="Resource" id="Resource_yqi3a"]
@@ -32,7 +38,7 @@ icon = ExtResource("1_8qfcp")
 modifiers = Array[ExtResource("1_ccwed")]([SubResource("Resource_wfr41")])
 max_level = 3
 min_level_to_unlock_children = 3
-price_data_array = Array[ExtResource("2_8qfcp")]([SubResource("Resource_xvhnw")])
+price_data_array = Array[ExtResource("2_8qfcp")]([SubResource("Resource_xvhnw"), SubResource("Resource_ksay0")])
 initial_increment_value = 1.0
 increment_value = 1.0
 text_injections = Array[ExtResource("4_05nhk")]([SubResource("Resource_yqi3a")])

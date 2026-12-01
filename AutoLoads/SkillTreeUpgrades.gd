@@ -39,7 +39,9 @@ const TREE = [
 	]],
 	["energy_recharge_1", [
 		["energy_recharge_2", [
-			["ram_projectile_fuel_increase_1"],
+			["ram_projectile_fuel_increase_1", [
+				["ram_projectile_fuel_increase_2"],
+			]],
 			["ram_projectile_energy_increase_1"],
 		]],
 		["energy_capacity_1", [
