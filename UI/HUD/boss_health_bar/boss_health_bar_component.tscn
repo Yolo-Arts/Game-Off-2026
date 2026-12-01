@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b3xm7c62q5aln" path="res://UI/HUD/boss_health_bar/boss_health_bar_component.gd" id="1_f804a"]
 [ext_resource type="Theme" uid="uid://ctc3ilidqstex" path="res://Assets/UITheme/theme.tres" id="1_vxrsi"]
+[ext_resource type="Texture2D" uid="uid://dk0obd5y0l2r8" path="res://Assets/UI/2026-12-01_18-06-08.png" id="3_muswr"]
+[ext_resource type="Script" uid="uid://bexiou6sovbtc" path="res://UI/HUD/boss_health_bar/label.gd" id="4_w4fyb"]
 
 [node name="BossHealthBarComponent" type="Control" unique_id=360296900]
 layout_mode = 3
@@ -40,12 +42,45 @@ theme_override_constants/outline_size = 25
 theme_override_font_sizes/font_size = 28
 text = "Boss Name"
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=573540475]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1369173482]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="ProgressBar" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=814992551]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(700, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme = ExtResource("1_vxrsi")
-page = 0.75
-value = 99.25
+step = 0.1
+value = 100.0
+texture_progress = ExtResource("3_muswr")
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/CenterContainer/ProgressBar" unique_id=1420220724]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer/ProgressBar" unique_id=781853677]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -7.5
+offset_right = 20.0
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_vxrsi")
+theme_override_font_sizes/font_size = 24
+text = "50%"
+script = ExtResource("4_w4fyb")
