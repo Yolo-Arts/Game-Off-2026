@@ -24,7 +24,7 @@ class_name PlayerStats extends Resource
 @export var healing_efficiency: float = 1.0
 @export var knockback: float = 500.0
 @export var shrapnel_damage: float = 2.0
-@export var shots_per_second: float = 2.0
+@export var shots_per_second: float = 3.0
 @export var shot_damage: float = 20.0
 @export var shot_cost: float = 10.0
 # TODO implement this (do we want this??):
@@ -46,7 +46,7 @@ class_name PlayerStats extends Resource
 @export var unlocked_missiles: int = 0
 @export var missile_count: int = 10
 @export var missile_speed: float = 3000.0
-@export var missile_damage: int = 50
+@export var missile_damage: int = 150
 @export var missile_explosion_radius: float = 500.0
 # TODO implement this: 
 @export var missile_explosion_knockback: float = 400.0

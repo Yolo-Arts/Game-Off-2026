@@ -18,6 +18,13 @@ initial_price = 15
 price_multiplier = 1.5
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
+[sub_resource type="Resource" id="Resource_vvtc7"]
+script = ExtResource("3_ov6o5")
+currency = 1
+initial_price = 2
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
 [sub_resource type="Resource" id="Resource_v54o1"]
 script = ExtResource("5_awgxs")
 text = "projectile damage"
@@ -33,7 +40,7 @@ icon = ExtResource("1_vvtc7")
 modifiers = Array[ExtResource("2_1a8ku")]([SubResource("Resource_354lq")])
 max_level = 3
 min_level_to_unlock_children = 3
-price_data_array = Array[ExtResource("3_ov6o5")]([SubResource("Resource_muvpr")])
+price_data_array = Array[ExtResource("3_ov6o5")]([SubResource("Resource_muvpr"), SubResource("Resource_vvtc7")])
 initial_increment_value = 40.0
 increment_value = 20.0
 text_injections = Array[ExtResource("5_awgxs")]([SubResource("Resource_v54o1")])

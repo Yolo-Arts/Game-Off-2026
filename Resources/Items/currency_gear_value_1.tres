@@ -59,6 +59,7 @@ Basic enemy {HP} increases by {10}."
 icon = ExtResource("1_3g2si")
 modifiers = Array[ExtResource("2_mpowk")]([SubResource("Resource_354lq")])
 action = SubResource("Resource_6ualv")
+max_level = 2
 price_data_array = Array[ExtResource("3_n2lm2")]([SubResource("Resource_muvpr")])
 increment_value = 1.0
 text_injections = Array[ExtResource("5_ncqnr")]([SubResource("Resource_3g2si"), SubResource("Resource_uk0c1"), SubResource("Resource_ifqp7")])

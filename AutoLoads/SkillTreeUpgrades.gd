@@ -47,7 +47,6 @@ const TREE = [
 		["energy_capacity_1", [
 			["energy_regen_1", [
 				["shot_cost", [
-					["increase_max_pierce"],
 					["railgun"],
 				]],
 			]],
@@ -77,16 +76,16 @@ const TREE = [
 		["DynamicItems/DashSystem/dash_system_item"],
 	]],
 	["projectile_damage_1", [
-		["recoil_decrease", [
-			["DynamicItems/shrapnel_item", [
-				["shrapnel_count_1"],
-				["shrapnel_damage"],
+		["increase_max_pierce_1", [
+			["increase_max_pierce_2"],
+			["recoil_decrease", [
+				["DynamicItems/shrapnel_item", [
+					["shrapnel_count_1"],
+					["shrapnel_damage"],
+				]],
 			]],
 		]],
 		["projectile_damage_2", [
-			["DynamicItems/firball_item", [
-				["luckitem"]
-			]],
 			["projectile_damage_3", [
 				["projectile_damage_4", [
 					["projectile_damage_5"],
@@ -100,9 +99,14 @@ const TREE = [
 			]],
 		]],
 		["fire_rate", [
-			["unlock_right_turret", [
-				["unlock_left_turret", [
-					["BossFights/larry_sr_sr"]
+			["fire_rate_2", [
+				["unlock_right_turret", [
+					["DynamicItems/firball_item", [
+						["luckitem"]
+					]],
+					["unlock_left_turret", [
+						["BossFights/larry_sr_sr"]
+					]],
 				]],
 			]],
 		]],
@@ -112,10 +116,14 @@ const TREE = [
 			["currency_gear_value_3"],
 			["Enemy/gold_enemy_item", [
 				["Enemy/gold_enemy_spawn_chance", [
-					["Enemy/gold_enemy_drop_amount"],
+					["Enemy/gold_enemy_drop_amount", [
+						["currency_star_value_2"],
+					]],
 				]],
 				["currency_star_value_1", [
-					["Enemy/gold_enemy_drop_amount"],
+					["Enemy/gold_enemy_drop_amount", [
+						#["currency_star_value_2"],
+					]],
 				]],
 			]],
 		]],

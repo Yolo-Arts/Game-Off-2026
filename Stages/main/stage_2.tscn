@@ -5,5 +5,8 @@
 
 [node name="Main" unique_id=1485435742 instance=ExtResource("1_nonua")]
 
+[node name="TimeManager" parent="." index="2" unique_id=1846409980]
+starting_time = 180.0
+
 [node name="DifficultyManager" parent="." index="3" unique_id=459189133]
 script = ExtResource("2_3fjc8")

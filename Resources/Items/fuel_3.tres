@@ -18,6 +18,13 @@ initial_price = 100
 price_multiplier = 1.1
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
+[sub_resource type="Resource" id="Resource_3fjc8"]
+script = ExtResource("3_yqbrt")
+currency = 1
+initial_price = 2
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
 [sub_resource type="Resource" id="Resource_enpt3"]
 script = ExtResource("5_7exs8")
 text = "fuel capacity"
@@ -33,7 +40,7 @@ icon = ExtResource("1_eih71")
 modifiers = Array[ExtResource("2_a54be")]([SubResource("Resource_354lq")])
 max_level = 4
 min_level_to_unlock_children = 4
-price_data_array = Array[ExtResource("3_yqbrt")]([SubResource("Resource_muvpr")])
+price_data_array = Array[ExtResource("3_yqbrt")]([SubResource("Resource_muvpr"), SubResource("Resource_3fjc8")])
 initial_increment_value = 300.0
 increment_value = 50.0
 text_injections = Array[ExtResource("5_7exs8")]([SubResource("Resource_enpt3")])

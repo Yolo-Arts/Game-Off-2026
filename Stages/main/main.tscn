@@ -276,7 +276,7 @@ text = "Hello"
 
 [node name="TimeManager" type="Node" parent="." unique_id=1846409980 node_paths=PackedStringArray("time_label")]
 script = ExtResource("39_3l1v0")
-starting_time = 150.0
+starting_time = 120.0
 time_label = NodePath("../HUD/MarginContainer/CountdownLabel")
 
 [node name="DifficultyManager" type="Node" parent="." unique_id=459189133 node_paths=PackedStringArray("time_manager")]

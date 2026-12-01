@@ -18,6 +18,13 @@ initial_price = 250
 price_multiplier = 1.5
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
+[sub_resource type="Resource" id="Resource_tu1le"]
+script = ExtResource("3_wjw7w")
+currency = 1
+initial_price = 2
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
 [sub_resource type="Resource" id="Resource_v54o1"]
 script = ExtResource("5_vpwod")
 text = "energy capacity"
@@ -34,7 +41,7 @@ icon = ExtResource("1_tu1le")
 modifiers = Array[ExtResource("2_kf1g7")]([SubResource("Resource_354lq")])
 max_level = 2
 min_level_to_unlock_children = 2
-price_data_array = Array[ExtResource("3_wjw7w")]([SubResource("Resource_muvpr")])
+price_data_array = Array[ExtResource("3_wjw7w")]([SubResource("Resource_muvpr"), SubResource("Resource_tu1le")])
 increment_value = 1.0
 is_increment_percentage = true
 text_injections = Array[ExtResource("5_vpwod")]([SubResource("Resource_v54o1")])

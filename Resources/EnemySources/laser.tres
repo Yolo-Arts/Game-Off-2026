@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Resource_g8up4"]
 script = ExtResource("1_wulny")
 max_health = 1.0
-damage = 20.0
+damage = 15.0
 knockback = 0.0
 speed = 1000.0
 opposite_speed = 350.0

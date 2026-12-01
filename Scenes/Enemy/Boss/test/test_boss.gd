@@ -10,7 +10,7 @@ func die() -> void:
 	if SaveManager.data.stage_two_unlocked == false:
 		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
 		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 5)
-		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 25)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 150)
 	
 	for entry in ring_projectiles:
 		var proj = entry["projectile"]
