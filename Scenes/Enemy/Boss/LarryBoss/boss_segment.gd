@@ -91,6 +91,14 @@ func die() -> void:
 	EventSystem.enemy_died.emit(self)
 	ObjectPool.spawn(ObjectPool.explosion_scene, global_position)
 	
+	if SaveManager.data.endless_unlocked == false:
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+	
+	SaveManager.data.endless_unlocked = true
+	SaveManager.save_data()
+	
 	# TODO Add enemy death SFX
 	Pickups.spawn(Enums.CurrencyType.GEAR, global_position, enemy_stats.drop)
 	queue_free()
