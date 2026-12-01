@@ -1,6 +1,5 @@
 extends BossFightTemplateScene
 
-@onready var arena = %Arena
 
 @export var arena_corners: int = 8
 @export var arena_radius: float = 1600.0

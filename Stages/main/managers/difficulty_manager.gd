@@ -34,7 +34,11 @@ func unlock_enemy(enemy_id: StringName) -> void:
 func spawn_portal(scene_to_change_to: StageConfig.Keys) -> void:
 	var portal_scene := PORTAL.instantiate()
 	var portal_folder = get_tree().get_first_node_in_group(&"portal_folder")
-	
+	for enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if enemy.has_method(&"die"):
+			enemy.die()
+		else:
+			enemy.queue_free()
 	portal_folder.add_child(portal_scene)
 	portal_scene.stage_to_change_to = scene_to_change_to
 	
