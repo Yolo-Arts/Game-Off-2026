@@ -138,7 +138,7 @@ func die() -> void:
 	ObjectPool.spawn(ObjectPool.explosion_scene, global_position)
 
 func _on_fuel_pickup() -> void:
-	
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.PickFuel)
 	var fuel_pickup_percentage = get_current_stats().fuel_pickup_amount_percentage
 	var max_health = get_current_stats().max_health
 	
@@ -147,7 +147,7 @@ func _on_fuel_pickup() -> void:
 	return
 
 func _on_energy_pickup() -> void:
-	
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.PickFuel)
 	var energy_pickup_amount = get_current_stats().energy_pickup_amount
 	
 	energy_component.increase_energy(energy_pickup_amount)

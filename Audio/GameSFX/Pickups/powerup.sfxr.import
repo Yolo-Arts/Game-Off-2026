@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dmjdxa2tlfkht"
+path="res://.godot/imported/powerup.sfxr-5cc613ae7ce348f5843074c56f9ac2d8.sample"
+
+[deps]
+
+source_file="res://Audio/GameSFX/Pickups/powerup.sfxr"
+dest_files=["res://.godot/imported/powerup.sfxr-5cc613ae7ce348f5843074c56f9ac2d8.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0
