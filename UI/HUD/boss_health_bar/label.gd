@@ -5,8 +5,8 @@ var parent: TextureProgressBar
 func _ready() -> void:
 	await get_tree().process_frame
 	parent = get_parent() as TextureProgressBar
-	text = "%s%%" % (parent.ratio * 100)
+	text = "%s%%" % (ceil(parent.ratio * 100))
 	parent.value_changed.connect(func(_val: float):
-		text = "%s%%" % (parent.ratio * 100))
+		text = "%s%%" % ceil(parent.ratio * 100))
 		
 		
