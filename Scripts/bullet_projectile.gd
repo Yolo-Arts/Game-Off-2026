@@ -10,6 +10,8 @@ var is_charging: bool = false
 var player: Player
 var pierce_count: int = 0
 var max_pierce: int = 1
+var screen_timer: float = 5.0
+var life_time_timer: float = 5.0
 
 func _ready() -> void:
 	if not area_entered.is_connected(_on_area_entered):
@@ -21,6 +23,8 @@ func _ready() -> void:
 
 func setup(stats: ProjectileData) -> void:
 	projectile_stats = stats.duplicate()
+	life_time_timer = 5.0
+	screen_timer = -1.0
 	if is_inside_tree():
 		_apply_stats()
 

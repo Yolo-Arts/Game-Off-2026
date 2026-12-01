@@ -55,7 +55,7 @@ animations = [{
 
 [node name="TestGoldEnemy" type="CharacterBody2D" unique_id=437048349 groups=["enemies"]]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 133
 script = ExtResource("1_bbphp")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2109919344]

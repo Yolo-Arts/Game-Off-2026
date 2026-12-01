@@ -17,7 +17,6 @@ boss = NodePath("../../HeartBoss")
 boss_name = "Dad's Heart"
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." index="2" unique_id=193441760]
-visible = false
 
 [node name="BossFightIntro" parent="CanvasLayer2" index="0" unique_id=2135750429 instance=ExtResource("4_lulc2")]
 unique_name_in_owner = true
