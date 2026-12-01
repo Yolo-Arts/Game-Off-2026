@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://cee3blfn2lg47" path="res://Resources/EnemySources/enemy_stats.gd" id="3_w6i81"]
 [ext_resource type="Script" uid="uid://xumjaybhya7b" path="res://Resources/projectile_data.gd" id="3_wrjum"]
 [ext_resource type="Script" uid="uid://b48e25q2h8tmw" path="res://Scenes/Enemy/Boss/Hand/hand_boss_movement.gd" id="4_wrjum"]
+[ext_resource type="Shader" uid="uid://b7xq6ow1k63wm" path="res://Shaders/gradient_map.gdshader" id="6_y0h8v"]
+[ext_resource type="Gradient" uid="uid://b53p0vxpeqti" path="res://Assets/Enemy/gradient_maps/gold.tres" id="7_mliu2"]
 
 [sub_resource type="Resource" id="Resource_aheio"]
 script = ExtResource("3_wrjum")
@@ -16,12 +18,44 @@ metadata/_custom_type_script = "uid://xumjaybhya7b"
 
 [sub_resource type="Resource" id="Resource_ms12y"]
 script = ExtResource("3_w6i81")
+max_health = 1000.0
 shift_color = 0
 damage = 10.0
 knockback = 800.0
 opposite_speed = 100.0
 knockback_resistance = 0.0
 metadata/_custom_type_script = "uid://cee3blfn2lg47"
+
+[sub_resource type="Gradient" id="Gradient_410ce"]
+offsets = PackedFloat32Array(0, 0, 0.509434, 0.55284554, 0.9268293, 0.9512195)
+colors = PackedColorArray(0, 0, 0, 1, 0.036031086, 0.30985853, 0.6588541, 1, 0.036031086, 0.30985853, 0.6588541, 1, 0, 0.43529412, 1, 1, 0, 0.43529412, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_valc0"]
+gradient = SubResource("Gradient_410ce")
+
+[sub_resource type="Gradient" id="Gradient_30ubk"]
+offsets = PackedFloat32Array(0, 0, 0.5157233, 0.55284554, 0.9268293, 0.9512195)
+colors = PackedColorArray(0, 0, 0, 1, 0.64705884, 0, 0, 1, 0.64705884, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ih8oo"]
+gradient = SubResource("Gradient_30ubk")
+
+[sub_resource type="Gradient" id="Gradient_valc0"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lcrl7"]
+gradient = SubResource("Gradient_valc0")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4ad2a"]
+gradient = ExtResource("7_mliu2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_82eei"]
+shader = ExtResource("6_y0h8v")
+shader_parameter/pal0 = SubResource("GradientTexture1D_valc0")
+shader_parameter/pal1 = SubResource("GradientTexture1D_ih8oo")
+shader_parameter/pal2 = SubResource("GradientTexture1D_lcrl7")
+shader_parameter/pal3 = SubResource("GradientTexture1D_4ad2a")
+shader_parameter/lerper = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w6i81"]
 atlas = ExtResource("3_ms12y")
@@ -81,6 +115,7 @@ knockback_decay_coefficient = 10.0
 rotation = 0.0
 
 [node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" index="0" unique_id=823058831]
+material = SubResource("ShaderMaterial_82eei")
 sprite_frames = SubResource("SpriteFrames_82eei")
 frame_progress = 0.9806764
 

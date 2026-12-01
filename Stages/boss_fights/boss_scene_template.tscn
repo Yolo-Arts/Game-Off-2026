@@ -266,9 +266,6 @@ z_index = 101
 
 [node name="PickupFolder" type="Node2D" parent="." unique_id=1385095257 groups=["pickup_folder"]]
 
-[node name="BulletFolder" parent="." unique_id=126352559 instance=ExtResource("30_yl6ii")]
-unique_name_in_owner = true
-
 [node name="ObjectPool" parent="." unique_id=807418431 instance=ExtResource("27_id5vs")]
 
 [node name="PickupMultiMesh" parent="." unique_id=370772807 instance=ExtResource("30_iiyk0")]
@@ -282,3 +279,6 @@ position = Vector2(957, 482)
 unique_name_in_owner = true
 zoom = Vector2(0.7, 0.7)
 script = ExtResource("29_ex4kr")
+
+[node name="BulletFolder" parent="." unique_id=126352559 instance=ExtResource("30_yl6ii")]
+unique_name_in_owner = true

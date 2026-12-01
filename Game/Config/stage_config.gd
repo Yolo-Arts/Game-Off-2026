@@ -10,6 +10,7 @@ enum Keys {
 	Stage2,
 	EndScreen,
 	Tutorial,
+	HandBoss
 
 }
 
@@ -26,4 +27,5 @@ const STAGE_PATHS := {
 	Keys.LarryBoss: "uid://bysod6iwo1r8x",
 	Keys.Stage2: "uid://clng8n2lgd1ul",
 	Keys.EndScreen: "uid://osxjd3unhior",
+	Keys.HandBoss: "uid://lpt785fw3mp8"
 }

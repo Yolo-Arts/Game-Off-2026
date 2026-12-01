@@ -10,6 +10,7 @@
 [node name="HandBossFight" unique_id=1423773352 node_paths=PackedStringArray("boss_fight_intro", "boss_enemy") instance=ExtResource("1_x6a72")]
 boss_fight_intro = NodePath("CanvasLayer2/BossFightIntro")
 boss_enemy = NodePath("Hand")
+stage_config_key = 9
 
 [node name="BossHealthBarComponent" parent="HUD" parent_id_path=PackedInt32Array(1797360132) index="1" unique_id=360296900 node_paths=PackedStringArray("boss") instance=ExtResource("2_2fdgb")]
 boss = NodePath("../../Hand")
