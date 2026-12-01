@@ -2240,14 +2240,19 @@ outline_color = Color(0.16470589, 1, 0, 1)
 hover_color = Color(0.7161459, 0.7161459, 0.7161459, 1)
 main_color = Color(0.14117648, 0.12941177, 0.12941177, 1)
 
-[node name="SkillTreeButton" type="Button" parent="ButtonMargins/ButtonVbox" unique_id=611941832]
-custom_minimum_size = Vector2(150, 50)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = " Skill Tree"
-alignment = 0
+[node name="PlayBtnStopperColorRect" type="ColorRect" parent="ButtonMargins/ButtonVbox/PlayBtn" unique_id=1400449326]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 8
+color = Color(0, 0, 0, 0.6156863)
 
 [node name="TutorialBtn" parent="ButtonMargins/ButtonVbox" unique_id=462922923 instance=ExtResource("12_jqdsw")]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_nr5bd")
 menu_icon = ExtResource("9_gvraj")
@@ -2329,7 +2334,6 @@ main_color = Color(0.14322919, 0.14322919, 0.14322919, 1)
 
 [connection signal="pressed" from="ButtonMargins/Reset Save Button" to="." method="_on_reset_save_button_pressed"]
 [connection signal="pressed" from="ButtonMargins/ButtonVbox/PlayBtn" to="." method="_on_play_btn_pressed"]
-[connection signal="pressed" from="ButtonMargins/ButtonVbox/SkillTreeButton" to="." method="_on_skill_tree_button_pressed"]
 [connection signal="pressed" from="ButtonMargins/ButtonVbox/TutorialBtn" to="." method="_on_tutorial_btn_pressed"]
 [connection signal="pressed" from="ButtonMargins/ButtonVbox/OptionsBtn" to="." method="_on_options_btn_pressed"]
 [connection signal="pressed" from="ButtonMargins/ButtonVbox/QuitBtn" to="." method="_on_quit_btn_pressed"]
