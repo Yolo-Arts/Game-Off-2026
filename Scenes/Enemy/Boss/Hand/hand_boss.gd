@@ -35,16 +35,18 @@ func change_color(time: float = 1.0) -> void:
 func all_directions() -> void:
 	in_bullet_pattern = true
 	var div: int = 12
-	var sets: int = 40
+	var sets: int = 20.0
 	var speed: int = 500
 	
+	var starting_angle: float = 0.0
 	for i in range(sets):
 		animation_shake.force = 5.0
 		var angle_increment: float = TAU / div
+		if (i+1) % 4 == 0:
+			starting_angle = randf_range(0, TAU)
 		for j in range(div):
-			print(projectile_pool._pool.size())
-			spawn_bullet(Vector2.from_angle(angle_increment * j).normalized(), speed, Vector2.ONE, enemy_stats.shift_color)
-		await get_tree().create_timer(0.1).timeout
+			spawn_bullet(Vector2.from_angle(starting_angle + angle_increment * j).normalized(), speed, Vector2.ONE, enemy_stats.shift_color)
+		await get_tree().create_timer(0.5).timeout
 	in_bullet_pattern = false
 
 func take_damage(damage_source: DamageSource, propogating: bool = false) -> void:
