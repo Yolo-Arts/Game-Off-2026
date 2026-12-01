@@ -75,7 +75,7 @@ func _on_stage_three_btn_pressed():
 	EventSystem.close_skill_tree.emit()
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.Stage3)
 	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
-
+	
 
 func _on_stage_endless_btn_pressed():
 	animate_stage_select_container(true)

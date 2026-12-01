@@ -1,8 +1,7 @@
 extends DifficultyManager
 
 func on_tier_changed(tier: int) -> void:
-	print("tier changed")
-	print("Stage 3")
+
 	match tier:
 		0:
 			hp_multiplier = 2.0

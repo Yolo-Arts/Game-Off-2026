@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://d2o78d2f3yc0r" path="res://Stages/boss_fights/boss_scene_template.tscn" id="1_2erq8"]
 [ext_resource type="PackedScene" uid="uid://cg1dfn5eqm61c" path="res://UI/BossFightIntro/boss_fight_intro.tscn" id="2_asjna"]
 [ext_resource type="Script" uid="uid://dir7xxpyr1obv" path="res://Game/Managers/enemy_spawner.gd" id="2_olptn"]
-[ext_resource type="Texture2D" uid="uid://duuaxdasxktw0" path="res://Assets/Enemy/heart_boss/HeartBoss.png" id="3_00ey7"]
 [ext_resource type="PackedScene" uid="uid://cvxxvgftvqgh5" path="res://Scenes/Enemy/Boss/LarryBoss/boss_segment.tscn" id="3_1sp6y"]
 [ext_resource type="PackedScene" uid="uid://7heagqykgnip" path="res://UI/HUD/boss_health_bar/boss_health_bar_component.tscn" id="3_rrvdl"]
 [ext_resource type="Script" uid="uid://oeuanuhwjv2i" path="res://Scenes/Enemy/Boss/LarryBoss/larrysrsr.gd" id="4_00ey7"]
 [ext_resource type="Script" uid="uid://cb2lio00o3xog" path="res://UI/HUD/boss_health_bar/boss_larry_health_bar_component.gd" id="4_hc60m"]
+[ext_resource type="Texture2D" uid="uid://djrod5obxo1jf" path="res://Assets/Enemy/worm_boss/Larry Profile Pic.png" id="5_1k78g"]
 [ext_resource type="Resource" uid="uid://egoocx4v04qd" path="res://Scenes/Enemy/Boss/LarryBoss/larry_boss_stats.tres" id="6_t6jwh"]
 [ext_resource type="PackedScene" uid="uid://dbabsmode2qmf" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_animation.tscn" id="8_t6jwh"]
 [ext_resource type="PackedScene" uid="uid://da6lsubuwmq1n" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_particles.tscn" id="9_fr1f1"]
@@ -27,7 +27,7 @@ boss_name = "Larry Sr. Sr."
 [node name="BossFightIntro" parent="CanvasLayer2" index="0" unique_id=2135750429 instance=ExtResource("2_asjna")]
 unique_name_in_owner = true
 boss_name = "Larry Sr. Sr."
-boss_sprite = ExtResource("3_00ey7")
+boss_sprite = ExtResource("5_1k78g")
 
 [node name="EnemySpawner" type="Node2D" parent="." index="9" unique_id=1896253136 node_paths=PackedStringArray("enemy_spawn_timer")]
 script = ExtResource("2_olptn")
