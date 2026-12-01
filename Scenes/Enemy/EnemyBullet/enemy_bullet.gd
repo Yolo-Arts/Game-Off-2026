@@ -12,6 +12,7 @@ func break_projectile(same_color: bool = true) -> void:
 	
 	# TODO make better projectile particles.
 	ObjectPool.spawn(ObjectPool.bullet_impact_scene, global_position)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ProjectileHit)
 	done.emit()
 
 func _process(delta: float) -> void:

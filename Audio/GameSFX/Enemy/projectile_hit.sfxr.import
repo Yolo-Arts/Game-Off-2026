@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dbf17on7qvd1e"
+path="res://.godot/imported/projectile_hit.sfxr-29e330ef800598abe253b9d54e0f02f9.sample"
+
+[deps]
+
+source_file="res://Audio/GameSFX/Enemy/projectile_hit.sfxr"
+dest_files=["res://.godot/imported/projectile_hit.sfxr-29e330ef800598abe253b9d54e0f02f9.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

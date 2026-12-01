@@ -1,7 +1,7 @@
 extends ItemEffect
 
-@export var base_chance: float = 1.0/5.0
-@export var additive_per_luck: float = 1.0/10.0
+@export var base_chance: float = 1.0/10.0
+@export var additive_per_luck: float = 0.25/10.0
 @export var fireball_scene: PackedScene
 func _initialize() -> void:
 	EventSystem.enemy_hit.connect(_on_enemy_hit)
