@@ -14,7 +14,6 @@ var value_per_pickup: int = 1
 
 var _collector: Node2D
 
-
 func get_collector() -> Node2D:
 	if not is_instance_valid(_collector):
 		_collector = get_tree().get_first_node_in_group(COLLECTOR_GROUP) as Node2D
@@ -30,3 +29,5 @@ func spawn(type: Enums.CurrencyType, spawn_position: Vector2, amount: int = 1) -
 
 func despawn_all() -> void:
 	despawn_all_requested.emit()
+
+	

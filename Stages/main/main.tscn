@@ -310,6 +310,8 @@ z_index = 101
 
 [node name="ObjectPool" parent="." unique_id=807418431 instance=ExtResource("18_mwvqt")]
 
+[node name="PickupFolder" type="Node2D" parent="." unique_id=1828177302 groups=["pickup_folder"]]
+
 [node name="BulletFolder" parent="." unique_id=126352559 instance=ExtResource("38_y3xcv")]
 unique_name_in_owner = true
 
