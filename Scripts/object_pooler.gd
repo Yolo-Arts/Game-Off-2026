@@ -36,7 +36,7 @@ func get_obj() -> Node:
 
 func _deactivate(obj: Node) -> void:
 	obj.visible = false
-	obj.process_mode = Node.PROCESS_MODE_DISABLED
+	obj.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 	if obj is Area2D:
 		obj.set_deferred(&"monitorable", false)
 		obj.set_deferred(&"monitoring", false)
