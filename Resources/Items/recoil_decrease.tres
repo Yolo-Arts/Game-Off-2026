@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_1cee0"]
 script = ExtResource("3_mvk5n")
-initial_price = 50
+initial_price = 10
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
 [sub_resource type="Resource" id="Resource_48w68"]
@@ -31,7 +31,6 @@ description = "Decrease {recoil} when shooting [10%]"
 icon = ExtResource("1_s35iy")
 modifiers = Array[ExtResource("2_ocgej")]([SubResource("Resource_7qf3t")])
 max_level = 5
-min_level_to_unlock_children = 3
 price_data_array = Array[ExtResource("3_mvk5n")]([SubResource("Resource_1cee0")])
 initial_increment_value = 1.0
 increment_value = -0.1

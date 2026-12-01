@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="Resource_hnjty"]
 script = ExtResource("1_rt1ra")
 enemy_id = "all"
-increase_amount = 30
+increase_amount = 20
 metadata/_custom_type_script = "uid://c6qhvx1y0uoso"
 
 [sub_resource type="Resource" id="Resource_354lq"]
@@ -62,7 +62,7 @@ description = "Increase {GEARS}
 by [3].
 
 But:
-All enemies {HP} increases by {30}."
+All enemies {HP} increases by 20."
 icon = ExtResource("2_lwge2")
 modifiers = Array[ExtResource("3_ls8rd")]([SubResource("Resource_354lq")])
 action = SubResource("Resource_hnjty")
