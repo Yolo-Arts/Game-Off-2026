@@ -50,7 +50,7 @@ func on_tier_changed(tier: int) -> void:
 			#damage_multiplier = 2.0
 			#spawn_rate_multiplier = 2.5
 		_:
-			spawn_portal(StageConfig.Keys.TestBossFight)
+			spawn_portal(StageConfig.Keys.HeartBoss)
 			hp_multiplier *= 1.1
 			damage_multiplier *= 1.1
 			spawn_rate_multiplier = 0
