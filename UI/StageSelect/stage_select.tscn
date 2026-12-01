@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bb4giot5sh7g8" path="res://Assets/UI/StageSelect/StageEndless.png" id="6_74071"]
 [ext_resource type="PackedScene" uid="uid://c7rwt7vctgoqk" path="res://UI/Buttons/menu_button.tscn" id="7_kg2ur"]
 [ext_resource type="Texture2D" uid="uid://cucqbf17l8kd1" path="res://Assets/Icons/Main Menu/dinkie-icons_exit.png" id="8_4y2gm"]
-
+[ext_resource type="Texture2D" path="res://Assets/UI/StageSelect/StageOne.png" id="2_l87wm"]
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_er4m6"]
 
 [node name="StageSelect" type="Control" unique_id=1848244926]
@@ -81,8 +81,7 @@ size_flags_vertical = 8
 theme = ExtResource("1_er4m6")
 theme_override_constants/outline_size = 50
 theme_override_font_sizes/font_size = 70
-text = "Stage
-One"
+text = "StageOne"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -137,8 +136,7 @@ size_flags_vertical = 8
 theme = ExtResource("1_er4m6")
 theme_override_constants/outline_size = 50
 theme_override_font_sizes/font_size = 70
-text = "Stage
-Two"
+text = "StageTwo"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -193,8 +191,7 @@ size_flags_vertical = 8
 theme = ExtResource("1_er4m6")
 theme_override_constants/outline_size = 50
 theme_override_font_sizes/font_size = 70
-text = "Stage
-Three"
+text = "StageThree"
 horizontal_alignment = 1
 vertical_alignment = 2
 
