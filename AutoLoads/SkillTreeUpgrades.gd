@@ -114,11 +114,13 @@ const TREE = [
 			["currency_gear_value_3"],
 			["Enemy/gold_enemy_item", [
 				["Enemy/gold_enemy_spawn_chance", [
-					["Enemy/gold_enemy_drop_amount"],
+					["Enemy/gold_enemy_drop_amount", [
+						["currency_star_value_2"],
+					]],
 				]],
 				["currency_star_value_1", [
 					["Enemy/gold_enemy_drop_amount", [
-						["currency_star_value_2"],
+						#["currency_star_value_2"],
 					]],
 				]],
 			]],
