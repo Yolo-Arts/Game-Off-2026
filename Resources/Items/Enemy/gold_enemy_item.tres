@@ -18,6 +18,12 @@ script = ExtResource("3_mq2mj")
 initial_price = 100
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
+[sub_resource type="Resource" id="Resource_7d0e7"]
+script = ExtResource("3_mq2mj")
+currency = 1
+initial_price = 1
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
 [sub_resource type="Resource" id="Resource_c88ew"]
 script = ExtResource("5_u0gk2")
 text = "STARS"
@@ -35,6 +41,6 @@ description = "Unlock Golden enemy, which when killed drops {STARS}"
 icon = ExtResource("2_mq2mj")
 action = SubResource("Resource_7n06a")
 shape_type = 3
-price_data_array = Array[ExtResource("3_mq2mj")]([SubResource("Resource_uagnk")])
+price_data_array = Array[ExtResource("3_mq2mj")]([SubResource("Resource_uagnk"), SubResource("Resource_7d0e7")])
 text_injections = Array[ExtResource("5_u0gk2")]([SubResource("Resource_c88ew")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b274ie406spdp"]
 
-[ext_resource type="Texture2D" uid="uid://dew5t627vq41l" path="res://Assets/Icons/Skill Tree/fuel_3.png" id="1_y3ngm"]
+[ext_resource type="Texture2D" uid="uid://y6uky1pesu0b" path="res://Assets/Icons/Skill Tree/fuel_4.png" id="1_y3ngm"]
 [ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_tg86u"]
 [ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_4unvo"]
 [ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_kbjii"]
@@ -34,7 +34,7 @@ modifiers = Array[ExtResource("2_tg86u")]([SubResource("Resource_354lq")])
 max_level = 4
 min_level_to_unlock_children = 4
 price_data_array = Array[ExtResource("3_4unvo")]([SubResource("Resource_muvpr")])
-initial_increment_value = 200.0
+initial_increment_value = 300.0
 increment_value = 50.0
 text_injections = Array[ExtResource("5_100w7")]([SubResource("Resource_enpt3")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"

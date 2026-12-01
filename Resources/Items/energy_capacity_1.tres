@@ -33,7 +33,6 @@ by [20%]"
 icon = ExtResource("1_3fivb")
 modifiers = Array[ExtResource("2_b8hvp")]([SubResource("Resource_354lq")])
 max_level = 5
-min_level_to_unlock_children = 2
 price_data_array = Array[ExtResource("3_m8iej")]([SubResource("Resource_muvpr")])
 increment_value = 0.2
 is_increment_percentage = true

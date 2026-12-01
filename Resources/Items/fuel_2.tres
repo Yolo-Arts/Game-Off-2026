@@ -14,8 +14,8 @@ metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
 script = ExtResource("3_nypyg")
-initial_price = 25
-price_multiplier = 1.1
+initial_price = 15
+price_multiplier = 1.05
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
 [sub_resource type="Resource" id="Resource_enpt3"]
@@ -31,7 +31,7 @@ display_name = "Fuel Capacity"
 description = "Increase ship {fuel capacity} by [+10]"
 icon = ExtResource("1_sn3vn")
 modifiers = Array[ExtResource("2_cka1n")]([SubResource("Resource_354lq")])
-max_level = 5
+max_level = 10
 min_level_to_unlock_children = 5
 price_data_array = Array[ExtResource("3_nypyg")]([SubResource("Resource_muvpr")])
 initial_increment_value = 50.0

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bm75knirca8kl"]
+
+[ext_resource type="Texture2D" uid="uid://b6a3u8f08ea15" path="res://Assets/Icons/Skill Tree/projectile_battery.png" id="1_6sotr"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_wkmou"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_atcs2"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_1k1qf"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_pts6d"]
+
+[sub_resource type="Resource" id="Resource_0lvau"]
+script = ExtResource("2_wkmou")
+stat = "shot_cost"
+add = -1.0
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_qcsxa"]
+script = ExtResource("3_atcs2")
+initial_price = 10
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_q5jw4"]
+script = ExtResource("5_pts6d")
+text = "energy"
+color = Color(0.85882354, 0.28235295, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_1k1qf")
+id = "shot_cost_1"
+display_name = "Shot Cost"
+description = "Decreases {energy} each shot consumes by [1]"
+icon = ExtResource("1_6sotr")
+modifiers = Array[ExtResource("2_wkmou")]([SubResource("Resource_0lvau")])
+price_data_array = Array[ExtResource("3_atcs2")]([SubResource("Resource_qcsxa")])
+increment_value = 1.0
+text_injections = Array[ExtResource("5_pts6d")]([SubResource("Resource_q5jw4")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"
