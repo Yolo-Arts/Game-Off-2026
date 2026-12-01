@@ -22,6 +22,9 @@ func add(value: int) -> void:
 	is_visible = true
 	amount_changed.emit()
 
+func set_to_zero() -> void:
+	amount = 0
+	amount_changed.emit()
 
 func can_afford(cost: int) -> bool:
 	return amount >= cost

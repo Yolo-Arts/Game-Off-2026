@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="Resource_6ualv"]
 script = ExtResource("1_mpowk")
 enemy_id = "testenemy"
-increase_amount = 5
+increase_amount = 10
 metadata/_custom_type_script = "uid://c6qhvx1y0uoso"
 
 [sub_resource type="Resource" id="Resource_354lq"]
@@ -43,7 +43,7 @@ metadata/_custom_type_script = "uid://bigogxmuptah4"
 
 [sub_resource type="Resource" id="Resource_ifqp7"]
 script = ExtResource("5_ncqnr")
-text = "5"
+text = "10"
 color = Color(0.85882354, 0, 0, 1)
 metadata/_custom_type_script = "uid://bigogxmuptah4"
 
@@ -55,7 +55,7 @@ description = "Increase {GEARS}
 by [1].
 
 But:
-Basic enemy {HP} increases by {5}."
+Basic enemy {HP} increases by {10}."
 icon = ExtResource("1_3g2si")
 modifiers = Array[ExtResource("2_mpowk")]([SubResource("Resource_354lq")])
 action = SubResource("Resource_6ualv")
