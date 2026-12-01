@@ -20,5 +20,6 @@ enemy_group_id = &"laser"
 enemy_name = "Laser"
 enemy_scene = ExtResource("1_rt0dm")
 base_enemy_stats = SubResource("Resource_g8up4")
+confine_within_boundary = false
 spawn_distance_from_player = 9999.0
 metadata/_custom_type_script = "uid://mahujeywww5p"

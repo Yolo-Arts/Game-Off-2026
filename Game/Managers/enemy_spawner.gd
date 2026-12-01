@@ -115,8 +115,11 @@ func attempt_spawn_enemy(enemy: EnemyData, origin_node: Node2D = player) -> bool
 	while spawn_angle < 2 * PI + initial_spawn_angle:
 		var spawn_pos = origin_pos + enemy.spawn_distance_from_player * Vector2(sin(spawn_angle), cos(spawn_angle))
 		
+		var within_bounds: bool = true
+		if enemy.confine_within_boundary and arena and arena.global_position.distance_squared_to(spawn_pos) > (arena.visuals.radius - enemy_spawn_arena_padding) ** 2:
+			within_bounds = false
 		
-		if is_radius_empty(spawn_pos, enemy.enemy_size) and (not arena or arena.global_position.distance_squared_to(spawn_pos) < (arena.visuals.radius - enemy_spawn_arena_padding) ** 2):
+		if is_radius_empty(spawn_pos, enemy.enemy_size) and within_bounds:
 			start_spawn_sequence(enemy, spawn_pos)
 			return true
 		spawn_angle += spawn_angle_increment
