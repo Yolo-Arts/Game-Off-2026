@@ -9,6 +9,7 @@ func change_scene() -> void:
 func _on_body_entered(body) -> void:
 	if body is Player:
 		#body.state_machine.change_state(&"frozen")
+		body.health_component.add_invincibility(&"STAGE_OVER")
 		body.process_mode = Node.PROCESS_MODE_DISABLED
 		
 		var center := global_position
