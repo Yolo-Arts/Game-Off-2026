@@ -59,19 +59,23 @@ func _on_stage_one_btn_pressed():
 	EventSystem.close_skill_tree.emit()
 	button_clicked_animation(stage_one_btn)
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.Main)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
 
 func _on_stage_two_btn_pressed():
 	animate_stage_select_container(true)
 	EventSystem.close_skill_tree.emit()
 	button_clicked_animation(stage_two_btn)
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.Stage2)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
 
 
 func _on_stage_three_btn_pressed():
 	button_clicked_animation(stage_three_btn)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
 
 
 func _on_stage_endless_btn_pressed():
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
 	button_clicked_animation(stage_endless_btn)
 
 
@@ -79,11 +83,13 @@ func button_clicked_animation(btn: TextureButton) -> void:
 	Jumper.jump(btn, Vector2.UP, 8, 0.1)
 
 func _on_button_hover(btn: TextureButton) -> void:
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonHovered)
 	var tween: Tween = create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_ELASTIC)
 	
 	tween.tween_property(btn, "offset_transform_scale", Vector2(1.05, 1.05), 0.2)
+	
 
 
 func _on_button_exit_hover(btn: TextureButton) -> void:

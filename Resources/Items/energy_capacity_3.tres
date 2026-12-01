@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bkf2bb1s76edj"]
+
+[ext_resource type="Texture2D" uid="uid://vwo2thtpypvp" path="res://Assets/Icons/Skill Tree/battery_cap_3.png" id="1_tu1le"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_kf1g7"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_wjw7w"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_rg673"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_vpwod"]
+
+[sub_resource type="Resource" id="Resource_354lq"]
+script = ExtResource("2_kf1g7")
+stat = "max_energy"
+add = 100.0
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_muvpr"]
+script = ExtResource("3_wjw7w")
+initial_price = 10
+price_multiplier = 1.2
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_v54o1"]
+script = ExtResource("5_vpwod")
+text = "energy capacity"
+color = Color(0.3238051, 0.82986456, 0.9348958, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_rg673")
+id = "e_capacity_3"
+display_name = "Battery Size"
+description = "Raise max {energy capacity} 
+by [100%]"
+icon = ExtResource("1_tu1le")
+modifiers = Array[ExtResource("2_kf1g7")]([SubResource("Resource_354lq")])
+max_level = 2
+min_level_to_unlock_children = 2
+price_data_array = Array[ExtResource("3_wjw7w")]([SubResource("Resource_muvpr")])
+increment_value = 1.0
+is_increment_percentage = true
+text_injections = Array[ExtResource("5_vpwod")]([SubResource("Resource_v54o1")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

@@ -32,7 +32,15 @@ func _ready() -> void:
 
 func setup_arena() -> void:
 	arena.global_position = Vector2.ZERO
-	arena.resize_arena(arena_corners, arena_radius)
+	
+	if player:
+		var stats = player.get_current_stats() as PlayerStats
+		arena.resize_arena(stats.arena_sides, stats.arena_size_radius)
+		print("Arena sides from stats ", stats.arena_sides)
+		print("Arena size from stats ", stats.arena_size_radius)
+	else:
+		arena.resize_arena(arena_corners, arena_radius)
+	
 	enemy_spawner.arena = arena
 	
 	if player:

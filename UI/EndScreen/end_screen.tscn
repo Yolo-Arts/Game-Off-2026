@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://osxjd3unhior"]
 
 [ext_resource type="Texture2D" uid="uid://cbciax1qfh4hp" path="res://Assets/BG/Space Background.png" id="1_f4wec"]
+[ext_resource type="Script" uid="uid://mx5oufyqpuyd" path="res://UI/EndScreen/end_screen.gd" id="1_y47jh"]
 [ext_resource type="Script" uid="uid://c7oiewnc7dmin" path="res://Scripts/mouse_parallax_component.gd" id="2_ihr3p"]
 [ext_resource type="Texture2D" uid="uid://bjqy6ghaab27e" path="res://Assets/BG/EndScreen/Earth.png" id="3_4iio7"]
 [ext_resource type="Texture2D" uid="uid://bpm2xelc4pslb" path="res://Assets/BG/MenuBG/moon_sprite_sheet.png" id="4_wh3ic"]
@@ -4307,7 +4308,7 @@ point_count = 2
 offsets = PackedFloat32Array(0, 0.2361111, 1)
 colors = PackedColorArray(1, 0.84705883, 0.105882354, 1, 1, 0.7069092, 0.10677081, 1, 1, 0.7058824, 0.105882354, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dlpof"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y47jh"]
 
 [sub_resource type="Animation" id="Animation_34lc6"]
 length = 0.001
@@ -4569,6 +4570,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_y47jh")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=130479345]
 
@@ -4826,7 +4828,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(350, 100)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/focus = SubResource("StyleBoxEmpty_dlpof")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y47jh")
 btn_text = "Keep Playing"
 outline_thickness = 5.0
 outline_color = Color(0.8627451, 0.8627451, 0, 1)
@@ -4835,3 +4837,5 @@ main_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=370348339]
 libraries/ = SubResource("AnimationLibrary_udtdm")
 autoplay = &"ending_cutscene"
+
+[connection signal="pressed" from="TheEndContainer/KeepPlayingBtn" to="." method="_on_keep_playing_btn_pressed"]

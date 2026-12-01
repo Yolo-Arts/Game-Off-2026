@@ -20,33 +20,45 @@ const TREE = [
 			#["energy_recharge_1"],
 		]],
 		["fuel_2", [
-			["BossFights/heart_boss_fight", [
-				["fuel_3", [
-					["fuel_4"],
-				]],
+			["fuel_3", [
+				["fuel_4"],
 			]],
 		]],
-		["missile_unlock", [
-			["missile_count"],
-			["missile_damage_1"],
-			["missile_explosion_radius_1"],
+		["Enemy/explosive_enemy_unlock", [
+			["missile_unlock", [
+				["missile_count"],
+				["missile_damage_1"],
+				["missile_explosion_radius_1"],
+			]],
 		]],
 		#["BossFights/test_boss_fight_1"],
+	]],
+	["arena_size_1", [
+		["arena_size_2"],
+		["arena_sides"]
 	]],
 	["energy_recharge_1", [
 		["energy_recharge_2"],
 		["energy_capacity_1", [
-			["energy_capacity_2"],
 			["energy_regen_1", [
 				["shot_cost", [
 					["increase_max_pierce"],
 					["railgun"],
 				]],
 			]],
-		]],
-		["energy_starter_1", [
-			["energy_starter_2"],
-			["energy_regen_1"],
+			["energy_capacity_2", [
+				["energy_capacity_3", [
+					["energy_capacity_4", [
+						["energy_capacity_5", [
+							["energy_starter_5"],
+						]],
+						["energy_starter_4"],
+					]],
+					["energy_starter_3"],
+				]],
+				["energy_starter_2"],
+			]],
+			["energy_starter_1"],
 		]],
 	]],
 	["beefier_hull", [
@@ -64,7 +76,11 @@ const TREE = [
 			["DynamicItems/firball_item", [
 				["luckitem"]
 			]],
-			["projectile_damage_3"],
+			["projectile_damage_3", [
+				["projectile_damage_4", [
+					["projectile_damage_5"],
+				]],
+			]],
 			["crit_chance_1", [
 				["crit_damage_1", [
 					["crit_damage_2"],
@@ -101,6 +117,7 @@ const TREE = [
 					["currency_range_pickup_2"],
 		]], 
 	]],
+	["BossFights/end_game"],
 ]
 
 

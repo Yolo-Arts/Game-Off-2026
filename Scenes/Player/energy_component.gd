@@ -15,6 +15,7 @@ func setup(_player: Player) -> void:
 	update_energy()
 	stats = player.get_current_stats()
 	current_energy = stats.starting_energy
+	print("Starting energy is: ", current_energy)
 	EventSystem.energy_changed.emit(current_energy, max_energy)
 	EventSystem.stat_changed.connect(_on_stat_changed)
 
@@ -26,6 +27,7 @@ func _physics_process(delta: float) -> void:
 func update_energy():
 	stats = player.get_current_stats()
 	max_energy = stats.max_energy
+	print("Max energy is: ", max_energy)
 	energy_regen_rate = stats.energy_regen_rate
 	if energy_regen_rate > 0:
 		can_regenerate = true

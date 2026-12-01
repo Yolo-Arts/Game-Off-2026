@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://87cnl2q82b7s"]
+
+[ext_resource type="Texture2D" uid="uid://dmycepw1gcn6n" path="res://Assets/Icons/Skill Tree/damage_increase_5.png" id="1_e8sms"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_wmuj8"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_6o00f"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_mnfsc"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_r454u"]
+
+[sub_resource type="Resource" id="Resource_354lq"]
+script = ExtResource("2_wmuj8")
+stat = "shot_damage"
+add = 50.0
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_muvpr"]
+script = ExtResource("3_6o00f")
+initial_price = 15
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_v54o1"]
+script = ExtResource("5_r454u")
+text = "projectile damage"
+color = Color(0.85882354, 0.28180146, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_mnfsc")
+id = "ProjectileDamage5"
+display_name = "Projectile Damage"
+description = "Increase ship {projectile damage} by [+50]"
+icon = ExtResource("1_e8sms")
+modifiers = Array[ExtResource("2_wmuj8")]([SubResource("Resource_354lq")])
+max_level = 3
+min_level_to_unlock_children = 3
+price_data_array = Array[ExtResource("3_6o00f")]([SubResource("Resource_muvpr")])
+initial_increment_value = 150.0
+increment_value = 50.0
+text_injections = Array[ExtResource("5_r454u")]([SubResource("Resource_v54o1")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

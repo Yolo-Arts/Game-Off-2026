@@ -288,3 +288,4 @@ position = Vector2(1525, 129)
 enemy_stats = SubResource("Resource_bhrrv")
 
 [node name="Arena" parent="." unique_id=703426211 instance=ExtResource("35_18l32")]
+unique_name_in_owner = true

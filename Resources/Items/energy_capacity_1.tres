@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cf7sxcieir316"]
 
-[ext_resource type="Texture2D" uid="uid://clkx8vw7207hc" path="res://Assets/Icons/Skill Tree/battery_2.png" id="1_3fivb"]
+[ext_resource type="Texture2D" uid="uid://dwo5ahtoi2t8" path="res://Assets/Icons/Skill Tree/battery.png" id="1_3fivb"]
 [ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_b8hvp"]
 [ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_m8iej"]
 [ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_6ub1r"]
@@ -9,13 +9,13 @@
 [sub_resource type="Resource" id="Resource_354lq"]
 script = ExtResource("2_b8hvp")
 stat = "max_energy"
-mult = 1.1
+add = 20.0
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
 script = ExtResource("3_m8iej")
-initial_price = 5
-price_multiplier = 1.5
+initial_price = 3
+price_multiplier = 1.4
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
 [sub_resource type="Resource" id="Resource_v54o1"]
