@@ -12,7 +12,6 @@ func _enter_tree() -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	var stats = player.get_current_stats()
 	radius.scale = Vector2(radius_size,radius_size) * stats.explosion_radius_mult
-	print(stats.explosion_radius_mult)
 	explosion_damage *= stats.explosion_damage_mult
 	EventSystem.STA_change_stage.connect(disable_explode)
 	EventSystem.player_died.connect(disable_explode)
