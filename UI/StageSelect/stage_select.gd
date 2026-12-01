@@ -73,7 +73,7 @@ func _on_stage_three_btn_pressed():
 	button_clicked_animation(stage_three_btn)
 	EventSystem.STA_change_stage.emit(StageConfig.Keys.Stage2)
 	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
-
+	
 
 func _on_stage_endless_btn_pressed():
 	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.ButtonPressed)
