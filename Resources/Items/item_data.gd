@@ -107,7 +107,7 @@ func get_increment_value(index: int) -> String:
 
 
 func get_percent() -> String:
-	return "%" if is_increment_percentage else ""
+	return " percent" if is_increment_percentage else ""
 
 
 func is_maxed() -> bool:
