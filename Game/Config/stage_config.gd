@@ -4,12 +4,12 @@ enum Keys {
 	MainMenu,
 	Main, # AKA stage one
 	UpgradeView,
-	Tutorial,
 	TestBossFight,
 	HeartBoss,
 	LarryBoss,
 	Stage2,
 	EndScreen,
+	Tutorial,
 }
 
 static func get_stage(stage_key:Keys) -> Node:

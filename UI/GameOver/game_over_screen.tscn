@@ -6,11 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://r5nfu41sp77g" path="res://UI/GameOver/GameOverCurrencyCountControl/game_over_currency_count_control.tscn" id="2_r1uq1"]
 [ext_resource type="PackedScene" uid="uid://bn4rm16rtdieg" path="res://UI/Buttons/text_button.tscn" id="3_m6qc7"]
 [ext_resource type="StyleBox" uid="uid://cbr5i3fybxrbl" path="res://Assets/UITheme/style_box_flat.tres" id="4_hwhak"]
-[ext_resource type="StyleBox" uid="uid://cofxu4sc31gbu" path="res://Assets/UITheme/style_box_flat_2.tres" id="7_qf2p2"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rdumq"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r1uq1"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0qvyo"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qf2p2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rdumq"]
+bg_color = Color(0.14322919, 0.14322919, 0.14322919, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.013419118, 0.85882354, 0, 1)
 
 [node name="GameOverScreen" type="Control" unique_id=1086539672]
 layout_mode = 3
@@ -144,7 +151,7 @@ custom_minimum_size = Vector2(350, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rdumq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_r1uq1")
 btn_text = "Retry"
 outline_color = Color(1, 1, 1, 1)
 main_color = Color(0, 0, 0, 0.49411765)
@@ -155,7 +162,7 @@ custom_minimum_size = Vector2(350, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_0qvyo")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qf2p2")
 btn_text = "Upgrades"
 outline_color = Color(1, 1, 1, 1)
 main_color = Color(0, 0, 0, 0.49411765)
@@ -169,7 +176,7 @@ offset_left = 1463.0
 offset_top = 792.0
 offset_right = 1787.0
 offset_bottom = 995.0
-theme_override_styles/panel = ExtResource("7_qf2p2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rdumq")
 
 [node name="MarginContainer" type="MarginContainer" parent="TipContainer" unique_id=561081748]
 layout_mode = 2

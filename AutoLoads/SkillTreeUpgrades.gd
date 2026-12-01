@@ -38,7 +38,10 @@ const TREE = [
 		["arena_sides"]
 	]],
 	["energy_recharge_1", [
-		["energy_recharge_2"],
+		["energy_recharge_2", [
+			["ram_projectile_fuel_increase_1"],
+			["ram_projectile_energy_increase_1"],
+		]],
 		["energy_capacity_1", [
 			["energy_regen_1", [
 				["shot_cost", [
@@ -62,18 +65,17 @@ const TREE = [
 		]],
 	]],
 	["beefier_hull", [
-		["recoil_decrease", [
 			["beefier_hull_2", [
-				["ram_projectile_fuel_increase_1"],
-				["ram_projectile_energy_increase_1"],
+				["beefier_hull_3"],
 			]],
-		]],
 		["DynamicItems/DashSystem/dash_system_item"],
 	]],
 	["projectile_damage_1", [
-		["DynamicItems/shrapnel_item", [
-			["shrapnel_count_1"],
-			["shrapnel_damage"],
+		["recoil_decrease", [
+			["DynamicItems/shrapnel_item", [
+				["shrapnel_count_1"],
+				["shrapnel_damage"],
+			]],
 		]],
 		["projectile_damage_2", [
 			["DynamicItems/firball_item", [
