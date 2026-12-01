@@ -8,7 +8,7 @@ class_name EnemyData extends Resource
 @export var enemy_scene: PackedScene
 @export var base_enemy_stats: EnemyStats = EnemyStats.new()
 @export var spawn_animation_data: EnemySpawnAnimationTextureData
-
+@export var confine_within_boundary: bool = true
 @export var spawn_distance_from_player: float = 500.0:
 	set(value):
 		spawn_distance_from_player = max(0.0, value)

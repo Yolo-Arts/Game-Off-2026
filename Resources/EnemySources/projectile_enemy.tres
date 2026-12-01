@@ -30,7 +30,6 @@ script = ExtResource("1_cbylk")
 enemy_id = &"projectile_enemy"
 enemy_group_id = &"normal"
 enemy_name = "projectile_enemy"
-unlocked = false
 enemy_scene = ExtResource("2_7wu7r")
 base_enemy_stats = SubResource("Resource_wivlt")
 spawn_animation_data = SubResource("Resource_yn81u")
