@@ -21,6 +21,8 @@ func on_tier_changed(tier: int) -> void:
 			hp_multiplier = 3.00
 			damage_multiplier = 1.75
 			spawn_rate_multiplier = 2.0
+			unlock_enemy(&"asteroid")
+			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy", &"laser_straight", &"projectile_enemy", &"tank", &"asteroid"]
 		4: 
 			hp_multiplier = 3.5
 			damage_multiplier = 2.0
