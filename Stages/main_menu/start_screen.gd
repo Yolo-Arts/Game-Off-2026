@@ -8,6 +8,8 @@ func _ready() -> void:
 	TransitionManager.play_fade_in_black()
 	
 	Globals.current_stage = StageConfig.Keys.MainMenu
+	# TODO ADD TITLE ONE SHOT
+	#EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.TitleOneShot)
 	
 	setup_play_button()
 	
