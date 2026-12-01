@@ -3,7 +3,6 @@ class_name ProjectileEnemy extends Enemy
 @export var fire_interval: float = 2.0
 @export var projectile_speed: float = 250.0
 @export var projectile_count: int = 8
-@export var projectile_data: ProjectileData
 
 @export_group("Ring Formation")
 @export var radius: float = 128.0

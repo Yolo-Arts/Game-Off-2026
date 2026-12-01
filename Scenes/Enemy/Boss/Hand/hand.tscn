@@ -101,11 +101,14 @@ size = Vector2(115.9375, 69.68749)
 
 [node name="Hand" unique_id=437048349 instance=ExtResource("1_g2rcw")]
 script = ExtResource("2_4yjy1")
-projectile_data = SubResource("Resource_aheio")
 color_change_time = 10.0
 next_bullet_pattern_time = 0.0
+projectile_data = SubResource("Resource_aheio")
 rotates_visual = false
 enemy_stats = SubResource("Resource_ms12y")
+
+[node name="HealthComponent" parent="." index="0" unique_id=2109919344]
+max_health = 0.0
 
 [node name="MovementComponent" parent="." index="1" unique_id=1159865020]
 script = ExtResource("4_wrjum")
@@ -117,7 +120,7 @@ rotation = 0.0
 [node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" index="0" unique_id=823058831]
 material = SubResource("ShaderMaterial_82eei")
 sprite_frames = SubResource("SpriteFrames_82eei")
-frame_progress = 0.9806764
+frame_progress = 0.61016107
 
 [node name="CollisionShape2D" parent="." index="3" unique_id=1826381267]
 position = Vector2(-5.9604645e-08, 0)

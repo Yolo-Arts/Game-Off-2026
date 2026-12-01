@@ -163,10 +163,10 @@ script = ExtResource("2_5fkgy")
 fire_interval = 6.0
 projectile_speed = 250.0
 projectile_count = 12
-projectile_data = SubResource("Resource_if73g")
 radius = 128.0
 spawn_delay = 0.08
 time_before_shoot = 0.25
+projectile_data = SubResource("Resource_if73g")
 rotates_visual = false
 enemy_stats = SubResource("Resource_wivlt")
 

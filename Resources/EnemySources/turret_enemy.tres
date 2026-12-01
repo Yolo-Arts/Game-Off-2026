@@ -37,6 +37,7 @@ script = ExtResource("1_b4ue3")
 enemy_id = &"turret"
 enemy_group_id = &"normal"
 enemy_name = "turret_enemy"
+unlocked = false
 enemy_scene = ExtResource("2_3rtmr")
 base_enemy_stats = SubResource("Resource_bq73d")
 spawn_animation_data = SubResource("Resource_dbjxw")
