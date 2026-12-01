@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c0x6763qw18qe"]
+
+[ext_resource type="Texture2D" uid="uid://lnvtwbb2h8wv" path="res://Assets/Icons/Skill Tree/energy_recharge.png" id="1_pibtx"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_4egdg"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_x11lk"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_ammgh"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_vbuiv"]
+
+[sub_resource type="Resource" id="Resource_354lq"]
+script = ExtResource("2_4egdg")
+stat = "energy_regen_rate"
+add = 1.0
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_muvpr"]
+script = ExtResource("3_x11lk")
+initial_price = 100
+price_multiplier = 1.8
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_pibtx"]
+script = ExtResource("3_x11lk")
+currency = 1
+initial_price = 2
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_v54o1"]
+script = ExtResource("5_vbuiv")
+text = "Regenerates"
+color = Color(0.013419118, 0.85882354, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_ammgh")
+id = "ERregen1"
+display_name = "Energy Regen"
+description = "Energy {Regenerates} automatically by [1] every second"
+icon = ExtResource("1_pibtx")
+modifiers = Array[ExtResource("2_4egdg")]([SubResource("Resource_354lq")])
+max_level = 4
+price_data_array = Array[ExtResource("3_x11lk")]([SubResource("Resource_muvpr"), SubResource("Resource_pibtx")])
+increment_value = 1.0
+text_injections = Array[ExtResource("5_vbuiv")]([SubResource("Resource_v54o1")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

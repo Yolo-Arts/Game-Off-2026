@@ -17,6 +17,13 @@ script = ExtResource("3_b4it2")
 initial_price = 25
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
+[sub_resource type="Resource" id="Resource_2oosb"]
+script = ExtResource("3_b4it2")
+currency = 1
+initial_price = 2
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
 [sub_resource type="Resource" id="Resource_v54o1"]
 script = ExtResource("5_oe7p0")
 text = "ram damage"
@@ -32,7 +39,7 @@ icon = ExtResource("1_2oosb")
 modifiers = Array[ExtResource("2_4klcf")]([SubResource("Resource_354lq")])
 max_level = 3
 min_level_to_unlock_children = 3
-price_data_array = Array[ExtResource("3_b4it2")]([SubResource("Resource_muvpr")])
+price_data_array = Array[ExtResource("3_b4it2")]([SubResource("Resource_muvpr"), SubResource("Resource_2oosb")])
 initial_increment_value = 100.0
 increment_value = 50.0
 text_injections = Array[ExtResource("5_oe7p0")]([SubResource("Resource_v54o1")])

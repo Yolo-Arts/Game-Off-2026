@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
 script = ExtResource("3_fgu11")
-initial_price = 65
+initial_price = 55
 price_multiplier = 1.8
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
@@ -31,7 +31,6 @@ display_name = "Energy Regen"
 description = "Energy {Regenerates} automatically by [1] every second"
 icon = ExtResource("1_v7u75")
 modifiers = Array[ExtResource("2_h144f")]([SubResource("Resource_354lq")])
-max_level = 5
 price_data_array = Array[ExtResource("3_fgu11")]([SubResource("Resource_muvpr")])
 increment_value = 1.0
 text_injections = Array[ExtResource("5_cw2ac")]([SubResource("Resource_v54o1")])
