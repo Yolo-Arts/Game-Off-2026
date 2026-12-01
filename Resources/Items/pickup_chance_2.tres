@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bpa1ilffbwmgs"]
+
+[ext_resource type="Texture2D" uid="uid://3a1jv0c4g0l3" path="res://Assets/Icons/Skill Tree/luck.png" id="1_kueml"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_b1dsf"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_ttd13"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_ama8g"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_ilspq"]
+
+[sub_resource type="Resource" id="Resource_qesd1"]
+script = ExtResource("2_b1dsf")
+stat = "pickup_spawn_chance"
+add = 0.05
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_isye6"]
+script = ExtResource("3_ttd13")
+initial_price = 200
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[resource]
+script = ExtResource("4_ama8g")
+id = "pickup_chance"
+display_name = "More Pickups!"
+description = "Increase the chance of spawning fuel or energy pickups to [val]"
+icon = ExtResource("1_kueml")
+modifiers = Array[ExtResource("2_b1dsf")]([SubResource("Resource_qesd1")])
+max_level = 2
+price_data_array = Array[ExtResource("3_ttd13")]([SubResource("Resource_isye6")])
+initial_increment_value = 0.1
+increment_value = 0.05
+is_increment_percentage = true
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

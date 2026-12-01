@@ -24,7 +24,7 @@ func return_object(obj: Node) -> void:
 func _create_instance() -> Node:
 	var obj: Node = scene.instantiate()
 	if obj.has_signal(&"done"):
-		obj.done.connect(return_object.bind(obj), CONNECT_DEFERRED)
+		obj.done.connect(return_object.bind(obj))
 	object_parent.add_child(obj)
 	return obj
 
@@ -33,16 +33,17 @@ func get_obj() -> Node:
 	_activate(obj)
 	return obj 
 
+
 func _deactivate(obj: Node) -> void:
 	obj.visible = false
 	obj.process_mode = Node.PROCESS_MODE_DISABLED
 	if obj is Area2D:
-		obj.monitorable = false
-		obj.monitoring = false
+		obj.set_deferred(&"monitorable", false)
+		obj.set_deferred(&"monitoring", false)
 
 func _activate(obj: Node) -> void:
 	obj.visible = true
 	obj.process_mode = Node.PROCESS_MODE_INHERIT
 	if obj is Area2D:
-		obj.monitorable = true
-		obj.monitoring = true
+		obj.set_deferred(&"monitorable", true)
+		obj.set_deferred(&"monitoring", true)
