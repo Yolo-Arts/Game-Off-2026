@@ -74,7 +74,9 @@ const TREE = [
 			["beefier_hull_2", [
 				["beefier_hull_3"],
 			]],
-		["DynamicItems/DashSystem/dash_system_item"],
+		["DynamicItems/DashSystem/dash_system_item", [
+			["dash_cooldown"], ["dash_speed"]
+			]],
 	]],
 	["projectile_damage_1", [
 		["recoil_decrease", [

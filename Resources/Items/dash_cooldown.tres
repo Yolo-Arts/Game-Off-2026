@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://rsi5feeb0rxv"]
+
+[ext_resource type="Texture2D" uid="uid://cgs3aoe7dwymq" path="res://icon.svg" id="1_ijw6r"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_mwsnc"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_554n5"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_g20e6"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_g0bcn"]
+
+[sub_resource type="Resource" id="Resource_b8w8a"]
+script = ExtResource("2_mwsnc")
+stat = "dash_cooldown"
+mult = 0.9
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_nsjnt"]
+script = ExtResource("3_554n5")
+initial_price = 40
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_fst5u"]
+script = ExtResource("5_g0bcn")
+text = "dash cooldown"
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_g20e6")
+id = "dash_cooldown"
+display_name = "Engine Cooling"
+description = "Reduce {dash cooldown} time by [10%]"
+icon = ExtResource("1_ijw6r")
+modifiers = Array[ExtResource("2_mwsnc")]([SubResource("Resource_b8w8a")])
+max_level = 4
+price_data_array = Array[ExtResource("3_554n5")]([SubResource("Resource_nsjnt")])
+increment_value = 0.1
+is_increment_percentage = true
+text_injections = Array[ExtResource("5_g0bcn")]([SubResource("Resource_fst5u")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"
