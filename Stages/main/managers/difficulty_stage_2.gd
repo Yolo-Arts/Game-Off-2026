@@ -7,18 +7,16 @@ func on_tier_changed(tier: int) -> void:
 			hp_multiplier = 2.0
 			damage_multiplier = 1.5
 			spawn_rate_multiplier = 1.5
-			unlock_enemy(&"projectile_enemy")
-			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy", &"laser_straight", &"projectile_enemy"]
 		1: # 3:00 - 3:30
 			hp_multiplier = 2.0
 			damage_multiplier = 1.5
 			spawn_rate_multiplier = 1.75
+			unlock_enemy(&"projectile_enemy")
+			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy", &"laser_straight", &"projectile_enemy"]
 		2: # 3:30 - 4:00 
-			hp_multiplier = 3.0
+			hp_multiplier = 2.5
 			damage_multiplier = 1.75
 			spawn_rate_multiplier = 1.75
-			unlock_enemy(&"tank")
-			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy", &"laser_straight", &"projectile_enemy", &"tank"]
 		3: # 4:00 - 4:30
 			hp_multiplier = 3.25
 			damage_multiplier = 1.75
@@ -85,7 +83,7 @@ func on_tier_changed(tier: int) -> void:
 			#allowed_enemies = [&"projectile_enemy", &"turret", &"gold_enemy", &"segment"] 
 		_: # (increase by 10% of everything each 30 seconds :thinking: )
 			# TODO kill all enemies when portal spawns.
-			spawn_portal(StageConfig.Keys.HandBoss) #change to 
+			spawn_portal(StageConfig.Keys.HandBoss) 
 
 			hp_multiplier *= 1.1
 			damage_multiplier *= 1.1
