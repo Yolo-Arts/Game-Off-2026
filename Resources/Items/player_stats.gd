@@ -67,6 +67,11 @@ class_name PlayerStats extends Resource
 @export var arena_size_radius: int = 1500
 @export var arena_sides: int = 3
 
+@export_group("ExplosionEnemies")
+@export var explosion_damage_mult = 1
+@export var explosion_radius_mult = 1
+
+
 func get_computed_damage(shoot: bool = false) -> float:
 	var final_damage: float = damage if not shoot else shot_damage
 	if randf() <= critical_chance:

@@ -30,7 +30,7 @@ const TREE = [
 				["missile_damage_1"],
 				["missile_explosion_radius_1"],
 			]],
-		]],
+		["enemy_explosion_damage"], ["enemy_explosion_radius"]]],
 		#["BossFights/test_boss_fight_1"],
 	]],
 	["arena_size_1", [
