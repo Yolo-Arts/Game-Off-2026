@@ -57,7 +57,7 @@ animations = [{
 
 [node name="Enemy" type="CharacterBody2D" unique_id=437048349 groups=["enemies"]]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 133
 script = ExtResource("1_u5s2g")
 enemy_stats = ExtResource("2_gx76c")
 
