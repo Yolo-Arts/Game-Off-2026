@@ -17,6 +17,8 @@ class_name BossFightTemplateScene
 @export var boss_enemy: Node
 @export var stage_config_key: StageConfig.Keys
 
+@onready var arena = %Arena
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -38,7 +40,15 @@ func _ready() -> void:
 	player.state_machine.change_state(&"frozen")
 	boss_enemy.process_mode = Node.PROCESS_MODE_DISABLED
 	EventSystem.start_boss_cutscene.emit()
+	setup_arena()
 	cutscene()
+
+func setup_arena() -> void:
+	if player:
+		var stats = player.get_default_stats() as PlayerStats
+		arena.resize_arena(stats.arena_sides, stats.arena_size_radius)
+		player.global_position = arena.global_position
+
 
 func cutscene() -> void:
 	hud.visible = false

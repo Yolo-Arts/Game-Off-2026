@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d1u14qxjjdqa5"]
+
+[ext_resource type="Texture2D" uid="uid://fqjs6uyjq7ie" path="res://Assets/Icons/Skill Tree/arena_size.png" id="1_1dq33"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_ypmj5"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_lsucv"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_g8w4j"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_b2srl"]
+
+[sub_resource type="Resource" id="Resource_354lq"]
+script = ExtResource("2_ypmj5")
+stat = "arena_size_radius"
+add = 750.0
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_muvpr"]
+script = ExtResource("3_lsucv")
+initial_price = 5
+price_multiplier = 1.5
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_v54o1"]
+script = ExtResource("5_b2srl")
+text = "Arena Size"
+color = Color(0.8627451, 0.8627451, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_g8w4j")
+id = "arena_size_1"
+display_name = "Arena Size"
+description = "Increase {Arena Size} by [50%]"
+icon = ExtResource("1_1dq33")
+modifiers = Array[ExtResource("2_ypmj5")]([SubResource("Resource_354lq")])
+max_level = 5
+price_data_array = Array[ExtResource("3_lsucv")]([SubResource("Resource_muvpr")])
+increment_value = 0.5
+is_increment_percentage = true
+text_injections = Array[ExtResource("5_b2srl")]([SubResource("Resource_v54o1")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

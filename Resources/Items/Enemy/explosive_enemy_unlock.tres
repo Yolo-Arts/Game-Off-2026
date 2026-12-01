@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://duh7tm7mwuq52"]
+
+[ext_resource type="Script" uid="uid://tmspni5xd5of" path="res://Resources/Items/ActionItem/unlock_enemy_action.gd" id="1_wj5ra"]
+[ext_resource type="Texture2D" uid="uid://c341l5pu2wusg" path="res://Assets/Icons/Skill Tree/explosion_dynamite.png" id="2_50brm"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_vyjxo"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_50brm"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_v2ivr"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_thcuj"]
+[ext_resource type="Resource" uid="uid://ptdiu4xla5eq" path="res://Resources/Items/ReusableTextInjections/gear_text_injection.tres" id="6_vp3cv"]
+
+[sub_resource type="Resource" id="Resource_fsx2o"]
+script = ExtResource("1_wj5ra")
+enemy_id = "explosion_enemy"
+metadata/_custom_type_script = "uid://tmspni5xd5of"
+
+[sub_resource type="Resource" id="Resource_ynnir"]
+script = ExtResource("3_50brm")
+initial_price = 15
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_vyjxo"]
+script = ExtResource("5_thcuj")
+text = "explode"
+color = Color(1, 0.015318394, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[sub_resource type="Resource" id="Resource_lj5ah"]
+script = ExtResource("5_thcuj")
+text = "3x"
+color = Color(0.013419118, 0.85882354, 0, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_v2ivr")
+id = "explosive_enemy"
+display_name = "Explosive Enemies!"
+description = "Unlocks enemies that {explode}! Deals damage to other enemies in range. 
+
+Drops {3x} more 
+{GEARS}  than normal enemies."
+icon = ExtResource("2_50brm")
+action = SubResource("Resource_fsx2o")
+shape_type = 3
+price_data_array = Array[ExtResource("3_50brm")]([SubResource("Resource_ynnir")])
+text_injections = Array[ExtResource("5_thcuj")]([SubResource("Resource_vyjxo"), SubResource("Resource_lj5ah"), ExtResource("6_vp3cv")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"
