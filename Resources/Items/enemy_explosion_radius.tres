@@ -12,6 +12,12 @@ stat = "explosion_radius_mult"
 add = 0.25
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
+[sub_resource type="Resource" id="Resource_1evyo"]
+script = ExtResource("2_f6beg")
+initial_price = 30
+price_multiplier = 1.7
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
 [sub_resource type="Resource" id="Resource_qvjun"]
 script = ExtResource("4_olr40")
 text = "explosion radius"
@@ -25,6 +31,7 @@ description = "Increases enemy {explosion radius} by [25%]"
 icon = ExtResource("1_f6beg")
 modifiers = Array[ExtResource("1_mh35h")]([SubResource("Resource_m21v4")])
 max_level = 10
+price_data_array = Array[ExtResource("2_f6beg")]([SubResource("Resource_1evyo")])
 increment_value = 0.2
 is_increment_percentage = true
 text_injections = Array[ExtResource("4_olr40")]([SubResource("Resource_qvjun")])
