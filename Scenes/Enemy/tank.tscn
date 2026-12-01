@@ -88,3 +88,6 @@ visible = true
 [node name="CollisionShape2D" parent="Hitbox" index="0" unique_id=573603964]
 position = Vector2(6.500004, 21.499998)
 shape = SubResource("RectangleShape2D_kd6gp")
+
+[node name="DeathComponent" parent="." index="5" unique_id=1587679720]
+explosivo = true
