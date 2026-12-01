@@ -2,11 +2,13 @@ extends DifficultyManager
 
 func on_tier_changed(tier: int) -> void:
 	print("tier changed")
+	print("Stage 3")
 	match tier:
 		0:
 			hp_multiplier = 2.0
 			damage_multiplier = 1.5
 			spawn_rate_multiplier = 1.3
+			allowed_enemies = [&"gold_enemy", &"explosion_enemy", &"testenemy", &"laser_straight", &"projectile_enemy"]
 		1:
 			hp_multiplier = 2.0
 			damage_multiplier = 1.5
