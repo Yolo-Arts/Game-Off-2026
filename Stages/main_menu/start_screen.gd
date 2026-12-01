@@ -25,8 +25,6 @@ func _on_play_btn_pressed() -> void:
 	#EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.MenuBtnPressed)
 	
 	if SaveManager.data.played_game_once == false:
-		SaveManager.data.played_game_once = true
-		SaveManager.save_data()
 		EventSystem.STA_change_stage.emit(StageConfig.Keys.Main)
 	else:
 		EventSystem.STA_change_stage.emit(StageConfig.Keys.UpgradeView)
