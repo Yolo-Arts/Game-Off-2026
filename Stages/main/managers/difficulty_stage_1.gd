@@ -1,6 +1,7 @@
 extends DifficultyManager
 
 func on_tier_changed(tier: int) -> void:
+	#tier = 0 if tier == 0 else 99
 	match tier:
 		0: # 0:00 - 1:00
 			hp_multiplier = 1.0

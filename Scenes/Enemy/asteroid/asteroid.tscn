@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://do4uq2uieplq2" path="res://Scenes/Enemy/enemy.tscn" id="1_7ugje"]
 [ext_resource type="Script" uid="uid://bldpsj8q1g30c" path="res://Scenes/Enemy/asteroid/asteroid_movement_component.gd" id="2_82884"]
-[ext_resource type="Texture2D" uid="uid://cgs3aoe7dwymq" path="res://icon.svg" id="3_82884"]
+[ext_resource type="Texture2D" uid="uid://dg3n2413ah02n" path="res://Assets/asteroid.png" id="3_82884"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h5dmv"]
 animations = [{
@@ -22,7 +22,9 @@ radius = 52.71533
 radius = 48.39716
 
 [node name="Asteroid" unique_id=437048349 instance=ExtResource("1_7ugje")]
-collision_mask = 133
+
+[node name="HealthComponent" parent="." index="0" unique_id=2109919344]
+max_health = 0.0
 
 [node name="MovementComponent" parent="." index="1" unique_id=1159865020]
 script = ExtResource("2_82884")
@@ -32,6 +34,7 @@ knockback_decay_coefficient = 10.0
 scale = Vector2(2, 2)
 
 [node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" index="0" unique_id=823058831]
+scale = Vector2(2.015, 2.015)
 sprite_frames = SubResource("SpriteFrames_h5dmv")
 frame_progress = 0.0
 
