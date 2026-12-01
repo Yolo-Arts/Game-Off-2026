@@ -45,6 +45,7 @@ func _apply_stats() -> void:
 		# look for enemies and other bullets.
 		set_collision_mask_value(3, true) # enemy
 		set_collision_mask_value(4, true) 
+		set_collision_mask_value(8, true)
 	_apply_shift_shader()
 	
 	if not is_charging:
