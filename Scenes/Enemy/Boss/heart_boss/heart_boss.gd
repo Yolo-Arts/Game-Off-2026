@@ -144,8 +144,12 @@ func die() -> void:
 	#EventSystem.STA_change_stage.emit(StageConfig.Keys.UpgradeView)
 	EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.GameOverScreen, "boss_fight")
 	
-	Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
-	Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
-	Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+	if SaveManager.data.stage_three_unlocked == false:
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+	
+	SaveManager.data.stage_three_unlocked = true
+	SaveManager.save_data()
 	
 	super.die()

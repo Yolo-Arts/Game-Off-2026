@@ -38,7 +38,12 @@ const TREE = [
 		["arena_sides"]
 	]],
 	["energy_recharge_1", [
-		["energy_recharge_2"],
+		["energy_recharge_2", [
+			["ram_projectile_fuel_increase_1", [
+				["ram_projectile_fuel_increase_2"],
+			]],
+			["ram_projectile_energy_increase_1"],
+		]],
 		["energy_capacity_1", [
 			["energy_regen_1", [
 				["shot_cost", [
@@ -56,21 +61,27 @@ const TREE = [
 					]],
 					["energy_starter_3"],
 				]],
-				["energy_starter_2"],
+				["energy_starter_2", [
+					["shot_cost_2"],
+				]],
 			]],
-			["energy_starter_1"],
+			["energy_starter_1", [
+				["shot_cost_1"],
+			]],
 		]],
 	]],
 	["beefier_hull", [
-		["recoil_decrease", [
-			["beefier_hull_2"],
-		]],
+			["beefier_hull_2", [
+				["beefier_hull_3"],
+			]],
 		["DynamicItems/DashSystem/dash_system_item"],
 	]],
 	["projectile_damage_1", [
-		["DynamicItems/shrapnel_item", [
-			["shrapnel_count_1"],
-			["shrapnel_damage"],
+		["recoil_decrease", [
+			["DynamicItems/shrapnel_item", [
+				["shrapnel_count_1"],
+				["shrapnel_damage"],
+			]],
 		]],
 		["projectile_damage_2", [
 			["DynamicItems/firball_item", [
@@ -98,11 +109,6 @@ const TREE = [
 	]],
 	["currency_gear_value_1", [
 		["currency_gear_value_2", [
-			["BossFights/test_boss_fight_1", [
-				["ram_projectile_fuel_increase_1"],
-				["ram_projectile_energy_increase_1"],
-				["Enemy/projectile_enemy_hp_increase"],
-			]],
 			["currency_gear_value_3"],
 			["Enemy/gold_enemy_item", [
 				["Enemy/gold_enemy_spawn_chance", [
@@ -114,6 +120,7 @@ const TREE = [
 			]],
 		]],
 		["currency_range_pickup_1", [
+					["pickup_chance"],
 					["currency_range_pickup_2"],
 		]], 
 	]],

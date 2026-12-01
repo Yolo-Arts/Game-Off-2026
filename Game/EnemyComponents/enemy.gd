@@ -125,11 +125,11 @@ func spawn_pickup():
 
 func spawn_fuel(pos: Vector2):
 	var instance = FUEL_PICKUP.instantiate()
-	get_tree().get_current_scene().call_deferred("add_child", instance)
+	get_tree().get_first_node_in_group(&"pickup_folder").call_deferred("add_child", instance)
 	instance.global_position = pos
 	
 func spawn_energy(pos: Vector2):
 	var instance = ENERGY_PICKUP.instantiate()
-	get_tree().get_current_scene().call_deferred("add_child", instance)
+	get_tree().get_first_node_in_group(&"pickup_folder").call_deferred("add_child", instance)
 	instance.global_position = pos
 	

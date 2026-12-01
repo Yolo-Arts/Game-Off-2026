@@ -10,7 +10,7 @@ var player: Player
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @export var enemy_spawn_timer: Timer
 @export var difficulty_manager: DifficultyManager
-
+@export var enemy_spawn_arena_padding: float = 400.0
 # TODO Add a wave and formation system
 @export_group("Spawn Animation")
 @export var spawn_animation_scene: PackedScene
@@ -21,7 +21,10 @@ func _ready() -> void:
 	enemy_spawn_timer.timeout.connect(spawn_next_formation)
 	EventSystem.player_spawned.connect(initialize)
 	EventSystem.request_spawn_enemy.connect(attempt_spawn_enemy)
-	
+	if arena == null:
+		push_warning("Arena not set, trying to access, arena confines will be ignored if not found.")
+		arena = %Arena
+
 func initialize(_player: Player) -> void:
 	player = _player
 	enemy_spawn_timer.wait_time = player.get_current_stats().time_per_wave
@@ -59,6 +62,7 @@ func is_radius_empty(enemy_position: Vector2, radius: float) -> bool:
 	var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
 	var shape: CircleShape2D = CircleShape2D.new()
+	query.collision_mask = 0b01111111
 	shape.radius = radius
 	query.shape = shape
 	query.transform = Transform2D(0.0, enemy_position)
@@ -110,7 +114,9 @@ func attempt_spawn_enemy(enemy: EnemyData, origin_node: Node2D = player) -> bool
 	var origin_pos: Vector2 = origin_node.global_position
 	while spawn_angle < 2 * PI + initial_spawn_angle:
 		var spawn_pos = origin_pos + enemy.spawn_distance_from_player * Vector2(sin(spawn_angle), cos(spawn_angle))
-		if is_radius_empty(spawn_pos, enemy.enemy_size):
+		
+		
+		if is_radius_empty(spawn_pos, enemy.enemy_size) and (not arena or arena.global_position.distance_squared_to(spawn_pos) < (arena.visuals.radius - enemy_spawn_arena_padding) ** 2):
 			start_spawn_sequence(enemy, spawn_pos)
 			return true
 		spawn_angle += spawn_angle_increment

@@ -16,7 +16,9 @@ animations = [{
 
 [node name="Tank" unique_id=437048349 instance=ExtResource("1_d2gfa")]
 
-[node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" parent_id_path=PackedInt32Array(892844730) index="0" unique_id=823058831]
-scale = Vector2(0.2, 0.2)
+[node name="Node2D" parent="AnimationShake/ScalePivot" parent_id_path=PackedInt32Array(1355269433) index="0" unique_id=892844730]
+scale = Vector2(1, 1)
+
+[node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" index="0" unique_id=823058831]
 sprite_frames = SubResource("SpriteFrames_id0of")
 frame_progress = 0.0

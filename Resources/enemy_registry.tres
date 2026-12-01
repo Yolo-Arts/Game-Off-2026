@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://dq3p4keyo4pnr" path="res://Resources/EnemySources/laser.tres" id="2_c01xx"]
 [ext_resource type="Resource" uid="uid://bskyx75x7b3nd" path="res://Resources/EnemySources/test_enemy.tres" id="2_fba7i"]
 [ext_resource type="Resource" uid="uid://c0jie8lc6nkhv" path="res://Resources/EnemySources/explosion_enemy.tres" id="2_kt217"]
+[ext_resource type="Resource" uid="uid://d27tv4vps2o0t" path="res://Resources/EnemySources/asteroid.tres" id="2_y4kvo"]
 [ext_resource type="Resource" uid="uid://cekse2i4k64uc" path="res://Resources/EnemySources/segment_enemy.tres" id="3_063dc"]
 [ext_resource type="Script" uid="uid://dgl2hpf6fa4x6" path="res://Resources/enemy_registry.gd" id="3_74u1i"]
 [ext_resource type="Resource" uid="uid://c8lecyg4ruur7" path="res://Resources/EnemySources/test_gold_enemy.tres" id="3_fba7i"]
@@ -14,6 +15,7 @@
 [resource]
 script = ExtResource("3_74u1i")
 enemies = Dictionary[StringName, ExtResource("1_pe4qc")]({
+&"asteroid": ExtResource("2_y4kvo"),
 &"explosion_enemy": ExtResource("2_kt217"),
 &"gold_enemy": ExtResource("3_fba7i"),
 &"laser_straight": ExtResource("2_c01xx"),

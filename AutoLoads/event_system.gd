@@ -60,3 +60,6 @@ signal fuel_picked_up
 signal energy_picked_up
 
 signal close_skill_tree
+
+signal pickup_requested(pos: Vector2)
+signal finalizing_pickup

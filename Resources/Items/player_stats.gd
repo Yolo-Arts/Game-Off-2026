@@ -60,7 +60,7 @@ class_name PlayerStats extends Resource
 @export var max_pierce: int = 1
 
 @export var fuel_pickup_amount_percentage: float = 0.2
-@export var pickup_spawn_chance: float = 0.2
+@export var pickup_spawn_chance: float = 0.05
 @export var energy_pickup_amount: float = 20
 
 @export_group("Arena")

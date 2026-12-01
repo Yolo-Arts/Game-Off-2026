@@ -20,7 +20,7 @@ func _input(event: InputEvent) -> void:
 		EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.PauseMenu)
 
 func _ready() -> void:
-	EventSystem.MUS_play_music.emit(MusicConfig.Keys.BGMPlaceHolder2)
+	EventSystem.MUS_play_music.emit(MusicConfig.Keys.MainMusicLoop)
 	TweenManager.camera = camera
 	
 	EventSystem.player_died.connect(player_died)

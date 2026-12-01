@@ -8,9 +8,8 @@ func change_scene() -> void:
 
 func _on_body_entered(body) -> void:
 	if body is Player:
-		#body.state_machine.change_state(&"frozen")
+		body.can_die = false
 		body.process_mode = Node.PROCESS_MODE_DISABLED
-		
 		var center := global_position
 		var tween: Tween = create_tween()
 		tween.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)

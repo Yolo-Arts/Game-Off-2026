@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_3yryn"]
 script = ExtResource("2_pklms")
 stat = "ram_bullet_fuel_increase"
-add = 1.0
+add = 0.2
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_hcjb5"]
@@ -28,11 +28,12 @@ metadata/_custom_type_script = "uid://bigogxmuptah4"
 script = ExtResource("4_yx7ps")
 id = "ram_projectile_fuel_1"
 display_name = "Projectile refuel"
-description = "Ramming Enemy Projectiles increases {Fuel} by [+1]"
+description = "Ramming Enemy Projectiles increases {Fuel} by [+0.2]"
 icon = ExtResource("1_ik18l")
 modifiers = Array[ExtResource("2_pklms")]([SubResource("Resource_3yryn")])
 max_level = 5
+min_level_to_unlock_children = 5
 price_data_array = Array[ExtResource("3_v3jif")]([SubResource("Resource_hcjb5")])
-increment_value = 1.0
+increment_value = 0.2
 text_injections = Array[ExtResource("5_npmag")]([SubResource("Resource_pklms")])
 metadata/_custom_type_script = "uid://b8oub28nd0o4x"

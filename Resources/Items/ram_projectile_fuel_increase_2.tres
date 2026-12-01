@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cnbstynbjluon"]
+
+[ext_resource type="Texture2D" uid="uid://fvt58h32uhxy" path="res://Assets/Icons/Skill Tree/projectile_refuel.png" id="1_ksay0"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_4etgf"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_neyqt"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_kx71j"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_vc572"]
+
+[sub_resource type="Resource" id="Resource_3yryn"]
+script = ExtResource("2_4etgf")
+stat = "ram_bullet_fuel_increase"
+add = 0.5
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_hcjb5"]
+script = ExtResource("3_neyqt")
+initial_price = 125
+price_multiplier = 1.2
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_pklms"]
+script = ExtResource("5_vc572")
+text = "Fuel"
+color = Color(0, 0.6, 0.85882354, 1)
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_kx71j")
+id = "ram_projectile_fuel_2"
+display_name = "Projectile refuel"
+description = "Ramming Enemy Projectiles increases {Fuel} by [+0.5]"
+icon = ExtResource("1_ksay0")
+modifiers = Array[ExtResource("2_4etgf")]([SubResource("Resource_3yryn")])
+max_level = 4
+price_data_array = Array[ExtResource("3_neyqt")]([SubResource("Resource_hcjb5")])
+increment_value = 0.5
+text_injections = Array[ExtResource("5_vc572")]([SubResource("Resource_pklms")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

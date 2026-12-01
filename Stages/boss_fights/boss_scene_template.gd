@@ -26,7 +26,7 @@ func _input(event: InputEvent) -> void:
 		EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.PauseMenu)
 
 func _ready() -> void:
-	EventSystem.MUS_play_music.emit(MusicConfig.Keys.BGMPlaceHolder2)
+	EventSystem.MUS_play_music.emit(MusicConfig.Keys.BossMusicLoop)
 	TweenManager.camera = camera
 	
 	EventSystem.player_died.connect(player_died)
@@ -35,7 +35,6 @@ func _ready() -> void:
 	Globals.beat_boss = false
 	Globals.current_stage = stage_config_key
 	
-	await get_tree().process_frame
 	
 	player.state_machine.change_state(&"frozen")
 	boss_enemy.process_mode = Node.PROCESS_MODE_DISABLED
@@ -44,7 +43,7 @@ func _ready() -> void:
 	cutscene()
 
 func setup_arena() -> void:
-	if player:
+	if player and arena:
 		var stats = player.get_default_stats() as PlayerStats
 		arena.resize_arena(stats.arena_sides, stats.arena_size_radius)
 		player.global_position = arena.global_position

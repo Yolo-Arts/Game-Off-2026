@@ -6,6 +6,7 @@ extends Bulletin
 @onready var button_container = %ButtonContainer
 @onready var game_over_label = %GameOverLabel
 @onready var ran_out_of_fuel_label = %RanOutOfFuelLabel
+@onready var tip_container = %TipContainer
 
 func initialize(_extra_arg) -> void:
 	match _extra_arg:
@@ -16,6 +17,10 @@ func initialize(_extra_arg) -> void:
 			pass
 
 func _ready() -> void:
+	if SaveManager.data.played_game_once == false:
+		tip_container.visible = true
+		SaveManager.data.played_game_once = true
+	
 	SaveManager.save_data()
 	#Juicee.preset_victory(self)
 	retry_button.pressed.connect(retry_pressed)
