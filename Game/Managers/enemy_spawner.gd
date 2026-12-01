@@ -21,7 +21,11 @@ func _ready() -> void:
 	enemy_spawn_timer.timeout.connect(spawn_next_formation)
 	EventSystem.player_spawned.connect(initialize)
 	EventSystem.request_spawn_enemy.connect(attempt_spawn_enemy)
-	
+	if arena == null:
+		push_warning("Arena not set, trying to access")
+		arena = %Arena
+		assert(arena != null, "COULD NOT FIND ARENA")
+
 func initialize(_player: Player) -> void:
 	player = _player
 	enemy_spawn_timer.wait_time = player.get_current_stats().time_per_wave
