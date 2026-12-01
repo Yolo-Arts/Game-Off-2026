@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bgtf2jy5mu1yw"]
+
+[ext_resource type="PackedScene" uid="uid://cqguftua63irx" path="res://Stages/main/main.tscn" id="1_nrk6a"]
+[ext_resource type="Script" uid="uid://d20rqdhjmyumj" path="res://Stages/main/managers/endless_difficulty_maanger.gd" id="2_y3wst"]
+
+[node name="Endless" unique_id=1485435742 instance=ExtResource("1_nrk6a")]
+arena_radius = 800.0
+
+[node name="TimeManager" parent="." index="2" unique_id=1846409980]
+starting_time = 3600.0
+tier_duration = 60.0
+
+[node name="DifficultyManager" parent="." index="3" unique_id=459189133]
+script = ExtResource("2_y3wst")

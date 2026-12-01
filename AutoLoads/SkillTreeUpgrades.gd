@@ -25,12 +25,14 @@ const TREE = [
 			]],
 		]],
 		["Enemy/explosive_enemy_unlock", [
+			["enemy_explosion_damage"], 
+			["enemy_explosion_radius"],
 			["missile_unlock", [
 				["missile_count"],
 				["missile_damage_1"],
 				["missile_explosion_radius_1"],
 			]],
-		["enemy_explosion_damage"], ["enemy_explosion_radius"]]],
+		]],
 		#["BossFights/test_boss_fight_1"],
 	]],
 	["arena_size_1", [
@@ -74,8 +76,9 @@ const TREE = [
 				["beefier_hull_3"],
 			]],
 		["DynamicItems/DashSystem/dash_system_item", [
-			["dash_cooldown"], ["dash_speed"]
-			]],
+			["dash_cooldown"], 
+			["dash_speed"],
+		]],
 	]],
 	["projectile_damage_1", [
 		["increase_max_pierce_1", [
@@ -107,7 +110,7 @@ const TREE = [
 						["luckitem"]
 					]],
 					["unlock_left_turret", [
-						["BossFights/larry_sr_sr"]
+						#["BossFights/larry_sr_sr"]
 					]],
 				]],
 			]],

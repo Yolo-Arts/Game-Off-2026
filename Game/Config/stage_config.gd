@@ -12,6 +12,7 @@ enum Keys {
 	Tutorial,
 	HandBoss,
 	Stage3,
+	Endless,
 }
 
 static func get_stage(stage_key:Keys) -> Node:
@@ -29,4 +30,5 @@ const STAGE_PATHS := {
 	Keys.EndScreen: "uid://osxjd3unhior",
 	Keys.HandBoss: "uid://lpt785fw3mp8",
 	Keys.Stage3: "uid://bhg50db12mtth",
+	Keys.Endless: "uid://bgtf2jy5mu1yw",
 }
