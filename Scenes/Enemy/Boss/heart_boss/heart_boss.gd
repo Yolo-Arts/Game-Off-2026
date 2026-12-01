@@ -2,7 +2,6 @@ class_name HeartBoss extends Boss
 
 @export_group("Heartbeat Attack")
 @export var projectile_scene: PackedScene
-@export var projectile_data: ProjectileData
 @export var projectile_count: int = 24
 @export var spawn_radius: float = 32.0
 @export var min_projectile_speed: float = 160.0

@@ -1,13 +1,60 @@
 [gd_scene format=3 uid="uid://b2imo5n42mf5v"]
 
 [ext_resource type="PackedScene" uid="uid://do4uq2uieplq2" path="res://Scenes/Enemy/enemy.tscn" id="1_d2gfa"]
-[ext_resource type="Texture2D" uid="uid://cgs3aoe7dwymq" path="res://icon.svg" id="2_qadbg"]
+[ext_resource type="Texture2D" uid="uid://ddyewuybyofl0" path="res://Assets/Enemy/tank-Sheet.png" id="2_d2gfa"]
+[ext_resource type="Script" uid="uid://wh5aqo4p5rgs" path="res://Scenes/Enemy/tank.gd" id="2_id0of"]
+[ext_resource type="Script" uid="uid://xumjaybhya7b" path="res://Resources/projectile_data.gd" id="2_qadbg"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_id0of"]
+[sub_resource type="Resource" id="Resource_d2gfa"]
+script = ExtResource("2_qadbg")
+knockback = 2000.0
+enemy = true
+metadata/_custom_type_script = "uid://xumjaybhya7b"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qadbg"]
+atlas = ExtResource("2_d2gfa")
+region = Rect2(0, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id0of"]
+atlas = ExtResource("2_d2gfa")
+region = Rect2(36, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kd6gp"]
+atlas = ExtResource("2_d2gfa")
+region = Rect2(72, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dumxq"]
+atlas = ExtResource("2_d2gfa")
+region = Rect2(108, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nceaw"]
+atlas = ExtResource("2_d2gfa")
+region = Rect2(144, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gwv1"]
+atlas = ExtResource("2_d2gfa")
+region = Rect2(180, 0, 36, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rv6g6"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_qadbg")
+"texture": SubResource("AtlasTexture_qadbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id0of")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kd6gp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dumxq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nceaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gwv1")
 }],
 "loop": 1,
 "name": &"default",
@@ -15,10 +62,12 @@ animations = [{
 }]
 
 [node name="Tank" unique_id=437048349 instance=ExtResource("1_d2gfa")]
+script = ExtResource("2_id0of")
+projectile_data = SubResource("Resource_d2gfa")
 
-[node name="Node2D" parent="AnimationShake/ScalePivot" parent_id_path=PackedInt32Array(1355269433) index="0" unique_id=892844730]
-scale = Vector2(1, 1)
+[node name="HealthComponent" parent="." index="0" unique_id=2109919344]
+max_health = 0.0
 
-[node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" index="0" unique_id=823058831]
-sprite_frames = SubResource("SpriteFrames_id0of")
+[node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" parent_id_path=PackedInt32Array(892844730) index="0" unique_id=823058831]
+sprite_frames = SubResource("SpriteFrames_rv6g6")
 frame_progress = 0.0

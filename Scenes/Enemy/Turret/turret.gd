@@ -1,6 +1,6 @@
 class_name Turret extends Enemy
 
-@export var projectile_data: ProjectileData
+
 @export var fire_interval: float = 2.0
 @export var bullet_speed: float = 400.0
 @export var bullet_damage: float = 10.0

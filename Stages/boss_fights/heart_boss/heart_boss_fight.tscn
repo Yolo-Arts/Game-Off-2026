@@ -26,9 +26,9 @@ boss_sprite = ExtResource("5_2715e")
 [node name="Arena" parent="." index="5" unique_id=703426211 instance=ExtResource("5_lulc2")]
 unique_name_in_owner = true
 
+[node name="Camera2D" parent="Player" parent_id_path=PackedInt32Array(2000429350) index="8" unique_id=655410420]
+position = Vector2(0, -1360)
+
 [node name="HeartBoss" parent="." index="10" unique_id=712541419 instance=ExtResource("3_bn6e3")]
 unique_name_in_owner = true
 position = Vector2(24, -928)
-
-[node name="Camera2D" parent="Player" parent_id_path=PackedInt32Array(2000429350) index="8" unique_id=655410420]
-position = Vector2(0, -1360)

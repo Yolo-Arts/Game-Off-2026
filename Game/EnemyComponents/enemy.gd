@@ -1,6 +1,6 @@
 class_name Enemy extends CharacterBody2D
 
-
+@export var projectile_data: ProjectileData
 
 @onready var health_component: EnemyHealthComponent = $HealthComponent
 @onready var movement_component: EnemyMovementComponent = $MovementComponent
@@ -12,6 +12,10 @@ var effect_timer: float = 0.0
 var can_set_enemy_shift_speed: bool = true
 var dead: bool = false
 var hit_flash_tween: Tween
+
+
+@export var shoot_time: float = 5.0
+var shooter: float = 5.0
 
 static var projectile_pool: ObjectPooler
 
@@ -133,3 +137,16 @@ func spawn_energy(pos: Vector2):
 	get_tree().get_first_node_in_group(&"pickup_folder").call_deferred("add_child", instance)
 	instance.global_position = pos
 	
+
+func shoot() -> void:
+	if not projectile_pool:
+		return
+	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	if not player:
+		return
+	var proj: BulletProjectile = projectile_pool.get_obj() as BulletProjectile
+	var data: ProjectileData = projectile_data.duplicate()
+	data.shift_color = enemy_stats.shift_color
+	data.direction = -transform.y
+	proj.global_position = global_position + -transform.y * 20
+	proj.setup(data)

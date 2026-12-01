@@ -1,6 +1,5 @@
 class_name HandBoss extends Boss
 
-@export var projectile_data: ProjectileData
 
 const BLUE_LERP: float = 0.0
 const RED_LERP: float = 1.0
