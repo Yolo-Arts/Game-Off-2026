@@ -64,18 +64,20 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	match (state): 
 		tutState.Move: 
-			bottom_text.text = "Distance travelled " + str(round(dist))  + "/2000"
-			if(dist >= 2000): 
+			bottom_text.text = "Distance travelled " + str(round(dist))  + "/7500"
+			if(dist >= 7500): 
 				shift_section()
 			if(player.velocity.normalized() != Vector2.ZERO): 
 				dist += sqrt(pow(player.velocity.y ,2) + pow(player.velocity.x,2)) * delta 
 				
 		tutState.Shift: 
-			bottom_text.text = "Shift Twice (" + str(shift) + "/2)"
-			if(shift >= 2): 
+			bottom_text.text = "Shift Five Times (" + str(shift) + "/5)"
+			if(shift >= 5): 
 				speed_section()
 		tutState.Gear:
 			if(Input.is_key_pressed(KEY_ENTER)): 
+				SaveManager.data.played_tutorial = true
+				SaveManager.save_data()
 				EventSystem.STA_change_stage.emit(StageConfig.Keys.MainMenu)
 				
 		tutState.Speed: 

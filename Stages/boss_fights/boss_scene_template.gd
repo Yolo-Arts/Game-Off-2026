@@ -44,7 +44,7 @@ func _ready() -> void:
 	cutscene()
 
 func setup_arena() -> void:
-	if player:
+	if player and arena:
 		var stats = player.get_default_stats() as PlayerStats
 		arena.resize_arena(stats.arena_sides, stats.arena_size_radius)
 		player.global_position = arena.global_position

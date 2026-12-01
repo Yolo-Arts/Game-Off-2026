@@ -13,3 +13,6 @@ class_name SaveData
 @export var stage_two_unlocked: bool = false
 @export var stage_three_unlocked: bool = false
 @export var endless_unlocked: bool = false
+
+@export var played_tutorial: bool = false
+@export var played_game_once: bool = false

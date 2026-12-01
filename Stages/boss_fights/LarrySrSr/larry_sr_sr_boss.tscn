@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://d2o78d2f3yc0r" path="res://Stages/boss_fights/boss_scene_template.tscn" id="1_2erq8"]
 [ext_resource type="PackedScene" uid="uid://cg1dfn5eqm61c" path="res://UI/BossFightIntro/boss_fight_intro.tscn" id="2_asjna"]
 [ext_resource type="Script" uid="uid://dir7xxpyr1obv" path="res://Game/Managers/enemy_spawner.gd" id="2_olptn"]
-[ext_resource type="PackedScene" uid="uid://bbunrloygxcse" path="res://UI/HUD/DashAbility/boost_ability.tscn" id="2_snblt"]
 [ext_resource type="Texture2D" uid="uid://duuaxdasxktw0" path="res://Assets/Enemy/heart_boss/HeartBoss.png" id="3_00ey7"]
 [ext_resource type="PackedScene" uid="uid://cvxxvgftvqgh5" path="res://Scenes/Enemy/Boss/LarryBoss/boss_segment.tscn" id="3_1sp6y"]
 [ext_resource type="PackedScene" uid="uid://7heagqykgnip" path="res://UI/HUD/boss_health_bar/boss_health_bar_component.tscn" id="3_rrvdl"]
@@ -17,11 +16,6 @@
 boss_fight_intro = NodePath("CanvasLayer2/BossFightIntro")
 boss_enemy = NodePath("LarrySrSr")
 stage_config_key = 5
-
-[node name="BoostAbility2" parent="HUD/MarginContainer/VBoxContainer3" parent_id_path=PackedInt32Array(1675038817) index="0" unique_id=829628110 instance=ExtResource("2_snblt")]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
 
 [node name="BossHealthBarComponent" parent="HUD" parent_id_path=PackedInt32Array(1797360132) index="1" unique_id=360296900 node_paths=PackedStringArray("boss") instance=ExtResource("3_rrvdl")]
 script = ExtResource("4_hc60m")
