@@ -3,7 +3,7 @@ extends Control
 var main_tscn = "uid://cqguftua63irx"
 
 func _ready() -> void:
-	EventSystem.MUS_play_music.emit(MusicConfig.Keys.BGMPlaceHolder)
+	EventSystem.MUS_play_music.emit(MusicConfig.Keys.MenuMusicLoop)
 	TransitionManager.play_fade_in_black()
 	
 	Globals.current_stage = StageConfig.Keys.MainMenu

@@ -5,6 +5,7 @@ extends Node2D
 @onready var skill_tree = %SkillTree
 
 func _ready() -> void:
+	EventSystem.MUS_play_music.emit(MusicConfig.Keys.MenuMusicLoop)
 	SaveManager.save_data()
 	setup_currency_count_container(Currencies._by_type)
 	Globals.current_stage = StageConfig.Keys.UpgradeView
