@@ -114,6 +114,7 @@ const TREE = [
 			]],
 		]],
 		["currency_range_pickup_1", [
+					["pickup_chance"],
 					["currency_range_pickup_2"],
 		]], 
 	]],
