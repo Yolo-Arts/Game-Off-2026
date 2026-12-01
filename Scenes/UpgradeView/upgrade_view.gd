@@ -41,3 +41,7 @@ func _on_reset_upgrades_pressed() -> void:
 
 func close_skill_tree() -> void:
 	skill_tree.close()
+
+
+func _on_bankrupt_btn_pressed():
+	Currencies.go_bankrupt()

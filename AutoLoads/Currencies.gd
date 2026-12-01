@@ -106,3 +106,8 @@ func cheat_add_specific_currency(currency_type: Enums.CurrencyType, value_to_add
 			add(Enums.CurrencyType.HEART, value_to_add)
 	
 	SaveManager.save_data()
+
+func go_bankrupt() -> void:
+	for currency: CurrencyData in _by_type.values():
+		currency.set_to_zero()
+	SaveManager.save_data()

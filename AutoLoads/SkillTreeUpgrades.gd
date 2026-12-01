@@ -63,7 +63,10 @@ const TREE = [
 	]],
 	["beefier_hull", [
 		["recoil_decrease", [
-			["beefier_hull_2"],
+			["beefier_hull_2", [
+				["ram_projectile_fuel_increase_1"],
+				["ram_projectile_energy_increase_1"],
+			]],
 		]],
 		["DynamicItems/DashSystem/dash_system_item"],
 	]],
@@ -98,11 +101,6 @@ const TREE = [
 	]],
 	["currency_gear_value_1", [
 		["currency_gear_value_2", [
-			["BossFights/test_boss_fight_1", [
-				["ram_projectile_fuel_increase_1"],
-				["ram_projectile_energy_increase_1"],
-				["Enemy/projectile_enemy_hp_increase"],
-			]],
 			["currency_gear_value_3"],
 			["Enemy/gold_enemy_item", [
 				["Enemy/gold_enemy_spawn_chance", [
