@@ -54,7 +54,10 @@ func take_damage(source: DamageSource) -> bool:
 		
 	if(source.damage_type == DamageSource.DamageSourceType.ENEMY && source.damage > 0): 
 			TransitionManager.play_red_vignette()
-	current_health = clamp(current_health - source.damage, 0.0, max_health)
+	if(player.can_die):
+		current_health = clamp(current_health - source.damage, 0.0, max_health)
+	else: 
+		current_health = clamp(current_health - source.damage, 1, max_health)
 	EventSystem.health_reduced.emit(current_health)
 	
 	if current_health <= 0:

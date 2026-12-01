@@ -34,6 +34,8 @@ func _on_reset_save_button_pressed():
 
 
 func _on_tutorial_btn_pressed():
+	process_mode = PROCESS_MODE_DISABLED
+	EventSystem.STA_change_stage.emit(StageConfig.Keys.Tutorial)
 	pass # Replace with function body.
 
 

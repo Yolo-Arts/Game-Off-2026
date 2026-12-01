@@ -4,6 +4,7 @@ enum Keys {
 	MainMenu,
 	Main, # AKA stage one
 	UpgradeView,
+	Tutorial,
 	TestBossFight,
 	HeartBoss,
 	LarryBoss,
@@ -18,6 +19,7 @@ const STAGE_PATHS := {
 	Keys.MainMenu: "res://Stages/main_menu/start_screen.tscn",
 	Keys.Main: "res://Stages/main/main.tscn",
 	Keys.UpgradeView: "res://Scenes/UpgradeView/upgrade_view.tscn",
+	Keys.Tutorial: "res://Stages/Tutorial/Tutorial_scene.tscn",
 	Keys.TestBossFight: "res://Stages/boss_fights/test/test_boss_fight_2.tscn",
 	Keys.HeartBoss: "uid://c7nanxoku28we",
 	Keys.LarryBoss: "uid://bysod6iwo1r8x",
