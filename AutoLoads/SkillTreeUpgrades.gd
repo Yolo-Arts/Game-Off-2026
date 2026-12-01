@@ -99,12 +99,14 @@ const TREE = [
 			]],
 		]],
 		["fire_rate", [
-			["unlock_right_turret", [
-				["DynamicItems/firball_item", [
-					["luckitem"]
-				]],
-				["unlock_left_turret", [
-					["BossFights/larry_sr_sr"]
+			["fire_rate_2", [
+				["unlock_right_turret", [
+					["DynamicItems/firball_item", [
+						["luckitem"]
+					]],
+					["unlock_left_turret", [
+						["BossFights/larry_sr_sr"]
+					]],
 				]],
 			]],
 		]],

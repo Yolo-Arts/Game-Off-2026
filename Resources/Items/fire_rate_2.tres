@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dc6mccdu0rwy5"]
+
+[ext_resource type="Texture2D" uid="uid://bmpf22lt5gcdk" path="res://Assets/Icons/Skill Tree/fire_rate.png" id="1_ddghc"]
+[ext_resource type="Script" uid="uid://b6rvk2vhypt3a" path="res://Resources/Items/stat_modifier.gd" id="2_ox7u7"]
+[ext_resource type="Script" uid="uid://cwygifwmbqpua" path="res://Resources/prices/price_data.gd" id="3_plf0i"]
+[ext_resource type="Script" uid="uid://b8oub28nd0o4x" path="res://Resources/Items/item_data.gd" id="4_1ehoq"]
+[ext_resource type="Script" uid="uid://bigogxmuptah4" path="res://Resources/TextInjections/TextInjection.gd" id="5_lst61"]
+
+[sub_resource type="Resource" id="Resource_vbvyp"]
+script = ExtResource("2_ox7u7")
+stat = "shots_per_second"
+add = 1.0
+metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
+
+[sub_resource type="Resource" id="Resource_rc6nv"]
+script = ExtResource("3_plf0i")
+initial_price = 15
+metadata/_custom_type_script = "uid://cwygifwmbqpua"
+
+[sub_resource type="Resource" id="Resource_vpfpp"]
+script = ExtResource("5_lst61")
+text = "Fire Rate"
+metadata/_custom_type_script = "uid://bigogxmuptah4"
+
+[resource]
+script = ExtResource("4_1ehoq")
+id = "fire_rate_2"
+display_name = "Fire Rate"
+description = "Increase {Fire Rate} by [5]"
+icon = ExtResource("1_ddghc")
+modifiers = Array[ExtResource("2_ox7u7")]([SubResource("Resource_vbvyp")])
+max_level = 4
+min_level_to_unlock_children = 2
+price_data_array = Array[ExtResource("3_plf0i")]([SubResource("Resource_rc6nv")])
+increment_value = 0.5
+is_increment_percentage = true
+text_injections = Array[ExtResource("5_lst61")]([SubResource("Resource_vpfpp")])
+metadata/_custom_type_script = "uid://b8oub28nd0o4x"

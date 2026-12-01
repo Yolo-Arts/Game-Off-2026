@@ -24,7 +24,7 @@ class_name PlayerStats extends Resource
 @export var healing_efficiency: float = 1.0
 @export var knockback: float = 500.0
 @export var shrapnel_damage: float = 2.0
-@export var shots_per_second: float = 2.0
+@export var shots_per_second: float = 3.0
 @export var shot_damage: float = 20.0
 @export var shot_cost: float = 10.0
 # TODO implement this (do we want this??):
