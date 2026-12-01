@@ -51,3 +51,10 @@ func _on_tutorial_btn_pressed():
 
 func _on_credits_button_pressed():
 	EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.Credits)
+
+
+func _on_complete_tutorial_btn_pressed():
+	SaveManager.data.played_tutorial = true
+	SaveManager.save_data()
+	EventSystem.STA_change_stage.emit(StageConfig.Keys.MainMenu)
+	
