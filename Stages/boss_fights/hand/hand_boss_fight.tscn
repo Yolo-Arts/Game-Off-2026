@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://d2o78d2f3yc0r" path="res://Stages/boss_fights/boss_scene_template.tscn" id="1_x6a72"]
 [ext_resource type="PackedScene" uid="uid://7heagqykgnip" path="res://UI/HUD/boss_health_bar/boss_health_bar_component.tscn" id="2_2fdgb"]
+[ext_resource type="Script" uid="uid://dsi5m33aibwav" path="res://Stages/boss_fights/hand/hand_boss_fight.gd" id="2_psqvw"]
 [ext_resource type="PackedScene" uid="uid://ks1gmrbx21jq" path="res://Scenes/Arena/arena.tscn" id="3_01g1k"]
 [ext_resource type="PackedScene" uid="uid://cg1dfn5eqm61c" path="res://UI/BossFightIntro/boss_fight_intro.tscn" id="3_psqvw"]
 [ext_resource type="Texture2D" uid="uid://dv5pywx5dtvyf" path="res://Assets/Enemy/hand_boss/Heart_Boss_ProfilePic.png" id="4_01g1k"]
 [ext_resource type="PackedScene" uid="uid://c6cx3eqi4625y" path="res://Scenes/Enemy/Boss/Hand/hand.tscn" id="4_psqvw"]
 
 [node name="HandBossFight" unique_id=1423773352 node_paths=PackedStringArray("boss_fight_intro", "boss_enemy") instance=ExtResource("1_x6a72")]
+script = ExtResource("2_psqvw")
 boss_fight_intro = NodePath("CanvasLayer2/BossFightIntro")
 boss_enemy = NodePath("Hand")
 stage_config_key = 9

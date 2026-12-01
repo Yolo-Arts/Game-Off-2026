@@ -15,6 +15,7 @@ enum Keys {
 	ItemPickup,
 	MissileExplosion,
 	HeartBeat,
+	TitleOneShot,
 }
 
 const FILE_PATHS := {
@@ -35,6 +36,7 @@ const FILE_PATHS := {
 	Keys.ItemPickup: "res://Audio/SFX_Resources/GameOverCurrencyAcquiredRandomizer.tres",
 	Keys.MissileExplosion: "res://Audio/GameSFX/ShootSFX/missile_explosion.sfxr",
 	Keys.HeartBeat: "uid://c253knlfuit1c",
+	Keys.TitleOneShot: "uid://bqjh3l356gr5a",
 }
 
 static func get_audio_stream(key:Keys) -> AudioStream:
