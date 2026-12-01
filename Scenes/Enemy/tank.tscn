@@ -61,6 +61,12 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_id0of"]
+size = Vector2(70, 39.374996)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kd6gp"]
+size = Vector2(70.31249, 33.4375)
+
 [node name="Tank" unique_id=437048349 instance=ExtResource("1_d2gfa")]
 script = ExtResource("2_id0of")
 projectile_data = SubResource("Resource_d2gfa")
@@ -71,3 +77,14 @@ max_health = 0.0
 [node name="EnemySprite" parent="AnimationShake/ScalePivot/Node2D" parent_id_path=PackedInt32Array(892844730) index="0" unique_id=823058831]
 sprite_frames = SubResource("SpriteFrames_rv6g6")
 frame_progress = 0.0
+
+[node name="CollisionShape2D" parent="." index="3" unique_id=1826381267]
+position = Vector2(8.00001, 15.000004)
+shape = SubResource("RectangleShape2D_id0of")
+
+[node name="Hitbox" parent="." index="4" unique_id=357307482]
+visible = true
+
+[node name="CollisionShape2D" parent="Hitbox" index="0" unique_id=573603964]
+position = Vector2(6.500004, 21.499998)
+shape = SubResource("RectangleShape2D_kd6gp")
