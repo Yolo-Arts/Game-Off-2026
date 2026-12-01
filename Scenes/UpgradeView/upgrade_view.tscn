@@ -10,6 +10,8 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oh1o5"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xxvj"]
+
 [node name="UpgradeView" type="Node2D" unique_id=1833710032]
 script = ExtResource("1_nak5f")
 currency_count_control = ExtResource("2_40fe1")
@@ -77,6 +79,7 @@ theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
 [node name="DebugContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=739853449]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
@@ -112,6 +115,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_styles/focus = SubResource("StyleBoxEmpty_47o1m")
 btn_text = "Play"
+outline_thickness = 5.0
 main_color = Color(0, 0, 0, 1)
 
 [node name="MenuButton" parent="Control/MarginContainer" unique_id=844439437 instance=ExtResource("5_47o1m")]
@@ -121,6 +125,17 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_override_styles/focus = SubResource("StyleBoxEmpty_oh1o5")
 btn_text = "Menu"
+outline_thickness = 5.0
+main_color = Color(0, 0, 0, 1)
+
+[node name="OptionsBtn" parent="Control/MarginContainer" unique_id=1226557053 instance=ExtResource("5_47o1m")]
+custom_minimum_size = Vector2(175, 75)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3xxvj")
+btn_text = "Options"
+outline_thickness = 5.0
 main_color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="Control/MarginContainer/DebugContainer/IncreaseCurrency" to="." method="_on_increase_currency_pressed"]
@@ -128,3 +143,4 @@ main_color = Color(0, 0, 0, 1)
 [connection signal="pressed" from="Control/MarginContainer/DebugContainer/ResetUpgrades" to="." method="_on_reset_upgrades_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/MenuButton" to="." method="_on_back_to_main_menu_button_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/OptionsBtn" to="." method="_on_options_btn_pressed"]

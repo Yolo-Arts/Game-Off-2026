@@ -2222,6 +2222,7 @@ text = " RESET SAVE DATA (BE CAREFUL!!!!!!!!!) "
 alignment = 0
 
 [node name="Complete Tutorial Btn" type="Button" parent="ButtonMargins/VBoxContainer" unique_id=817473675]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 8

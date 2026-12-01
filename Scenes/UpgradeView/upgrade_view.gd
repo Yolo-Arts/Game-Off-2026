@@ -45,3 +45,7 @@ func close_skill_tree() -> void:
 
 func _on_bankrupt_btn_pressed():
 	Currencies.go_bankrupt()
+
+
+func _on_options_btn_pressed():
+	EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.SettingsMenu)
