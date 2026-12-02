@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://3qda1ij7hlfm"
+path="res://.godot/imported/dash_shock.sfxr-bf3ce0677963e31ec10928136bdfda48.sample"
+
+[deps]
+
+source_file="res://Audio/GameSFX/Player/dash_shock.sfxr"
+dest_files=["res://.godot/imported/dash_shock.sfxr-bf3ce0677963e31ec10928136bdfda48.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

@@ -18,10 +18,10 @@ enum Keys {
 
 	PickFuel,
 	ProjectileHit,
-
 	TitleOneShot,
 	BuyUpgrade,
 	CannotBuyUpgrade,
+	Dash
 }
 
 const FILE_PATHS := {
@@ -49,6 +49,7 @@ const FILE_PATHS := {
 	Keys.TitleOneShot: "uid://bqjh3l356gr5a",
 	Keys.BuyUpgrade: "uid://0btgry2vpsxp",
 	Keys.CannotBuyUpgrade: "uid://qs8oe1aakisl",
+	Keys.Dash: "uid://3qda1ij7hlfm",
 }
 
 static func get_audio_stream(key:Keys) -> AudioStream:

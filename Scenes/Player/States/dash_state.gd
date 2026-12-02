@@ -33,6 +33,8 @@ func enter(_data: Variant = null) -> void:
 	last_color = player.shift_color
 	player.shift_color = DamageSource.ShiftColor.NONE
 	player.velocity = -player.transform.y * stats.dash_speed
+	Juicee.shockwave(player, 0.4, 00.4, 0.4)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.Dash)
 
 func physics_state(_delta: float) -> StringName:
 	if player.is_dead:
