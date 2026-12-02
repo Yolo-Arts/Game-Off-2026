@@ -57,6 +57,7 @@ shader_parameter/intensity = 0.0
 [node name="Main" type="Node2D" unique_id=1485435742]
 script = ExtResource("1_bo1nx")
 currency_count_control = ExtResource("12_hyxu5")
+stage_val = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1764506093]
 

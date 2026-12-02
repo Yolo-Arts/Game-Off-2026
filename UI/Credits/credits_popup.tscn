@@ -5,14 +5,8 @@
 [ext_resource type="Theme" uid="uid://ctc3ilidqstex" path="res://Assets/UITheme/theme.tres" id="2_o10ee"]
 [ext_resource type="PackedScene" uid="uid://bn4rm16rtdieg" path="res://UI/Buttons/text_button.tscn" id="3_j8wn7"]
 [ext_resource type="Script" uid="uid://dyayyqrq225l1" path="res://UI/Buttons/url_button.gd" id="4_o10ee"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j8wn7"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gp4cp"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u6qwe"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8rjt2"]
+[ext_resource type="Script" uid="uid://hgr3m7sxg5hx" path="res://UI/Buttons/vachbutton.gd" id="6_u6qwe"]
+[ext_resource type="Texture2D" uid="uid://drir2bh416bxt" path="res://UI/Credits/staringthroughyoursoul.png" id="7_8rjt2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qi10c"]
 
@@ -23,6 +17,14 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ww38k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0v7ie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ki6fg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_juflf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_snm06"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gqjtp"]
 
 [node name="CreditsPopup" type="Control" unique_id=188910199]
 layout_mode = 3
@@ -91,7 +93,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_j8wn7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qi10c")
 script = ExtResource("4_o10ee")
 url = "https://linktr.ee/Yolo_Arts"
 btn_text = "YoloArts"
@@ -106,14 +108,23 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_gp4cp")
-script = ExtResource("4_o10ee")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fi3ft")
+script = ExtResource("6_u6qwe")
 url = "https://vacherin.itch.io/"
 btn_text = "Vacherin"
 outline_thickness = 5.0
 inline_thickness = 5.0
 outline_color = Color(1, 0, 0, 1)
 main_color = Color(0.09114581, 0.09114581, 0.09114581, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CreditsContainer/MarginContainer/VBoxContainer/HBoxContainer/VacherinBtn" unique_id=151922928]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 98.0
+offset_top = -100.0
+offset_right = 201.0
+texture = ExtResource("7_8rjt2")
+stretch_mode = 4
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="CreditsContainer/MarginContainer/VBoxContainer" unique_id=341529492]
 layout_mode = 2
@@ -126,7 +137,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_u6qwe")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_30csf")
 script = ExtResource("4_o10ee")
 url = "https://lunggurgler.itch.io/"
 btn_text = "Lung Gurgler"
@@ -141,7 +152,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_8rjt2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ww38k")
 script = ExtResource("4_o10ee")
 url = "https://itch.io/profile/osomeefm"
 btn_text = "Osomeefm"
@@ -172,7 +183,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qi10c")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0v7ie")
 script = ExtResource("4_o10ee")
 url = "https://hunterofartemis.itch.io/"
 btn_text = "Hunter Artemis"
@@ -186,7 +197,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_fi3ft")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ki6fg")
 script = ExtResource("4_o10ee")
 url = "https://linktr.ee/Yolo_Arts"
 btn_text = "YoloArts"
@@ -217,7 +228,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_30csf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_juflf")
 script = ExtResource("4_o10ee")
 url = "https://liteb1u.itch.io/"
 btn_text = "Liteblu"
@@ -231,7 +242,7 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ww38k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_snm06")
 script = ExtResource("4_o10ee")
 url = "https://fsian-on9.itch.io/"
 btn_text = "Fsian"
@@ -248,7 +259,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
 offset_transform_enabled = true
-theme_override_styles/focus = SubResource("StyleBoxEmpty_0v7ie")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gqjtp")
 btn_text = "Close"
 outline_thickness = 5.0
 inline_thickness = 5.0
