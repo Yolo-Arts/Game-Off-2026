@@ -34,6 +34,7 @@ func enter(_data: Variant = null) -> void:
 	player.shift_color = DamageSource.ShiftColor.NONE
 	player.velocity = -player.transform.y * stats.dash_speed
 	Juicee.shockwave(player, 0.4, 00.4, 0.4)
+	Juicee.stretch(player, Vector2.UP, -0.5)
 	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.Dash)
 
 func physics_state(_delta: float) -> StringName:

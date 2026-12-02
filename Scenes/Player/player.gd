@@ -12,7 +12,7 @@ class_name Player extends CharacterBody2D
 
 const PLAYER_BLUE = preload("uid://bfyyfydip84o")
 const PLAYER_RED = preload("uid://q05o5crt88n5")
-@onready var sprite = %Sprite2D
+@onready var sprite: Sprite2D = %Sprite2D
 @onready var left_engine_particles = %LeftEngineParticles
 @onready var right_engine_particles = %RightEngineParticles
 
