@@ -136,7 +136,9 @@ const TREE = [
 					["pickup_chance", [
 						["pickup_chance_2"],
 					]],
-					["currency_range_pickup_2"],
+					["currency_range_pickup_2", [
+						["currency_range_pickup_3"],
+					]],
 		]], 
 	]],
 	["BossFights/end_game"],

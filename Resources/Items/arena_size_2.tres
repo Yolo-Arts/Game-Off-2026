@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_354lq"]
 script = ExtResource("2_t2jyf")
 stat = "arena_size_radius"
-add = 1500.0
+add = 750.0
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://bigogxmuptah4"
 script = ExtResource("4_1ear3")
 id = "arena_size_2"
 display_name = "Arena Size"
-description = "Increase {Arena Size} by [100%]"
+description = "Increase {Arena Size} by [50%]"
 icon = ExtResource("1_ikq0p")
 modifiers = Array[ExtResource("2_t2jyf")]([SubResource("Resource_354lq")])
 max_level = 3

@@ -14,14 +14,14 @@ metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_muvpr"]
 script = ExtResource("3_6o00f")
-initial_price = 15
+initial_price = 120
 price_multiplier = 1.5
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
 [sub_resource type="Resource" id="Resource_e8sms"]
 script = ExtResource("3_6o00f")
 currency = 1
-initial_price = 2
+initial_price = 8
 price_multiplier = 1.5
 metadata/_custom_type_script = "uid://cwygifwmbqpua"
 
