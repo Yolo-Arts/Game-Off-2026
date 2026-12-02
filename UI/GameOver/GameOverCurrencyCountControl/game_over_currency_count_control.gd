@@ -3,6 +3,11 @@ extends VBoxContainer
 @onready var currency_icon = %CurrencyIcon
 @onready var currency_label = %CurrencyLabel
 
+const GEARS = preload("uid://cwd7w8v22ql0w")
+const STAR = preload("uid://ceibgev1vriol")
+const HEART = preload("uid://dmkfpsh67v5ma")
+
+
 var _current_value: int = -1
 var _data: CurrencyData
 
@@ -15,6 +20,14 @@ func inject_data(data: CurrencyData) -> void :
 func initial_setup() -> void:
 	await get_tree().process_frame
 	_current_value = _data.amount
+	
+	match _data.type:
+		Enums.CurrencyType.GEAR:
+			currency_icon.texture = GEARS
+		Enums.CurrencyType.STAR:
+			currency_icon.texture = STAR
+		Enums.CurrencyType.HEART:
+			currency_icon.texture = HEART
 	
 	if _data.amount < 1:
 		visible = false
