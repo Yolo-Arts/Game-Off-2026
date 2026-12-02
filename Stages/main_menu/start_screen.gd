@@ -15,10 +15,10 @@ func _ready() -> void:
 	
 
 func setup_play_button() -> void:
-	#if SaveManager.data.played_tutorial == false:
-		#play_btn_stopper_color_rect.visible = true
-	#else:
-		#play_btn_stopper_color_rect.visible = false
+	if SaveManager.data.played_tutorial == false:
+		play_btn_stopper_color_rect.visible = true
+	else:
+		play_btn_stopper_color_rect.visible = false
 	
 	play_btn_stopper_color_rect.visible = not SaveManager.data.played_tutorial
 
@@ -43,6 +43,7 @@ func _on_quit_btn_pressed() -> void:
 
 func _on_reset_save_button_pressed():
 	SaveManager.reset_save_data()
+	EventSystem.STA_change_stage.emit(StageConfig.Keys.MainMenu)
 
 
 func _on_tutorial_btn_pressed():

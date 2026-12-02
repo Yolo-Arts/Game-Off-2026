@@ -63,6 +63,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Pickups.spawn(Enums.CurrencyType.GEAR, spot, 10)
 		Pickups.spawn(Enums.CurrencyType.STAR, spot, 10)
 
+
 func player_died() -> void:
 	death_screen.animate_in()
 	hud.hide()
