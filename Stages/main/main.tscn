@@ -194,7 +194,7 @@ texture_over = ExtResource("14_o3x13")
 texture_progress = ExtResource("15_i8tfb")
 tint_progress = Color(0, 0.38431373, 0.6666667, 1)
 script = ExtResource("13_trh13")
-player = NodePath("../../../../BulletFolder/Player")
+player = NodePath("../../../../Player")
 metadata/_custom_type_script = "uid://dqollry410r2i"
 
 [node name="Label" type="Label" parent="HUD/MarginContainer/VBoxContainer2/SpeedBar" unique_id=260689957]
@@ -316,13 +316,13 @@ z_index = 101
 [node name="BulletFolder" parent="." unique_id=126352559 instance=ExtResource("38_y3xcv")]
 unique_name_in_owner = true
 
-[node name="Player" parent="BulletFolder" unique_id=1420948100 instance=ExtResource("1_jjgbg")]
+[node name="Player" parent="." unique_id=1420948100 instance=ExtResource("1_jjgbg")]
 unique_name_in_owner = true
 position = Vector2(957, 482)
 look_ahead_factor = 0.4
 max_offset = 300.0
 
-[node name="Camera2D" type="Camera2D" parent="BulletFolder/Player" unique_id=1520117509]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1520117509]
 unique_name_in_owner = true
 zoom = Vector2(0.7, 0.7)
 script = ExtResource("3_t30ik")
