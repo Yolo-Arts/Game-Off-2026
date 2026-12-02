@@ -35,6 +35,9 @@ func change_color(time: float = 1.0) -> void:
 	await color_tween.finished
 	enemy_stats.shift_color = target_color
 
+func shockwave(dur: float) -> void:
+	Juicee.shockwave(self, 0.5, 0.4, dur)
+
 func all_directions() -> void:
 	in_bullet_pattern = true
 	var div: int = 12
@@ -43,7 +46,7 @@ func all_directions() -> void:
 	animation_shake.force += 5.0
 	var starting_angle: float = 0.0
 	for i in range(sets):
-		
+		shockwave(.25)
 		var angle_increment: float = TAU / div
 		if (i+1) % 4 == 0:
 			starting_angle = randf_range(0, TAU)
@@ -61,7 +64,7 @@ func all_directions_color() -> void:
 	var starting_angle: float = 0.0
 	var color: DamageSource.ShiftColor = enemy_stats.shift_color
 	for i in range(sets):
-		
+		shockwave(.25)
 		var angle_increment: float = TAU / div
 		if (i+1) % 4 == 0:
 			starting_angle = randf_range(0, TAU)
@@ -78,7 +81,7 @@ func random_slow() -> void:
 	var speed: int = 500
 	animation_shake.force += 5.0
 	for i in range(sets):
-		
+		shockwave(.5)
 		for j in range(num_per):
 			var dir: Vector2 = Vector2.from_angle(randf_range(0, TAU)).normalized()
 			spawn_bullet(dir , speed, Vector2.ONE, enemy_stats.shift_color, global_position + dir * 100.0, 0.5)
@@ -93,7 +96,7 @@ func random_fast() -> void:
 	var speed: int = 800
 	animation_shake.force += 5
 	for i in range(sets):
-		
+		shockwave(.25)
 		for j in range(num_per):
 			var dir: Vector2 = Vector2.from_angle(randf_range(0, TAU)).normalized()
 			spawn_bullet(dir , speed, Vector2.ONE, enemy_stats.shift_color, global_position + dir * 100.0, 0.1)
@@ -109,6 +112,7 @@ func random_fast_color() -> void:
 	animation_shake.force += 5
 	var color: DamageSource.ShiftColor = enemy_stats.shift_color
 	for i in range(sets):
+		shockwave(.25)
 		if i % 2 == 0:
 			color = DamageSource.ShiftColor.BLUE
 		else:
@@ -128,6 +132,7 @@ func spiral_easy() -> void:
 	var clock: int = 1
 	for i in range(num):
 		var dir: Vector2 = Vector2.from_angle(angle)
+		shockwave(.2)
 		for j in range(4):
 			spawn_bullet(dir, speed, Vector2.ONE * randf_range(1.0, 2.0), enemy_stats.shift_color, global_position + dir * 200.0)
 			dir = dir.rotated(PI/2)
@@ -146,6 +151,7 @@ func spiral_hard() -> void:
 	var angle: float = global_position.angle_to(get_tree().get_first_node_in_group(&"player").global_position)
 	var clock: int = 1
 	for i in range(num):
+		shockwave(.2)
 		var dir: Vector2 = Vector2.from_angle(angle)
 		for j in range(8):
 			spawn_bullet(dir, speed, Vector2.ONE * randf_range(1.0, 2.0), enemy_stats.shift_color, global_position + dir * 200.0)
@@ -165,6 +171,7 @@ func spiral_harder() -> void:
 	var angle: float = global_position.angle_to(get_tree().get_first_node_in_group(&"player").global_position)
 	var clock: int = 1
 	for i in range(num):
+		shockwave(.2)
 		var dir: Vector2 = Vector2.from_angle(angle)
 		for j in range(8):
 			spawn_bullet(dir, speed, Vector2.ONE * randf_range(1.0, 2.0), enemy_stats.shift_color, global_position + dir * 200.0)
@@ -231,7 +238,7 @@ func die() -> void:
 	EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.GameOverScreen, "boss_fight")
 	
 	if SaveManager.data.stage_three_unlocked == false:
-		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 5)
 		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 25)
 		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 400)
 	

@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_oasad")
-max_health = 1500.0
+max_health = 3000.0
 shift_color = 0
-damage = 15.0
+damage = 50.0
 knockback = 2000.0
 speed = 1200.0
 opposite_speed = 1200.0

@@ -10,7 +10,7 @@ extends Node2D
 @onready var camera = %Camera2D
 @onready var currency_count_container = %CurrencyCountContainer
 @onready var player = %Player
-
+@export var stage_val: StageConfig.Keys
 @onready var arena = %Arena
 @onready var enemy_spawner = %EnemySpawner
 
@@ -25,7 +25,7 @@ func _ready() -> void:
 	
 	EventSystem.player_died.connect(player_died)
 	setup_currency_count_container(Currencies._by_type)
-	Globals.current_stage = StageConfig.Keys.Main
+	Globals.current_stage = stage_val
 	
 	
 	setup_arena()

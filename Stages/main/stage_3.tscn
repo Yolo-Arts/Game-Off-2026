@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://r40ultkdqtf7" path="res://Stages/main/managers/difficulty_stage_3.gd" id="2_feroq"]
 
 [node name="Stage3" unique_id=1485435742 instance=ExtResource("1_h5oik")]
-arena_radius = 800.0
+stage_val = 10
 
 [node name="TimeManager" parent="." index="2" unique_id=1846409980]
 starting_time = 150.0

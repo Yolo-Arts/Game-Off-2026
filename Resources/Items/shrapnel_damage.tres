@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_mgx1o"]
 script = ExtResource("1_xydf8")
 stat = "shrapnel_damage"
-add = 2.0
+add = 5.0
 metadata/_custom_type_script = "uid://b6rvk2vhypt3a"
 
 [sub_resource type="Resource" id="Resource_ks1b7"]

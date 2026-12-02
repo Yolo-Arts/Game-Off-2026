@@ -104,12 +104,12 @@ collision_layer = 4
 collision_mask = 133
 script = ExtResource("1_fujrs")
 projectile_scene = ExtResource("2_tbu8l")
-projectile_data = SubResource("Resource_lds02")
 projectile_count = 48
 min_projectile_speed = 800.0
 max_projectile_speed = 1000.0
 min_beat_interval = 0.3
 color_shift_delay = 0.5
+projectile_data = SubResource("Resource_lds02")
 rotates_visual = false
 enemy_stats = SubResource("Resource_deprl")
 

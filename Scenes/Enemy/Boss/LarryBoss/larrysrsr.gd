@@ -32,9 +32,9 @@ func _on_segment_destroyed() -> void:
 			SkillTreeUpgrades.complete_active_scene_item()
 			#EventSystem.STA_change_stage.emit(StageConfig.Keys.UpgradeView)
 			EventSystem.BUL_create_bulletin.emit(BulletinConfig.Keys.GameOverScreen, "boss_fight")
-			Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
-			Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
-			Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+			Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 5)
+			Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 100)
+			Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 1000)
 
 func spawn_larry() -> Array[BossSegment]:
 	var segments: Array[BossSegment]
