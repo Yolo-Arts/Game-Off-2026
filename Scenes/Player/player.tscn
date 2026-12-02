@@ -24,10 +24,11 @@ _data = [Vector2(0, 1), 0.0, 0.12181573, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bi0sn"]
-size = Vector2(128, 129)
+size = Vector2(126, 125)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_86vig"]
-size = Vector2(134, 136)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_47o1m"]
+radius = 38.0
+height = 108.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pi45h"]
 size = Vector2(120, 121)
@@ -139,7 +140,7 @@ scale_amount_max = 0.5
 scale_amount_curve = SubResource("Curve_sckgu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1807931546]
-position = Vector2(0, -0.5)
+position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_bi0sn")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1561643526 groups=["player_hurtbox"]]
@@ -148,7 +149,8 @@ collision_mask = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=526628552]
 position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_86vig")
+shape = SubResource("CapsuleShape2D_47o1m")
+debug_color = Color(0.70196074, 0, 0, 0.41960785)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1022891967]
 script = ExtResource("7_0u5uq")
@@ -157,6 +159,7 @@ metadata/_custom_type_script = "uid://bbdb481tg70y4"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2141517331]
 position = Vector2(1, 2.5)
 shape = SubResource("RectangleShape2D_pi45h")
+debug_color = Color(0.1206495, 0.70196074, 0, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=613795525]
 unique_name_in_owner = true

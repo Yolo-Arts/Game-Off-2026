@@ -81,6 +81,7 @@ func play_buy() -> void:
 	_feedback_tween.parallel().tween_property(foreground_rectangle_shape, "edge_color", COLOR_BOUGHT, 0.1)
 	_feedback_tween.tween_property(self, "scale", Vector2.ONE, 0.1)
 	_feedback_tween.parallel().tween_property(foreground_rectangle_shape, "edge_color", Color.WHITE, 0.1)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.BuyUpgrade)
 
 
 func play_cannot_buy() -> void:
@@ -91,6 +92,7 @@ func play_cannot_buy() -> void:
 	_feedback_tween.tween_property(self, "rotation_degrees", 1.5, 0.1)
 	_feedback_tween.tween_property(self, "rotation_degrees", 0.0, 0.05)
 	_feedback_tween.parallel().tween_property(foreground_rectangle_shape, "edge_color", Color.WHITE, 0.1)
+	EventSystem.SFX_play_sfx.emit(SFXConfig.Keys.CannotBuyUpgrade)
 
 
 func _on_content_min_size_changed() -> void:

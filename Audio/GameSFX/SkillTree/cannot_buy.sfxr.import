@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://qs8oe1aakisl"
+path="res://.godot/imported/cannot_buy.sfxr-45b70d5d1dabda3e23d2937f62c709e7.sample"
+
+[deps]
+
+source_file="res://Audio/GameSFX/SkillTree/cannot_buy.sfxr"
+dest_files=["res://.godot/imported/cannot_buy.sfxr-45b70d5d1dabda3e23d2937f62c709e7.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0
