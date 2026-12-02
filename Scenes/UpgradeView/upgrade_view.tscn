@@ -6,11 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://defbvjgax4sr8" path="res://Scenes/UpgradeView/CurrencyCount/currency_count_container.tscn" id="4_o3nr1"]
 [ext_resource type="PackedScene" uid="uid://bn4rm16rtdieg" path="res://UI/Buttons/text_button.tscn" id="5_47o1m"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xxvj"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_47o1m"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oh1o5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xxvj"]
 
 [node name="UpgradeView" type="Node2D" unique_id=1833710032]
 script = ExtResource("1_nak5f")
@@ -89,29 +89,33 @@ custom_minimum_size = Vector2(175, 75)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_3xxvj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_47o1m")
 btn_text = "Options"
 outline_thickness = 5.0
 main_color = Color(0, 0, 0, 1)
 
-[node name="Label" type="Label" parent="Control/MarginContainer/DebugContainer" unique_id=1202658302]
+[node name="Control" type="VBoxContainer" parent="Control/MarginContainer/DebugContainer" unique_id=1221479746]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/MarginContainer/DebugContainer/Control" unique_id=1202658302]
 layout_mode = 2
 text = "Testing Controls:"
 horizontal_alignment = 2
 
-[node name="IncreaseCurrency" type="Button" parent="Control/MarginContainer/DebugContainer" unique_id=566380412]
+[node name="IncreaseCurrency" type="Button" parent="Control/MarginContainer/DebugContainer/Control" unique_id=566380412]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Increase Currency"
 
-[node name="BankruptBtn" type="Button" parent="Control/MarginContainer/DebugContainer" unique_id=1933679106]
+[node name="BankruptBtn" type="Button" parent="Control/MarginContainer/DebugContainer/Control" unique_id=1933679106]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Go Bankrupt"
 
-[node name="ResetUpgrades" type="Button" parent="Control/MarginContainer/DebugContainer" unique_id=1501416338]
+[node name="ResetUpgrades" type="Button" parent="Control/MarginContainer/DebugContainer/Control" unique_id=1501416338]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
@@ -122,7 +126,7 @@ custom_minimum_size = Vector2(350, 100)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-theme_override_styles/focus = SubResource("StyleBoxEmpty_47o1m")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oh1o5")
 btn_text = "Play"
 outline_thickness = 5.0
 main_color = Color(0, 0, 0, 1)
@@ -132,14 +136,14 @@ custom_minimum_size = Vector2(175, 75)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-theme_override_styles/focus = SubResource("StyleBoxEmpty_oh1o5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3xxvj")
 btn_text = "Menu"
 outline_thickness = 5.0
 main_color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="Control/MarginContainer/DebugContainer/OptionsBtn" to="." method="_on_options_btn_pressed"]
-[connection signal="pressed" from="Control/MarginContainer/DebugContainer/IncreaseCurrency" to="." method="_on_increase_currency_pressed"]
-[connection signal="pressed" from="Control/MarginContainer/DebugContainer/BankruptBtn" to="." method="_on_bankrupt_btn_pressed"]
-[connection signal="pressed" from="Control/MarginContainer/DebugContainer/ResetUpgrades" to="." method="_on_reset_upgrades_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/DebugContainer/Control/IncreaseCurrency" to="." method="_on_increase_currency_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/DebugContainer/Control/BankruptBtn" to="." method="_on_bankrupt_btn_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/DebugContainer/Control/ResetUpgrades" to="." method="_on_reset_upgrades_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/MenuButton" to="." method="_on_back_to_main_menu_button_pressed"]

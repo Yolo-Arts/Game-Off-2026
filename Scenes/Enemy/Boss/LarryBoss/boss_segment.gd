@@ -93,8 +93,8 @@ func die() -> void:
 	
 	if SaveManager.data.endless_unlocked == false:
 		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
-		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
-		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 250)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 2000)
 	
 	SaveManager.data.endless_unlocked = true
 	SaveManager.save_data()

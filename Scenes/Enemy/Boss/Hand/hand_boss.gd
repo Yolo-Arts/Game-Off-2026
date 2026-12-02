@@ -232,8 +232,8 @@ func die() -> void:
 	
 	if SaveManager.data.stage_three_unlocked == false:
 		Currencies.cheat_add_specific_currency(Enums.CurrencyType.HEART, 1)
-		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 10)
-		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 100)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.STAR, 25)
+		Currencies.cheat_add_specific_currency(Enums.CurrencyType.GEAR, 400)
 	
 	SaveManager.data.stage_three_unlocked = true
 	SaveManager.save_data()

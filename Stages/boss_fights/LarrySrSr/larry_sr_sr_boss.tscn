@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://7heagqykgnip" path="res://UI/HUD/boss_health_bar/boss_health_bar_component.tscn" id="3_rrvdl"]
 [ext_resource type="Script" uid="uid://oeuanuhwjv2i" path="res://Scenes/Enemy/Boss/LarryBoss/larrysrsr.gd" id="4_00ey7"]
 [ext_resource type="Script" uid="uid://cb2lio00o3xog" path="res://UI/HUD/boss_health_bar/boss_larry_health_bar_component.gd" id="4_hc60m"]
-[ext_resource type="Texture2D" uid="uid://djrod5obxo1jf" path="res://Assets/Enemy/worm_boss/Larry Profile Pic.png" id="5_1k78g"]
+[ext_resource type="Texture2D" uid="uid://undfsah22w83" path="res://Assets/Enemy/worm_boss/Larry Profile Pic 1.png" id="5_1k78g"]
 [ext_resource type="Resource" uid="uid://egoocx4v04qd" path="res://Scenes/Enemy/Boss/LarryBoss/larry_boss_stats.tres" id="6_t6jwh"]
 [ext_resource type="PackedScene" uid="uid://dbabsmode2qmf" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_animation.tscn" id="8_t6jwh"]
 [ext_resource type="PackedScene" uid="uid://da6lsubuwmq1n" path="res://Scenes/Enemy/spawn_animation/enemy_spawn_particles.tscn" id="9_fr1f1"]
